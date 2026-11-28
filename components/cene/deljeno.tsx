@@ -141,7 +141,7 @@ export function TabDugme({
       // Samo aktivan tab je u redosledu Tab-a; ostali se biraju strelicama.
       tabIndex={aktivan ? 0 : -1}
       onClick={onClick}
-      className={`font-mono text-[11px] sm:text-xs uppercase tracking-widest px-3 sm:px-4 py-3 min-h-11 rounded-full sm:rounded-full border transition-colors text-center leading-tight sm:whitespace-nowrap ${
+      className={`font-mono text-[11px] sm:text-xs uppercase tracking-normal sm:tracking-widest px-2 sm:px-4 py-3 min-h-11 rounded-full sm:rounded-full border transition-colors text-center leading-tight sm:whitespace-nowrap ${
         aktivan
           ? 'bg-wine border-wine text-ink-text'
           : 'border-ink-border-strong text-ink-muted hover:text-ink-text hover:border-wine-text'
@@ -191,11 +191,15 @@ export function RadioPilule<T extends string>({
   opcije,
   vrednost,
   onChange,
+  segmenti = false,
 }: {
   naziv: string
   opcije: { id: T; naziv: string }[]
   vrednost: T
   onChange: (id: T) => void
+  /** Na telefonu sve opcije u jednom redu iste širine (vizuelna provera P3,
+   *  nalaz 9: kraća opcija je padala sama u drugi red). Od sm pilule. */
+  segmenti?: boolean
 }) {
   const refs = useRef<Array<HTMLButtonElement | null>>([])
 
@@ -212,7 +216,12 @@ export function RadioPilule<T extends string>({
   }
 
   return (
-    <div role="radiogroup" aria-label={naziv} className="flex flex-wrap gap-2" onKeyDown={naTastaturu}>
+    <div
+      role="radiogroup"
+      aria-label={naziv}
+      className={segmenti ? 'grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-2' : 'flex flex-wrap gap-2'}
+      onKeyDown={naTastaturu}
+    >
       {opcije.map((opcija, i) => (
         <button
           key={opcija.id}
@@ -224,7 +233,9 @@ export function RadioPilule<T extends string>({
           aria-checked={vrednost === opcija.id}
           tabIndex={vrednost === opcija.id ? 0 : -1}
           onClick={() => onChange(opcija.id)}
-          className={`px-4 py-2.5 rounded-full border text-sm transition-colors ${
+          className={`py-2.5 rounded-full border text-sm transition-colors ${
+            segmenti ? 'px-2 sm:px-4 leading-tight text-center sm:whitespace-nowrap' : 'px-4'
+          } ${
             vrednost === opcija.id
               ? 'bg-wine border-wine text-ink-text'
               : 'border-ink-border-strong text-ink-muted hover:text-ink-text hover:border-wine-text'

@@ -7,7 +7,7 @@ const nextConfig = {
           // Napomena o ranjivosti GHSA-2xp9-vwfh-vxw4 (RCE kroz libheif u sharp-u):
           // pogođene su verzije >=10.0.0 <15.5.24 i <16.3.3, a ranjivo je
           // DEKODIRANJE AVIF ULAZA, ne izbor izlaznog formata. Zakrpa je privremeno
-          // isključila optimizaciju AVIF ulaznih fajlova. Ovaj sajt je na 16.3.8,
+          // isključila optimizaciju AVIF ulaznih fajlova. Ovaj sajt je na 16.4.6 (package.json),
           // svi izvori slika su lokalni (.webp, .png, .svg) i `remotePatterns`
           // nije podešen, pa ne postoji put kojim bi neko podmetnuo AVIF ulaz.
           // Merenje 2026-09-27 (/_next/image, w=828, q=75, lokalno): fotografija
@@ -21,6 +21,10 @@ const nextConfig = {
             { source: '/google-ads', destination: '/usluge/google-ads', permanent: true },
             { source: '/izrada-sajtova', destination: '/usluge/izrada-sajtova', permanent: true },
             { source: '/seo-optimizacija', destination: '/usluge/izrada-sajtova', permanent: true },
+            // Usluga AI agenti je ukinuta 2026-11-27 (odluka vlasnika). Stari URL trajno
+            // vodi na /cene jednim skokom, po izboru vlasnika; mapa redirekata:
+            // 04_SEO_Analitika/mapa-redirekata.md. Redirekt ostaje trajno.
+            { source: '/usluge/ai-agenti', destination: '/cene', permanent: true },
                 ]
     },
     async headers() {

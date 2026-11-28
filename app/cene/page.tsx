@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import FaqAccordion from '@/components/FaqAccordion'
 import CenaKalkulator from '@/components/cene/CenaKalkulator'
 import { adsVodjenjeCena } from '@/lib/cenaPodaci'
 import PodvucenaRec from '@/components/PodvucenaRec'
+import PotezRazdelnik from '@/components/PotezRazdelnik'
 
 export const metadata: Metadata = {
   title: 'Kalkulator cena',
@@ -22,9 +24,9 @@ export const metadata: Metadata = {
   },
 }
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
+// Pitanja za vidljivu sekciju FAQ. FAQPage markup je uklonjen 2026-11-27 (odluka
+// vlasnika): Google ga od maja 2026 ne prikazuje (`znanje/08`).
+const faqPitanja = {
   mainEntity: [
     {
       '@type': 'Question',
@@ -55,7 +57,7 @@ const faqSchema = {
       name: 'Da li su cene iz kalkulatora fiksne?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Cena za izradu sajta zavisi od tipa biznisa, izabranih dodataka i roka, i kalkulator je prikazuje kao jedan iznos. Google Ads i Google Business profil su fiksne, standardne cene. Za dodatne usluge, kao izrada AI skilova i promptova, cena zavisi od obima posla i dogovara se posebno.',
+        text: 'Cena za izradu sajta zavisi od tipa biznisa, izabranih dodataka i roka, i kalkulator je prikazuje kao jedan iznos. Google Ads i Google Business profil su fiksne, standardne cene.',
       },
     },
   ],
@@ -64,7 +66,6 @@ const faqSchema = {
 export default function CenePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Navbar />
       <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-6 md:px-12">
         <div className="max-w-5xl mx-auto">
@@ -95,53 +96,18 @@ export default function CenePage() {
             <p className="text-sm text-ink-muted mt-6">Sve prikazane cene su konačne.</p>
           </section>
 
-          {/* ── AI AGENTI I AUTOMATIZACIJA ── */}
-          <section className="mb-16">
-            <h2 className="font-display font-medium text-2xl md:text-3xl tracking-tight mb-4">AI agenti i automatizacija</h2>
-            <p className="text-ink-muted mb-6 max-w-2xl">
-              Cena zavisi od obima i složenosti, javite se za besplatnu konsultaciju.
-            </p>
-            <div className="grid md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-ink-surface border border-ink-border rounded-2xl p-6">
-                <h3 className="font-display font-medium text-lg mb-2">Bot za odgovaranje i zakazivanje</h3>
-                <p className="text-ink-muted text-sm leading-relaxed">
-                  Agent koji na sajtu, WhatsApp-u ili Viberu odgovara na najčešća pitanja i pomaže oko zakazivanja termina, 0-24.
-                </p>
-              </div>
-              <div className="bg-ink-surface border border-ink-border rounded-2xl p-6">
-                <h3 className="font-display font-medium text-lg mb-2">Automatizacija internih zadataka</h3>
-                <p className="text-ink-muted text-sm leading-relaxed">
-                  AI skilovi i prompt-sistemi prilagođeni vašem poslovanju: izveštaji, obrada upita, mejlovi.
-                </p>
-              </div>
-              <div className="bg-ink-surface border border-ink-border rounded-2xl p-6">
-                <h3 className="font-display font-medium text-lg mb-2">AI agent po meri</h3>
-                <p className="text-ink-muted text-sm leading-relaxed">
-                  Nešto specifično što nije gore navedeno? Opišite problem, pravimo rešenje za taj slučaj.
-                </p>
-              </div>
-            </div>
-            <Link href="/usluge/ai-agenti" className="text-wine-text hover:text-ink-text text-sm font-medium inline-flex items-center gap-2 transition-colors">
-              Više o AI agentima i automatizaciji <span className="arrow-fx">→</span>
-            </Link>
-          </section>
-
           {/* ── FAQ ── */}
           <section className="mb-16">
+            <PotezRazdelnik className="mb-4" />
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
               Pitanja o cenama
             </h2>
-            <div className="space-y-4">
-              {faqSchema.mainEntity.map((item) => (
-                <details key={item.name} className="bg-ink-surface border border-ink-border rounded-2xl p-6 group">
-                  <summary className="font-medium cursor-pointer text-lg list-none flex justify-between items-center gap-4">
-                    {item.name}
-                    <span className="text-wine-text shrink-0 group-open:rotate-180 transition-transform">↓</span>
-                  </summary>
-                  <p className="mt-4 text-ink-muted leading-relaxed">{item.acceptedAnswer.text}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion
+              pitanja={faqPitanja.mainEntity.map((item) => ({
+                question: item.name,
+                answer: item.acceptedAnswer.text,
+              }))}
+            />
           </section>
 
         </div>

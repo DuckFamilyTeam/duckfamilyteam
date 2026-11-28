@@ -12,15 +12,6 @@ export const metadata: Metadata = {
   description:
     'Ekspertski blog Duck Family Team agencije. Saveti za Google oglase, SEO optimizaciju, GA4 analitiku i Next.js sajtove koji donose pravi profit.',
   alternates: { canonical: 'https://www.duckfamilyteam.online/blog' },
-  keywords: [
-    'Google Ads blog',
-    'SEO blog Srbija',
-    'digitalni marketing saveti',
-    'GA4 analitika vodič',
-    'Google Ads optimizacija',
-    'Next.js web development',
-    'Duck Family Team blog',
-  ],
   openGraph: {
     title: 'Duck Family Team blog, marketing koji donosi profit',
     description: 'Strategije iz prve ruke koje testiramo svakodnevno.',

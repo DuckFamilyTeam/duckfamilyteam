@@ -1,7 +1,8 @@
 import type { GoogleReview } from '@/lib/googleReviews'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
+import { MAPA_URL } from '@/lib/firma'
 
-const googleReviewsUrl = 'https://www.google.com/maps?cid=13771670212645560743'
+const googleReviewsUrl = MAPA_URL
 
 function inicijali(ime: string): string {
   return ime

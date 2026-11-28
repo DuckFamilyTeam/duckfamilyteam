@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
@@ -6,42 +7,36 @@ import Footer from '@/components/Footer'
 import NewsletterForm from '@/components/NewsletterForm'
 import Potpis from '@/components/Potpis'
 
+/**
+ * Tekst prepisan 2026-11-28 (P4-1, nalaz N-041). Pravilo vlasnika: „100% tačno".
+ * Svaka tvrdnja o Google-u i AI alatima ima izvor u listi „Izvori" na dnu, proveren
+ * na zvaničnoj stranici 2026-11-28. Tabela tvrdnja-izvor je u tekstovi.md klijenta.
+ */
+
+const NASLOV = 'SEO u 2026: šta Google zvanično kaže, a šta se samo prodaje'
+const OPIS =
+  'SEO u 2026. po Google-ovim dokumentima: šta ne utiče na rangiranje, kako da merite AI pretragu i šta smo proverili na svom sajtu. Uz izvore.'
+
 export const metadata: Metadata = {
-  title: { absolute: 'SEO u 2026: vodič za tematski autoritet i AI pretragu' },
-  description:
-    'Kompletni vodič za SEO u 2026. Tematski autoritet, Google AI Overviews, E-E-A-T, Core Web Vitals i strategije koje zaista rade za firme u Srbiji.',
+  title: { absolute: 'SEO u 2026: šta Google kaže da radi, a šta ne' },
+  description: OPIS,
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/seo-2026',
   },
-  keywords: [
-    'SEO 2026',
-    'SEO optimizacija Srbija 2026',
-    'Google algoritam 2026',
-    'tematski autoritet SEO',
-    'Google AI Overviews Srbija',
-    'E-E-A-T SEO',
-    'Core Web Vitals 2026',
-    'ključne reči namera korisnika',
-    'AI pretraga SEO',
-    'lokalni SEO Srbija',
-    'SEO strategija Srbija',
-    'digitalni marketing Srbija',
-    'Duck Family Team',
-  ],
   openGraph: {
-    title: 'SEO u 2026: šta zaista radi za Google rangiranje',
-    description: 'Tematski autoritet, AI pretraga i E-E-A-T, kompletni SEO vodič za 2026. godinu za firme u Srbiji.',
+    title: 'SEO u 2026: šta Google kaže da radi, a šta ne',
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/blog/seo-2026',
     type: 'article',
     publishedTime: '2026-03-15',
-    modifiedTime: '2026-06-23',
+    modifiedTime: '2026-11-28',
     authors: ['Duck Family Team'],
     images: [
       {
         url: 'https://www.duckfamilyteam.online/img/blog/seo-2026.png',
         width: 1200,
         height: 630,
-        alt: 'SEO u 2026, strategija za Google rangiranje',
+        alt: 'SEO u 2026, šta Google zvanično kaže',
       },
     ],
   },
@@ -50,13 +45,12 @@ export const metadata: Metadata = {
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'SEO u 2026: Tematski autoritet, AI pretraga i ključne reči, šta zaista radi',
-  description:
-    'Kompletni SEO vodič za 2026. Tematski autoritet, Google AI Overviews, E-E-A-T i Core Web Vitals strategije za firme u Srbiji.',
+  headline: NASLOV,
+  description: OPIS,
   image: 'https://www.duckfamilyteam.online/img/blog/seo-2026.png',
   datePublished: '2026-03-15',
-  dateModified: '2026-10-05',
-  wordCount: 2000,
+  dateModified: '2026-11-28',
+  wordCount: 1494,
   author: {
     '@type': 'Organization',
     name: 'Duck Family Team',
@@ -86,6 +80,50 @@ const breadcrumbSchema = {
   ],
 }
 
+const izvori: { naziv: string; url: string }[] = [
+  { naziv: 'Google, SEO Starter Guide', url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide' },
+  { naziv: 'Google, Search Essentials', url: 'https://developers.google.com/search/docs/essentials' },
+  { naziv: 'Google, koristan sadržaj i E-E-A-T', url: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content' },
+  { naziv: 'Google, optimizacija za generativne AI funkcije (ažurirano 10. jula 2026)', url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide' },
+  { naziv: 'Google, AI funkcije i vaš sajt', url: 'https://developers.google.com/search/docs/appearance/ai-features' },
+  { naziv: 'Google, izmene u dokumentaciji (llms.txt i FAQ, 15. jun 2026)', url: 'https://developers.google.com/search/updates' },
+  { naziv: 'Google, izveštaj o generativnoj AI pretrazi', url: 'https://support.google.com/webmasters/answer/16984139' },
+  { naziv: 'Google, podešavanje Search generative AI', url: 'https://support.google.com/webmasters/answer/16908024' },
+  { naziv: 'Google, kanali u GA4 (AI Assistant)', url: 'https://support.google.com/analytics/answer/9756891' },
+  { naziv: 'Google, novosti u GA4 (AI Assistant, 13. maj 2026)', url: 'https://support.google.com/analytics/answer/9164320' },
+  { naziv: 'Google, iskustvo stranice i Core Web Vitals', url: 'https://developers.google.com/search/docs/appearance/page-experience' },
+  { naziv: 'web.dev, granice za Core Web Vitals', url: 'https://web.dev/articles/vitals' },
+  { naziv: 'Google, lokalno rangiranje', url: 'https://support.google.com/business/answer/7091' },
+  { naziv: 'Google, pravila za Business Profile', url: 'https://support.google.com/business/answer/3038177' },
+  { naziv: 'Google, pravila za recenzije', url: 'https://support.google.com/contributionpolicy/answer/7400114' },
+  { naziv: 'Google, Google-Extended', url: 'https://developers.google.com/crawling/docs/google-extended' },
+  { naziv: 'OpenAI, botovi', url: 'https://developers.openai.com/api/docs/bots' },
+  { naziv: 'Anthropic, botovi', url: 'https://support.claude.com/en/articles/8896518' },
+  { naziv: 'Perplexity, botovi', url: 'https://docs.perplexity.ai/guides/bots' },
+  {
+    naziv: 'Pew Research Center, AI sažeci i klikovi (22. jul 2025)',
+    url: 'https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/',
+  },
+]
+
+// Vizuelna provera P4-1 krug 1: #23 (najviše ~66 znakova u redu na 1440; em, ne ch: u ovom fontu je „0" šire od prosečnog slova), #27 (naslovi bez
+// jedne reči u poslednjem redu), #30 (liste sa istim proredom kao pasusi).
+const H2 = 'font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance'
+const P = 'leading-relaxed max-w-[32em]'
+
+function Lista({ stavke }: { stavke: ReactNode[] }) {
+  return (
+    <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em]">
+      {stavke.map((item, i) => (
+        <li key={i} className="flex items-start gap-3">
+          <span className="text-wine-text font-bold text-2xl leading-none" aria-hidden="true">→</span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default function SEO2026Page() {
   return (
     <>
@@ -106,19 +144,15 @@ export default function SEO2026Page() {
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
-              SEO Strategija 2026
+              SEO · izvori proverljivi
             </span>
-            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2">
-              SEO u 2026: tematski autoritet, AI pretraga i ključne reči
+            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
+              {NASLOV.replace(', a ', ', a ')}
             </h1>
             <Potpis className="mx-auto -mt-1 mb-8" />
             <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
-              Google se menja. AI preuzima kontrolu. Evo kompletnog vodiča šta to znači za SEO strategiju u Srbiji u 2026. godini.
+              Uz svaku tvrdnju o Google-u stoji izvor na dnu teksta, sa datumom kad smo ga pročitali. Ono što nismo mogli da potvrdimo, nismo napisali.
             </p>
-            {/* Razdelnik "·" grupisan UZ sledecu stavku (ne sopstveni flex
-                child): na uskom ekranu se lomi zajedno s njom, pa ne ostaje
-                da visi sam na kraju reda (vizuelna provera, krug 7,
-                ispravka 4b). */}
             {/* Autor u svom redu ispod 640 px, pa datum i vreme čitanja zajedno u jednom.
                 Ranije je razdelnik „·" završavao ili počinjao red na telefonu
                 (vizuelna provera, krugovi 10 i 12, ispravka 3d). */}
@@ -126,7 +160,12 @@ export default function SEO2026Page() {
               <span className="block sm:inline">Duck Family Team</span>
               <span className="hidden sm:inline"> · </span>
               <span className="block sm:inline whitespace-nowrap">
-                <time dateTime="2026-03-15">15. mart 2026.</time> · 12 min čitanja
+                <time dateTime="2026-03-15">15. mart 2026.</time> · 8 min čitanja
+              </span>
+              {/* Datum izmene (vlasnik, 2026-11-28): tekst je prepisan u P4-1 i navodi događaje
+                  posle datuma objave. Isti datum je dateModified u BlogPosting. */}
+              <span className="block mt-1">
+                Ažurirano <time dateTime="2026-11-28">28. novembra 2026.</time>
               </span>
             </div>
           </div>
@@ -134,7 +173,7 @@ export default function SEO2026Page() {
           <Image
             src="/img/blog/seo-2026.svg"
             unoptimized
-            alt="SEO u 2026, strategija za Google rangiranje"
+            alt="SEO u 2026, šta Google zvanično kaže"
             width={1200}
             height={600}
             className="w-full h-[250px] md:h-[500px] object-cover rounded-2xl mb-12 md:mb-16 border border-ink-border"
@@ -143,270 +182,194 @@ export default function SEO2026Page() {
 
           {/* Content */}
           <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
-            <p className="leading-relaxed">
-              <strong className="text-ink-text font-medium">SEO u 2026. godini nije isti kao 2021.</strong> Google je prošao kroz više fundamentalnih promena algoritma, uveo AI generisane odgovore (AI Overviews), i sve više kažnjava sajtove koji pokušavaju da „hakuju“ sistem umesto da zaista pomognu korisnicima. Za firme u Srbiji, ovo je i izazov i prilika, jer srpski konkurenti još uvek uglavnom koriste zastarele taktike.
-            </p>
-            <p className="leading-relaxed">
-              U ovom tekstu ćemo pokriti sve što treba da znate o modernom SEO-u: od promena u Google algoritmu, kroz tematski autoritet i E-E-A-T, do konkretnih taktika za lokalne firme u Srbiji.
+            <p className={P}>
+              Većina saveta za SEO u 2026. nudi neki nov trik: fajl llms.txt, „optimizaciju za AI“, tekstove od tri hiljade reči. Mi vodimo Google Ads i Google Business profile i pravimo sajtove za male firme u Beogradu i Srbiji. Pre nego što klijentu nešto savetujemo, proverimo šta Google o tome piše u svojoj dokumentaciji. Ovaj tekst je taj spisak, sveden na ono što menja vaš posao.
             </p>
 
-            {/* SEO 1 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Šta se zapravo promenilo u Google algoritmu?
-              </h2>
-              <p className="leading-relaxed">
-                Google više ne „čita reči“, on <strong className="text-ink-text font-medium">razume kontekst i nameru</strong>. Uz BERT (2019), MUM (2021) i Gemini integraciju (2024-2026), Google je prešao sa jednostavnog keyword matchinga na duboko razumevanje semantičkih odnosa između pojmova.
+              <h2 className={H2}>Šta Google kaže da ne utiče na rangiranje</h2>
+              <p className={P}>
+                Google u vodiču za početnike (SEO Starter Guide) ima poseban odeljak o stvarima na koje ne treba trošiti vreme. Iz njega izdvajamo:
               </p>
-              <p className="leading-relaxed">
-                Šta to praktično znači? Kada neko ukuca „Google Ads agencija Srbija“, Google razume da ta osoba:
+              <Lista
+                stavke={[
+                  'Meta oznaka „keywords“: Google je ne koristi.',
+                  'Ponavljanje ključne reči: ne pomaže, a tekst natrpan rečima krši Google-ova pravila protiv spama.',
+                  'Dužina teksta: Google piše da sama dužina sadržaja ne utiče na rangiranje.',
+                  'Ključna reč u imenu domena ili u adresi stranice: skoro bez efekta.',
+                  'Broj i redosled naslova (H1, H2): ne rangiraju, ali pomažu čitaocu i čitačima ekrana.',
+                ]}
+              />
+              <p className={P}>
+                Google posebno piše da E-E-A-T sam po sebi nije faktor rangiranja. Pojam dolazi iz uputstva za ljude koji ocenjuju kvalitet pretrage.
               </p>
-              <ul className="space-y-3 pl-6 list-none">
-                {[
-                  'Traži profesionalnu firmu, ne DIY tutorial',
-                  'Verovatno ima budžet za oglašavanje',
-                  'Želi da vidi rezultate (case studies, reference)',
-                  'Može biti spreman da kontaktira odmah',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="text-wine-text font-bold text-2xl leading-none">→</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="leading-relaxed">
-                Sajt koji odgovara na sve ove implicitne potrebe, čak i kada ne pominje svaku doslovno, rangiraće bolje od sajta koji mehanički ponavlja ključnu reč 15 puta.
+              <p className={P}>
+                Šta Google traži, piše u njegovim osnovnim smernicama (Search Essentials): da stranica može da se pronađe i indeksira, da ne krši pravila protiv spama, i da je tekst pisan za ljude, sa ključnim rečima na prirodnim mestima. To su naslov stranice, podnaslovi, opis slike i tekst linka. I tada Google ne garantuje ni indeksiranje ni poziciju.
               </p>
-            </div>
-
-            {/* SEO 2 */}
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Da li su ključne reči i dalje bitne?
-              </h2>
-              <p className="leading-relaxed text-wine-text font-medium text-2xl md:text-3xl">
-                Da. Ali njihova uloga se drastično promenila.
-              </p>
-              <p className="leading-relaxed">
-                Ključne reči nisu nestale, ali one više nisu <em>pokretač</em> SEO strategije, već njen <em>vodič</em>. Umesto da pitate „za koje ključne reči treba da se rangiram?“, pravo pitanje je "koja pitanja i probleme moja ciljna publika ima, i kako mogu da na njih odgovorim bolje od svih konkurenata?"
-              </p>
-              <p className="leading-relaxed">
-                Ranije: nabaciti ključnu reč što više puta jednako rangiranje.<br />
-                Sada: <strong className="text-ink-text">relevantnost teme, kvalitet odgovora, E-E-A-T, tehnička baza</strong>, sve to zajedno jednako rangiranje.
-              </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">Primer</strong>
-                  Blog koji 50 puta ponavlja „SEO agencija Beograd“ će biti potučen od strane kvalitetnog teksta koji detaljno analizira konkretne SEO rezultate, sa primerima, podacima i ekspertskim uvidima, čak i ako tu frazu pominje samo 3 do 4 puta.
-                </p>
-              </div>
-            </div>
-
-            {/* SEO 3 */}
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Tematski autoritet, nova SEO paradigma
-              </h2>
-              <p className="leading-relaxed">
-                Umesto da targetujete jednu ključnu reč, u 2026. gradite <strong className="text-ink-text font-medium">tematski autoritet</strong>. To znači da Google vidi vaš sajt kao pouzdan izvor informacija za celu temu, ne samo za jedan keyword.
-              </p>
-              <p className="leading-relaxed">
-                Kako se gradi tematski autoritet:
-              </p>
-              <ul className="space-y-4 pl-6 list-none">
-                {[
-                  { n: '1.', t: 'Pillar stranica', d: 'Glavna stranica koja temu pokriva u celini (npr. „Kompletan vodič za Google Ads u Srbiji“, 3000+ reči).' },
-                  { n: '2.', t: 'Cluster sadržaj', d: 'Serija dubinskih tekstova na uže podteme koji se linkuju ka pillar stranici i međusobno (npr. „Kako podesiti Smart Bidding“, „Negativne ključne reči vodič“, „Google Ads Quality Score“).' },
-                  { n: '3.', t: 'Interno linkovanje', d: 'Sistematično međusobno linkovanje srodnih stranica prenosi SEO vrednost i pomaže Google-u da razume strukturu vašeg znanja.' },
-                  { n: '4.', t: 'Konzistentna objava', d: 'Redovni novi sadržaj signalizira Google-u da je sajt aktivan i relevantan, idealno jednom nedeljno.' },
-                ].map((item) => (
-                  <li key={item.n} className="flex items-start gap-3">
-                    <span className="text-wine-text font-bold text-2xl leading-none shrink-0">{item.n}</span>
-                    <span><strong className="text-ink-text">{item.t}:</strong> {item.d}</span>
-                  </li>
-                ))}
-              </ul>
               <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">Zlatno pravilo 2026</strong>
-                  Pišite za ljude, optimizujte za Google. Svaki tekst treba da bude toliko dobar da neko želi da ga podeli i da se na njega referiše, to automatski donosi backlinkove i autoritativnost.
+                <p className="text-ink-text m-0 max-w-[32em]">
+                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">Proverili smo na svom sajtu</strong>
+                  Dok je naš sajt imao FAQ markup (FAQPage), Search Console je pri proveri adrese 5. oktobra 2026. za te stranice prijavljivao samo putanju (Breadcrumbs). FAQ nije prijavio. To se slaže sa Google-ovom odlukom da FAQ prikaz u rezultatima ukine; dokumentaciju za njega uklonio je 15. juna 2026. Markup smo zato uklonili, a pitanja ostavili na stranicama, jer čitaocima i dalje služe.
                 </p>
               </div>
             </div>
 
-            {/* SEO 4 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                E-E-A-T: Expertise, Experience, Authoritativeness, Trust
-              </h2>
-              <p className="leading-relaxed">
-                Google-ov Quality Rater Guidelines dokument definiše <strong>E-E-A-T</strong> kao jedan od ključnih faktora za procenu kvaliteta stranice. Ovo je posebno bitno za YMYL (Your Money or Your Life) teme: zdravlje, pravo, finansije, marketing.
+              <h2 className={H2}>Da li su ključne reči i dalje bitne?</h2>
+              <p className={P}>
+                Jesu, kao opis onoga što stranica nudi. Broj ponavljanja nije bitan. Na našim stranicama svaka ima jednu glavnu reč: ona stoji u naslovu stranice, u glavnom naslovu, u prvom pasusu i u jednom podnaslovu. Kad rečenica sa njom zvuči nasilno, reč izbacimo.
               </p>
-              <p className="leading-relaxed">
-                <strong>Experience</strong> (iskustvo): Google sada eksplicitno nagrađuje sadržaj kreiran od strane nekoga ko ima lično iskustvo sa temom. Case studies, konkretni primeri i realni rezultati su zlata vredni.<br /><br />
-                <strong>Expertise</strong> (stručnost): demonstriranje dubokog poznavanja teme. Ne površinski pregled, već detaljne analize.<br /><br />
-                <strong>Authoritativeness</strong> (autoritet): pominjanje na drugim autoritativnim sajtovima, backlinkovi sa relevantnih izvora, citiranja.<br /><br />
-                <strong>Trust</strong> (poverenje): transparentnost, ime autora, kontakt informacije, politika privatnosti, HTTPS, jasne informacije o firmi.
-              </p>
-              <p className="leading-relaxed">
-                Za firme u Srbiji, praktična preporuka: dodajte <strong>biografiju autora</strong> na svaki blog post, navedite adresu i broj telefona u footeru, prikupljajte recenzije na Google Business Profilu.
+              <p className={P}>
+                Druga stvar je važnija od ponavljanja: dve stranice istog sajta ne treba da ciljaju istu reč. Na svom sajtu smo to videli u Search Console-u. Za upit „google business profile cena“ Google je od juna do novembra 2026. prikazivao i tekst o ceni i stranicu usluge, prvi na prosečnoj poziciji 3,8, drugu na 14,9. Zato sada svaka od te dve stranice ima svoju reč.
               </p>
             </div>
 
-            {/* SEO 5 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Google AI Overviews i AI pretraga, šta to znači za vaš saobraćaj?
-              </h2>
-              <p className="leading-relaxed">
-                Google AI Overviews, funkcija koja se u fazi eksperimenta zvala Search Generative Experience (SGE), drastično je promenila izgled stranica sa rezultatima. AI sada generiše sažetak odgovora <em>pre</em> organskih rezultata, što je dovelo do pada klika na organske rezultate za određene tipove upita.
+              <h2 className={H2}>AI pretraga u 2026: šta Google zvanično kaže</h2>
+              <p className={P}>
+                Google je 10. jula 2026. ažurirao dokument o generativnim AI funkcijama u pretrazi. U njemu piše da je optimizacija za AI pretragu i dalje SEO. Za pojavljivanje u AI pregledima (AI Overviews) i u AI režimu (AI Mode), po Google-u, nema dodatnih uslova ni posebne optimizacije.
               </p>
-              <p className="leading-relaxed">
-                <strong>Koji upiti su najviše pogođeni?</strong> Jednostavni faktografski upiti („koliko košta“, „šta je“, „kako se zove“). Za ove pretrage, korisnici često dobiju odgovor direktno od AI-a bez klikanja.
+              <p className={P}>
+                Google u istom dokumentu kaže i šta vam ne treba: fajl llms.txt ili sličan „AI“ fajl, seckanje teksta na kratke delove, posebna verzija stranice za AI i poseban schema markup.
               </p>
-              <p className="leading-relaxed">
-                <strong>Koji upiti su najmanje pogođeni?</strong> Kompleksne pretrage sa personalnom namerom, lokalne pretrage („frizer Beograd“), transakcione pretrage („kupi auto karike Srbija“), pretrage gde korisnici žele da vide više opcija i porede.
+              <p className={P}>
+                Pew Research Center je u julu 2025. objavio merenje na 68.879 Google pretraga iz marta 2025, u SAD. Kad je iznad rezultata stajao AI sažetak, ljudi su kliknuli na neki rezultat u 8% slučajeva. Bez sažetka, u 15%. Na link unutar samog sažetka kliknuli su u 1%. Podatak je američki, ne srpski, ali jasno kaže jedno: to što vas AI sažetak pomene ne znači da će vas neko posetiti.
               </p>
-              <p className="leading-relaxed">
-                Strategija: fokusirajte se na <strong>long-tail ključne reči</strong> sa jasnom transakcionom ili lokalnom namerom. „SEO optimizacija za mali biznis Beograd“ je mnogo teže za AI da zadovolji direktno nego „šta je SEO“.
-              </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">Bonus</strong>
-                  Sajtovi koji se citiraju u AI Overview-ima dobijaju verodostojnost i brand svest čak i bez klika. Strukturirani, autoritativni sadržaj povećava šansu da Google AI citira vaš sajt kao izvor.
-                </p>
-              </div>
             </div>
 
-            {/* SEO 6 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Tehničko SEO i Core Web Vitals, i dalje fundament
-              </h2>
-              <p className="leading-relaxed">
-                Bez obzira koliko dobar bio vaš sadržaj, ako sajt ne učitava brzo ili nije optimizovan za mobilne, <span className="text-wine-text font-medium">gubite pozicije</span>. Google-ovi Core Web Vitals su i u 2026. direktni ranking faktor:
+              <h2 className={H2}>Kako da izmerite posete iz AI pretrage</h2>
+              <Lista
+                stavke={[
+                  'Search Console ima izveštaj o generativnoj AI pretrazi, dostupan svim sajtovima od 31. avgusta 2026. Pokazuje prikaze, ne klikove. Ako sajt ima malo prikaza u AI funkcijama, izveštaj se možda neće ni pojaviti.',
+                  'Google Analytics 4 od 13. maja 2026. ima kanal „AI Assistant“, za posete sa AI asistenata kao što su ChatGPT, Gemini, Claude i Copilot. Google-ove AI preglede i AI režim taj kanal ne broji. Broji samo asistente koje GA4 prepozna, pa deo takvih poseta može da završi u drugim kanalima.',
+                  'U podešavanjima Search Console-a od 31. avgusta 2026. postoji i opcija „Search generative AI“, kojom se sajt isključuje iz AI pregleda, AI režima i AI funkcija u Discoveru. Google piše da to ne menja rangiranje u ostatku pretrage. Klijentima je ne uključujemo bez razgovora, jer sajt tada nestaje iz tih prikaza.',
+                ]}
+              />
+            </div>
+
+            <div className="space-y-4 md:space-y-6">
+              <h2 className={H2}>llms.txt i AI botovi: šta stvarno radi</h2>
+              <p className={P}>
+                llms.txt je predlog fajla koji AI alatima opisuje sajt. Google je 15. juna 2026. upisao u svoju dokumentaciju da ga pretraga ne koristi. Nijedan veliki AI provajder (OpenAI, Anthropic, Google, Perplexity, Microsoft) nije objavio da ga čita dok odgovara korisniku. Naš sajt ga ima, jer pravljenje traje desetak minuta, ali ga klijentima ne naplaćujemo i ne obećavamo ništa od njega.
               </p>
-              <ul className="space-y-3 pl-6 list-none">
+              <p className={P}>U fajlu robots.txt važno je razlikovati dve vrste AI botova:</p>
+              <Lista
+                stavke={[
+                  'Botovi koji skupljaju tekst za treniranje modela: GPTBot (OpenAI) i ClaudeBot (Anthropic). Ako ih blokirate, rangiranje se ne menja.',
+                  'Botovi koji indeksiraju za pretragu u svojim alatima: OAI-SearchBot (pretraga u ChatGPT-u), Claude-SearchBot i PerplexityBot. Ako njih blokirate, sajt nestaje iz tih alata.',
+                ]}
+              />
+              <p className={P}>
+                Google-Extended je Google-ov token za treniranje modela Gemini. Google piše da ne utiče na pojavljivanje u Google pretrazi.
+              </p>
+            </div>
+
+            <div className="space-y-4 md:space-y-6">
+              <h2 className={H2}>Brzina sajta: koliko stvarno utiče na rangiranje</h2>
+              <p className={P}>
+                Google piše da sistemi za rangiranje koriste Core Web Vitals, da ne postoji jedan presudan signal, i da dobar rezultat u izveštaju ne garantuje vrh pretrage. Mi to čitamo ovako: brzina presuđuje između dve podjednako korisne stranice. Važnija je za posetioca, koji ne čeka sporu stranicu.
+              </p>
+              <p className={P}>Granice za „dobro“, merene na 75% poseta i posebno za telefon i računar:</p>
+              <Lista
+                stavke={[
+                  'LCP, koliko brzo se pojavi glavni sadržaj: do 2,5 sekunde',
+                  'INP, koliko brzo stranica odgovori na klik: do 200 milisekundi',
+                  'CLS, koliko se sadržaj pomera dok se stranica učitava: do 0,1',
+                ]}
+              />
+            </div>
+
+            <div className="space-y-4 md:space-y-6">
+              <h2 className={H2}>Lokalni SEO za firme u Beogradu i Srbiji</h2>
+              <p className={P}>
+                Za lokalne rezultate Google navodi tri faktora: relevantnost (koliko profil odgovara pretrazi), udaljenost i istaknutost (koliko je firma poznata, između ostalog po linkovima ka njoj i po recenzijama). Koliko koji faktor vredi, Google ne objavljuje. Ako vam neko navede procenat „težine“ za recenzije ili kategoriju, to nije Google-ov podatak. Google takođe piše da bolja lokalna pozicija ne može da se plati.
+              </p>
+              <p className={P}>Šta proverimo pre svega ostalog:</p>
+              <Lista
+                stavke={[
+                  'Naziv profila je stvarni naziv firme. Grad, usluga ili slogan u nazivu su, po Google-u, razlog za suspenziju profila.',
+                  'Naziv, adresa i telefon su isti na profilu, na sajtu i u direktorijumima. Telefon pišemo sa +381, adresu uvek istim oblikom.',
+                  'Firma koja ide kod klijenata sakriva adresu i upisuje područje rada. Firma kod koje klijenti dolaze mora na adresi da ima stalnu tablu i nekoga ko ih prima u radnom vremenu.',
+                  'Recenzije tražimo od svih klijenata. Kad se link za recenziju šalje samo zadovoljnima, Google to zove „review gating“ i zabranjuje ga.',
+                  'Schema markup na sajtu ne ubacuje firmu u rezultate na mapi. Ti rezultati dolaze iz Google Business profila.',
+                ]}
+              />
+              <p className={P}>
+                Kako se profil podešava korak po korak opisali smo u{' '}
+                <Link href="/blog/google-business-profil" className="text-wine-text underline hover:no-underline">vodiču za Google Business profil</Link>.
+              </p>
+            </div>
+
+            <div className="bg-ink-bg border border-ink-border rounded-2xl p-4 sm:p-6 md:p-8">
+              <h2 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4 text-balance">SEO u 2026: kratak spisak</h2>
+              <ol className="space-y-3 text-ink-muted leading-relaxed max-w-[32em]">
                 {[
-                  { m: 'LCP (Largest Contentful Paint)', v: 'ispod 2.5 sekunde, koliko brzo se prikazuje glavni sadržaj' },
-                  { m: 'CLS (Cumulative Layout Shift)', v: 'ispod 0.1, koliko se stranica „skače“ tokom učitavanja' },
-                  { m: 'INP (Interaction to Next Paint)', v: 'ispod 200ms, koliko brzo stranica reaguje na klikove' },
-                ].map((item) => (
-                  <li key={item.m} className="flex items-start gap-3">
-                    <span className="text-wine-text font-bold text-xl leading-none">✓</span>
-                    <span><strong className="text-ink-text">{item.m}:</strong> {item.v}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="leading-relaxed">
-                Osim performansi, tehničko SEO u 2026. uključuje: <strong>structured data (JSON-LD)</strong> za bogate isečke u pretražnim rezultatima, <strong>IndexNow protokol</strong> za brže indexovanje novih stranica, <strong>mobile-first indexing</strong> (Google primarno indeksira mobilnu verziju sajta), i <strong>HTTPS</strong> kao bazični uslov.
-              </p>
-            </div>
-
-            {/* SEO 7 - Lokalni */}
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Lokalni SEO u Srbiji, podcenjena prilika
-              </h2>
-              <p className="leading-relaxed">
-                Za firme koje rade u Srbiji sa fizičkom lokacijom, <strong>lokalni SEO je možda najveća prilika u 2026</strong>. Zašto? Jer srpske firme u ogromnoj većini ignorišu Google Business Profil, ne prikupljaju recenzije i ne optimizuju za lokalne ključne reči.
-              </p>
-              <p className="leading-relaxed">
-                Pretraga „advokat Beograd“ prikazuje Map Pack, tri lokalna rezultata na vrhu stranice. Kompanija koja se pojavljuje u Map Pack-u za relevantne lokalne pretrage dobija vidljivost ekvivalentnu prvoj organskoj poziciji, bez plaćanja Google Ads-a.
-              </p>
-              <p className="leading-relaxed">
-                Lokalni SEO checklist za firme u Srbiji:
-              </p>
-              <ul className="space-y-3 pl-6 list-none">
-                {[
-                  'Google Business Profil kompletno popunjen (opis, kategorije, radno vreme, slike)',
-                  'Minimalno 20 ili više recenzija sa prosekom 4.5 ili više',
-                  'Konzistentno NAP (Name, Address, Phone) na svim platformama',
-                  'Lokalne ključne reči u naslovu i opisu GBP profila',
-                  'Lokalne ključne reči na sajtu (grad plus usluga)',
-                  'Citati na lokalnim srpskim direktorijumima',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="text-wine-text font-bold text-xl leading-none">☐</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* SEO 8 */}
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                AI vidljivost, novi SEO front
-              </h2>
-              <p className="leading-relaxed">
-                U 2026. godini pojavio se potpuno novi kanal koji mnogi SEO stručnjaci ignorišu: <strong>vidljivost u AI sistemima</strong>. Korisnici sve češće pitaju ChatGPT, Claude, Perplexity i Gemini za preporuke firmi, agencija i usluga, umesto da idu direktno na Google.
-              </p>
-              <p className="leading-relaxed">
-                Šta to znači? Ako vaša firma nije citirana u relevantnim AI odgovorima, propuštate sve veći deo potencijalnih klijenata koji koriste AI asistente za istraživanje.
-              </p>
-              <p className="leading-relaxed">
-                Kako povećati AI vidljivost: kreirajte sadržaj koji AI sistemi mogu lako citirati (strukturiran, autoritativan, sa jasnim tvrdnjama), nabavite linkove sa autoritativnih izvora, osigurajte da je vaš sajt dostupan AI crawlerima (ClaudeBot, GPTBot, PerplexityBot) u robots.txt, i implementirajte <strong>llms.txt</strong>, novi standard koji AI sistemima opisuje vaš sajt.
-              </p>
-            </div>
-
-            {/* Summary */}
-            <div className="bg-ink-bg border border-ink-border rounded-2xl p-6 md:p-8">
-              <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">SEO u 2026, rezime strategije</h3>
-              <ul className="space-y-3 text-ink-muted">
-                {[
-                  'Gradite tematski autoritet, ne lovite pojedinačne ključne reči',
-                  'E-E-A-T: demonstrirajte iskustvo, stručnost i poverenje',
-                  'Fokus na transakcione i lokalne long-tail upite koje AI ne može zadovoljiti',
-                  'Tehničko SEO: Core Web Vitals, structured data, HTTPS',
-                  'Lokalni SEO: Google Business Profil i recenzije',
-                  'AI vidljivost: robots.txt, llms.txt, autoritativni citati',
-                  'Interni linking i content cluster strategija',
-                  'Konzistentna objava kvalitetnog sadržaja (1500+ reči)',
+                  'Pišite za ljude i odgovorite na pitanje. Dužina nije cilj.',
+                  'Jedna glavna reč po stranici, na prirodnim mestima, i dve stranice nikad na istoj reči.',
+                  'Za AI pretragu ne treba poseban trik. Treba stranica koju Google može da indeksira, sa konkretnim podacima u tekstu.',
+                  'Posete iz AI pretrage pratite u Search Console-u i u GA4, i računajte da brojevi nisu potpuni.',
+                  'llms.txt nije SEO usluga. Ne plaćajte ga kao takvu.',
+                  'Lokalna firma prvo uređuje Google Business profil.',
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span className="text-wine-text font-bold shrink-0">{i + 1}.</span>
                     <span>{item}</span>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
 
             <hr className="border-ink-border my-8 md:my-12" />
 
             {/* CTA */}
             <div className="text-center py-4 md:py-6">
-              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight">
-                Vaš sajt nije rangiran kako treba?
+              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
+                Ne znate šta od ovoga vaš sajt već radi?
               </h3>
-              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl">
-                Radimo audit i pokazujemo vam tačno šta treba da se promeni da biste bolje rangirali za ključne reči važne vašoj firmi u Srbiji.
+              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl max-w-[28em] mx-auto text-pretty">
+                Na besplatnoj konsultaciji pogledamo vaš sajt i Google Business profil i kažemo šta prvo treba promeniti. Osnovni SEO je uračunat u izradu sajta i u vođenje profila, a dublji SEO paket je u kalkulatoru na stranici{' '}
+                <Link href="/cene" className="text-wine-text underline hover:no-underline">Cene</Link>.
               </p>
               <Link
                 href="/kontakt"
                 className="bg-wine hover:bg-wine-bright text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base"
               >
-                Zatražite besplatni SEO audit
+                Zakažite besplatnu konsultaciju
               </Link>
+            </div>
+
+            {/* Izvori: pravilo vlasnika „100% tačno" (P4-1). */}
+            <div className="bg-ink-bg p-4 md:p-8 rounded-xl border border-ink-border">
+              <h3 className="text-ink-muted uppercase text-xs md:text-sm tracking-widest font-bold mb-3">Izvori</h3>
+              <ul className="space-y-2 text-sm m-0 list-none pl-0 max-w-[32em]">
+                {izvori.map((izvor) => (
+                  <li key={izvor.url}>
+                    {/* #26: izvori tiši od CTA dugmeta; strelica vezana za poslednju reč. */}
+                    <a href={izvor.url} target="_blank" rel="noopener noreferrer" className="text-ink-muted hover:text-wine-text focus-visible:text-wine-text underline decoration-ink-border underline-offset-4 transition-colors">
+                      {`${izvor.naziv} →`}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm mt-4 mb-0">Stranice su pročitane između avgusta i novembra 2026.</p>
             </div>
           </div>
 
           {/* Related links */}
-          <div className="mt-12 p-6 bg-ink-surface border border-ink-border rounded-2xl">
-            <h3 className="font-display font-medium text-ink-text mb-4">Povezani tekstovi</h3>
+          {/* #29: tekst u osi sa člankom (isti bočni razmak kao kartica članka). */}
+          <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
+            <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2">
-              <li><Link href="/usluge/izrada-sajtova" className="text-wine-text hover:text-ink-text font-medium">Izrada sajtova sa ugrađenim SEO-om →</Link></li>
-              <li><Link href="/blog/google-ads-trosak" className="text-wine-text hover:text-ink-text font-medium">Zašto Google Ads troše novac bez konverzija? →</Link></li>
-              <li><Link href="/blog/astro-sajtovi" className="text-wine-text hover:text-ink-text font-medium">Astro sajtovi, Lighthouse 100 i Island Architecture →</Link></li>
+              <li><Link href="/blog/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Vodič za Google Business profil →</Link></li>
+              <li><Link href="/usluge/izrada-sajtova" className="text-wine-text hover:text-ink-text font-medium">Izrada sajtova u Beogradu, sa ugrađenim SEO-om →</Link></li>
+              <li><Link href="/blog/koliko-kosta-izrada-sajta" className="text-wine-text hover:text-ink-text font-medium">Koliko košta izrada sajta u Srbiji →</Link></li>
             </ul>
           </div>
 
           {/* Newsletter — traka od jednog reda, ne još jedna CTA kutija sa
-              velikim naslovom. Ranije je ovde stajao pun boks odmah iznad
-              "Nazad na sve blogove" i Footer-ovog "Vreme je da pobedite.",
-              pa je članak imao tri poziva na akciju zaredom (vizuelna
-              provera, krug 7, ispravka 3). Prijava ide preko sopstvene
-              /api/newsletter rute. */}
+              velikim naslovom (vizuelna provera, krug 7, ispravka 3). Prijava
+              ide preko sopstvene /api/newsletter rute. */}
           <div className="mt-12 py-8 border-t border-b border-ink-border flex flex-col md:flex-row items-center md:items-start justify-between gap-6 text-center md:text-left">
             <div className="md:max-w-xs">
               <p className="font-mono text-xs uppercase tracking-widest text-wine-text mb-1">
@@ -427,7 +390,7 @@ export default function SEO2026Page() {
               href="/blog"
               className="text-wine-text font-medium hover:text-ink-text transition text-sm md:text-base flex items-center justify-center gap-2"
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
               </svg>
               Nazad na sve blogove

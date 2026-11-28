@@ -6,6 +6,16 @@ import CookieConsent from '@/components/CookieConsent'
 import Aurora from '@/components/Aurora'
 import MotionRuntime from '@/components/MotionRuntime'
 import { GA_MEASUREMENT_ID } from '@/lib/analytics'
+import {
+  SITE_URL,
+  ORGANIZACIJA_ID,
+  NAZIV,
+  TELEFON,
+  MEJL,
+  ADRESA,
+  RADNO_VREME,
+  MAPA_URL,
+} from '@/lib/firma'
 import './globals.css'
 
 // latin-ext nosi č, ć, š, ž, đ — praktično svaka srpska rečenica ima bar jedno
@@ -52,15 +62,14 @@ const plexSans = IBM_Plex_Sans({
 // ovu porodicu: brojevi i cene ostaju monospace (poravnati, fiksne širine cifara),
 // samo bez Plex Mono-ovih specifičnih slovnih oblika.
 
-const siteUrl = 'https://www.duckfamilyteam.online'
+const siteUrl = SITE_URL
 
-// Jedan @id za firmu, da Google ne vidi dva nepovezana poslovna entiteta
-// (ProfessionalService ovde i LocalBusiness na početnoj).
-// Namerno bez `export`: Next dozvoljava da layout izvozi samo poznati skup
-// imena (default, metadata, viewport…), pa je `export const ORGANIZATION_ID`
-// obarao `tsc --noEmit` na generisanim tipovima u .next/types. Konstanta se
-// ionako koristi samo u ovom fajlu.
-const ORGANIZATION_ID = `${siteUrl}/#organizacija`
+// Jedan @id za firmu: stranice usluga, /kontakt i /o-nama upućuju na isti
+// entitet preko ovog `@id` umesto da prave sopstvenu organizaciju.
+// Konstanta je u lib/firma.ts: Next dozvoljava da layout izvozi samo poznati
+// skup imena (default, metadata, viewport…), pa izvoz odavde obara
+// `tsc --noEmit` na generisanim tipovima u .next/types.
+const ORGANIZATION_ID = ORGANIZACIJA_ID
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -69,7 +78,7 @@ export const metadata: Metadata = {
     template: '%s | Duck Family Team',
   },
   description:
-    'Google Ads kampanje, Google Business profil, sajtovi i AI agenti za firme u Srbiji. Merimo pozive i upite, ne klikove. Besplatna konsultacija.',
+    'Google Ads kampanje, Google Business profil i sajtovi za firme u Beogradu i Srbiji. Merimo pozive i upite, ne klikove. Besplatna konsultacija.',
   authors: [{ name: 'Duck Family Team', url: siteUrl }],
   creator: 'Duck Family Team',
   publisher: 'Duck Family Team',
@@ -115,12 +124,12 @@ const webSiteSchema = {
   '@id': `${siteUrl}/#sajt`,
   name: 'Duck Family Team',
   url: siteUrl,
-  description: 'Agencija za Google Ads, Google Business profil, izradu sajtova i AI agente za firme u Srbiji.',
+  description: 'Agencija za Google Ads, Google Business profil i izradu sajtova za firme u Beogradu i Srbiji.',
   inLanguage: 'sr-Latn-RS',
   publisher: { '@id': ORGANIZATION_ID },
 }
 
-const googleMapsUrl = 'https://www.google.com/maps?cid=13771670212645560743'
+const googleMapsUrl = MAPA_URL
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -129,21 +138,21 @@ const organizationSchema = {
   // Naziv mora da bude identičan nazivu na Google Business profilu, koji je
   // 20.08.2026 skraćen na „Duck Family Team". Stari, duži oblik ostaje kao
   // alternateName jer se po njemu ljudi i dalje pretražuju.
-  name: 'Duck Family Team',
+  name: NAZIV,
   alternateName: 'Duck Family Team - Online Marketing',
   url: siteUrl,
   logo: `${siteUrl}/img/logo-za-nasu-agenciju.png`,
   image: `${siteUrl}/img/logo-za-nasu-agenciju.png`,
-  description: 'Agencija za Google Ads, Google Business profil, izradu sajtova i AI agente za firme u Srbiji.',
-  telephone: '+381643877524',
-  email: 'stankovic.s.nikola@gmail.com',
+  description: 'Agencija za Google Ads, Google Business profil i izradu sajtova za firme u Beogradu i Srbiji.',
+  telephone: TELEFON,
+  email: MEJL,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Porodice Josipović 2',
-    addressLocality: 'Sremčica',
-    addressRegion: 'Beograd',
-    postalCode: '11253',
-    addressCountry: 'RS',
+    streetAddress: ADRESA.ulica,
+    addressLocality: ADRESA.mesto,
+    addressRegion: ADRESA.grad,
+    postalCode: ADRESA.postanskiBroj,
+    addressCountry: ADRESA.drzava,
   },
   hasMap: googleMapsUrl,
   // Isti oblik kao na stranicama usluga (app/usluge/*), da sve stranice
@@ -153,9 +162,8 @@ const organizationSchema = {
     { '@type': 'Country', name: 'Serbia' },
     { '@type': 'City', name: 'Beograd' },
   ],
-  // Radno vreme je isto kao na Google Business profilu: svih sedam dana
-  // 09:00–22:00. Vreme se na sajtu vidi i u futeru i na /kontakt, pa ta tri
-  // mesta moraju da ostanu identična kad se jednog dana promeni.
+  // Radno vreme je isto kao na Google Business profilu: svih sedam dana,
+  // vrednost iz lib/firma.ts, koju čitaju i futer i /kontakt.
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: [
@@ -167,12 +175,12 @@ const organizationSchema = {
       'Saturday',
       'Sunday',
     ],
-    opens: '09:00',
-    closes: '22:00',
+    opens: RADNO_VREME.otvara,
+    closes: RADNO_VREME.zatvara,
   },
   sameAs: ['https://www.instagram.com/duckfamilyteam/', googleMapsUrl],
   priceRange: '$$',
-  serviceType: ['Google Ads', 'Google Business profil', 'Izrada sajtova', 'AI agenti'],
+  serviceType: ['Google Ads', 'Google Business profil', 'Izrada sajtova'],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

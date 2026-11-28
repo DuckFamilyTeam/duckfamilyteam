@@ -400,6 +400,11 @@ main, header, footer { position: relative; z-index: 2; }
   color: var(--wine-text);
   transform: scale(1.06);
 }
+/* `.rv-in` daje `clip-path: inset(0)` svakom otkrivenom elementu, a krug koji se
+   poveća na 1.06 izlazi 2 px van koraka, pa mu je leva ivica bila odsečena
+   (vizuelna provera P3, nalaz 2, 390 px). Korak ne koristi clip otkrivanje. */
+.js [data-step].rv-in { clip-path: none; }
+
 
 /* Linija ispod metrike koja izraste kad kartica uđe u kadar. */
 .metric-line {

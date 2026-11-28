@@ -18,33 +18,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date('2026-10-09'),
+      lastModified: new Date('2026-11-27'),
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
       url: `${baseUrl}/usluge/google-ads`,
-      lastModified: new Date('2026-10-09'),
+      lastModified: new Date('2026-11-27'),
       changeFrequency: 'monthly',
       priority: 0.95,
     },
     {
       url: `${baseUrl}/usluge/izrada-sajtova`,
-      lastModified: new Date('2026-10-09'),
+      lastModified: new Date('2026-11-27'),
       changeFrequency: 'monthly',
       priority: 0.95,
     },
     {
       url: `${baseUrl}/usluge/google-business-profil`,
-      lastModified: new Date('2026-11-17'),
+      lastModified: new Date('2026-11-27'),
       changeFrequency: 'monthly',
       priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/usluge/ai-agenti`,
-      lastModified: new Date('2026-09-28'),
-      changeFrequency: 'monthly',
-      priority: 0.9,
     },
     {
       url: `${baseUrl}/rezultati`,
@@ -54,13 +48,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/rezultati/mobilni-vulkanizer-milan`,
-      lastModified: new Date('2026-10-09'),
+      lastModified: new Date('2026-11-27'),
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/cene`,
-      lastModified: new Date('2026-10-05'),
+      lastModified: new Date('2026-11-27'),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -72,14 +66,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/kontakt`,
-      lastModified: new Date('2026-07-28'),
+      lastModified: new Date('2026-11-27'),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/blog`,
       // Datum poslednjeg objavljenog teksta. Menja se kad izađe nov post.
-      lastModified: new Date('2026-11-20'),
+      // 2026-11-27: ispravljena vremena čitanja u listi (bez novog teksta).
+      lastModified: new Date('2026-11-27'),
       changeFrequency: 'weekly',
       priority: 0.9,
     },

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
+import { slucajMilanBrojke } from '@/lib/slucajMilan'
 
 export type Metrika = {
   /** Konačna vrednost. Server je ispisuje kao tekst, JS je samo animira do nje. */
@@ -40,7 +41,10 @@ export default function Metrics({ metrike }: { metrike: Metrika[] }) {
           </h2>
         </div>
 
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {metrike.length === 1 ? (
+          <Traka m={metrike[0]} />
+        ) : (
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {metrike.map((m, i) => {
             const sadrzaj = (
               <>
@@ -78,7 +82,64 @@ export default function Metrics({ metrike }: { metrike: Metrika[] }) {
             )
           })}
         </ul>
+        )}
       </div>
     </section>
+  )
+}
+
+/**
+ * Jedan dokaz kao široka traka preko cele mreže (vizuelna provera P3, nalaz 1):
+ * dok Places API ne vraća ocenu, ostaje samo jedna metrika, a kartica od
+ * četvrtine širine je ostavljala tri četvrtine trake praznim i samo ponavljala
+ * broj iz heroja. Traka dodaje brojke iz kojih je povraćaj izračunat.
+ */
+function Traka({ m }: { m: Metrika }) {
+  const brojke = slucajMilanBrojke.filter((b) => b.label !== 'Povraćaj')
+  const sadrzaj = (
+    <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:gap-16 lg:items-center">
+      <div>
+        <span
+          className="block font-display font-medium text-7xl md:text-8xl text-wine-text leading-none tabular-nums"
+          data-count={m.broj}
+          data-decimals={m.decimale ?? 0}
+          data-suffix={m.sufiks ?? ''}
+        >
+          {formatiraj(m)}
+        </span>
+      </div>
+      <div>
+        <p className="text-base md:text-lg text-ink-muted leading-relaxed max-w-[50ch] mb-6">{m.opis}</p>
+        <dl className="grid grid-cols-3 gap-4 border-t border-ink-border pt-5 max-w-xl">
+          {brojke.map((b) => (
+            <div key={b.label}>
+              <dt className="font-mono text-[11px] uppercase tracking-widest text-ink-muted mb-1">{b.label}</dt>
+              <dd className="font-display font-medium text-xl md:text-2xl text-ink-text whitespace-nowrap">{b.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {m.href && (
+          <span className="inline-flex items-center gap-2 text-sm font-medium text-ink-text mt-6">
+            Pročitaj ceo slučaj <span className="arrow-fx">→</span>
+          </span>
+        )}
+      </div>
+      <span
+        aria-hidden="true"
+        className="metric-line absolute left-0 right-0 bottom-0 h-[2px] bg-gradient-to-r from-wine to-wine-text"
+      />
+    </div>
+  )
+  const klase = 'lift relative block bg-ink-bg border border-ink-border rounded-2xl p-7 md:p-10 overflow-hidden'
+  return (
+    <div data-rv="up">
+      {m.href ? (
+        <Link href={m.href} className={`${klase} hover:border-ink-border-strong group`}>
+          {sadrzaj}
+        </Link>
+      ) : (
+        <div className={klase}>{sadrzaj}</div>
+      )}
+    </div>
   )
 }

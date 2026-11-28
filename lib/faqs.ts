@@ -1,10 +1,8 @@
 /**
  * Jedan izvor istine za FAQ na početnoj strani.
  *
- * Ranije su pitanja i odgovori postojali u dve kopije — jednom u JSON-LD-u na
- * početnoj, jednom u komponenti akordiona — i kopije su se razišle. Google
- * traži da FAQPage markup doslovno odgovara vidljivom tekstu, pa se sada i
- * schema i vidljivi sadržaj generišu iz iste liste.
+ * FAQPage markup je uklonjen 2026-11-27 (odluka vlasnika): Google ga od maja 2026
+ * ne prikazuje kao rich result (`znanje/08`). Pitanja ostaju vidljiva na stranici.
  */
 
 import { sajtCenaMin, sajtCenaMax, gbpOsnovnaCena, gbpPostavkaCena, adsVodjenjeCena } from '@/lib/cenaPodaci'
@@ -58,19 +56,3 @@ export const homeFaqs: Faq[] = [
       'Nijedna ozbiljna agencija ne može da garantuje tačnu poziciju, jer Google algoritam nije pod nečijom kontrolom. Ono što garantujemo je transparentan rad, primena proverenih SEO i Google Ads tehnika i mesečno izveštavanje o napretku.',
   },
 ]
-
-/** FAQPage schema izvedena iz iste liste koju korisnik i vidi na stranici. */
-export function faqPageSchema(faqs: Faq[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  }
-}

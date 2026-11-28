@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { TELEFON, TELEFON_PRIKAZ, MEJL } from '@/lib/firma'
 
 const url = 'https://www.duckfamilyteam.online/politika-privatnosti'
 
@@ -77,14 +78,14 @@ export default function PolitikaPrivatnostiPage() {
               <p>
                 Kontakt za sva pitanja o podacima:{' '}
                 <a
-                  href="mailto:stankovic.s.nikola@gmail.com"
+                  href={`mailto:${MEJL}`}
                   className="text-wine-text underline underline-offset-2 hover:text-ink-text transition"
                 >
-                  stankovic.s.nikola@gmail.com
+                  {MEJL}
                 </a>{' '}
                 ili{' '}
-                <a href="tel:+381643877524" className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
-                  +381 64 387 7524
+                <a href={`tel:${TELEFON}`} className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
+                  {TELEFON_PRIKAZ}
                 </a>
                 .
               </p>
@@ -215,10 +216,10 @@ export default function PolitikaPrivatnostiPage() {
               <p>
                 Za bilo koje od ovih prava pišite nam na{' '}
                 <a
-                  href="mailto:stankovic.s.nikola@gmail.com"
+                  href={`mailto:${MEJL}`}
                   className="text-wine-text underline underline-offset-2 hover:text-ink-text transition"
                 >
-                  stankovic.s.nikola@gmail.com
+                  {MEJL}
                 </a>
                 . Odgovaramo u roku od 30 dana. Ako smatrate da vam je pravo povređeno, možete
                 podneti pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o

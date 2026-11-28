@@ -16,15 +16,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: url,
   },
-  keywords: [
-    'Google Ads servis bele tehnike',
-    'Google Ads za servisere',
-    'pogrešne pretrage Google Ads',
-    'termini pretrage Google Ads',
-    'optimization score preporuke',
-    'Performance Max ili Search kampanja',
-    'Duck Family Team',
-  ],
   openGraph: {
     title: naslov,
     description:

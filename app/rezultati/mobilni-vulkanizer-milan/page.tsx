@@ -109,7 +109,7 @@ export default function MilanCaseStudyPage() {
           {/* ── COPY ── */}
           <section className="mb-16 max-w-3xl">
             <p className="text-lg text-ink-text leading-relaxed mb-4">
-              Milan vozi mobilni servis za gume u Beogradu. Pre saradnje, telefon mu je zvonio povremeno. Sarađujemo od maja 2026. U prvih pet meseci (maj–septembar 2026) uložio je 7.150 evra u kampanju i sajt, primio 1.109 poziva i potvrdio 706 terena. Neto zarada, kada su plaćeni svi troškovi, radnici i popravke, iznosila je 21.850 evra. To je 306 odsto povraćaja na uloženo, prema našem obračunu na osnovu ovih brojki. Kampanja se i dalje vodi.
+              Milan vozi mobilni servis za gume u Beogradu. Pre saradnje, telefon mu je zvonio povremeno. Sarađujemo od maja 2026. U prvih pet meseci (od maja do septembra 2026) uložio je 7.150 evra u kampanju i sajt, primio 1.109 poziva i potvrdio 706 terena. Neto zarada, kada su plaćeni svi troškovi, radnici i popravke, iznosila je 21.850 evra. To je 306 odsto povraćaja na uloženo, prema našem obračunu na osnovu ovih brojki. Kampanja se i dalje vodi.
             </p>
             <p className="text-ink-muted text-sm leading-relaxed">
               Uloženo je dato u dinarima (839.000 RSD) i preračunato u evre po srednjem kursu

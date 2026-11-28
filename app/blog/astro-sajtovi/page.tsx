@@ -13,16 +13,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/astro-sajtovi',
   },
-  keywords: [
-    'Astro framework',
-    'Astro sajt',
-    'Island Architecture',
-    'ultrabrzi sajt',
-    'SEO optimizacija Srbija',
-    'Lighthouse 100',
-    'web development Srbija',
-    'Duck Family Team',
-  ],
   openGraph: {
     title: 'Astro sajtovi: kada su najbolji izbor, a kada nisu',
     description: 'Island Architecture, nulti JavaScript i Lighthouse score 100. I jasna granica: kada je Astro prava odluka, a kada Next.js.',

@@ -15,30 +15,24 @@ import Testimonials from '@/components/Testimonials'
 import StickyCta from '@/components/StickyCta'
 import { getGoogleReviewsSummary, getGoogleReviews } from '@/lib/googleReviews'
 import { blogPosts } from '@/lib/blogPosts'
-import { faqPageSchema, homeFaqs } from '@/lib/faqs'
+import { homeFaqs } from '@/lib/faqs'
 import { adsVodjenjeCena, adsStavke, formatEvra } from '@/lib/cenaPodaci'
 
 const pocetnaPostavkaCena = adsStavke.find((s) => s.id === 'postavka')!.cena
 
 export const metadata: Metadata = {
-  // Naslov i opis prepisani 2026-10-05 po GSC podacima (stavka 78), ne po pretpostavci.
-  // Prikaze na početnu donose upiti `reklamiranje firme` (9 prikaza, poz. 7,1),
-  // `digitalni marketing` (5, poz. 7,8), `lokalni seo` (4, poz. 1), `online marketing`
-  // i `reklamiranje na internetu` (poz. 1). Stari naslov je imao dva problema:
-  // (1) akronim „GBP“ ne prepoznaje onaj ko traži `reklamiranje firme`;
-  // (2) „Beograd“ protivreči `_KLIJENT_INFO.md`, gde područje opsluživanja JESTE Srbija,
-  //     a pozicioniranje izričito kaže da se ne takmičimo za „izrada sajtova Beograd“.
-  //     GSC uz to beleži i upit `family team raska`, dakle ni saobraćaj nije samo Beograd.
+  // Naslov i opis prepisani 2026-10-05 po GSC podacima (stavka 78, CTR eksperiment).
+  // Akronim „GBP“ ne prepoznaje onaj ko traži `reklamiranje firme`, pa ga nema u naslovu.
+  // Pozicioniranje je od 2026-11-25 (odluka vlasnika, `_KLIJENT_INFO.md`): Beograd je
+  // prioritet, cela Srbija kad nas klijent pozove ili pronađe. Primarna reč početne je
+  // „marketing agencija Beograd“ (`kljucne-reci.md`); naslov i tekst menja sesija P4-4,
+  // posle čitanja rezultata CTR eksperimenta u GSC-u.
   title: 'Reklamiranje firme na Google-u | Duck Family Team',
   description:
     'Vodimo Google Ads kampanje i Google Business profil, i pravimo sajtove sa ugrađenim SEO-om. Fokus na pozivima, ne na klikovima. Besplatna konsultacija.',
   // Bez kose crte na kraju, da se poklopi sa sitemap.ts.
   alternates: { canonical: 'https://www.duckfamilyteam.online' },
 }
-
-// FAQPage schema i vidljivi akordion sada dolaze iz istog izvora (lib/faqs.ts),
-// pa markup i tekst na stranici ne mogu više da se raziđu.
-const faqSchema = faqPageSchema(homeFaqs)
 
 const koraci = [
   {
@@ -82,12 +76,6 @@ const usluge = [
     naslov: 'Google Business profil',
     opis: 'Postavljanje i optimizacija profila da vas klijenti pronađu lokalno.',
   },
-  {
-    href: '/usluge/ai-agenti',
-    oznaka: 'Novo',
-    naslov: 'AI agenti i automatizacija',
-    opis: 'Agenti koji odgovaraju klijentima i zakazuju termine, i automatizacija ponavljajućih zadataka.',
-  },
 ]
 
 export default async function Home() {
@@ -119,10 +107,6 @@ export default async function Home() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
       <Navbar />
       <main id="glavni-sadrzaj" className="pt-24">
 
@@ -194,12 +178,14 @@ export default async function Home() {
                   data-hero-in
                   style={{ '--d': '240ms' } as React.CSSProperties}
                 >
+                  {/* Isti tekst i isti cilj kao na stranicama usluga (P-7, opcija a):
+                      forma u futeru ove stranice, posetilac ostaje na stranici. */}
                   <Link
-                    href="/kontakt"
+                    href="#kontakt"
                     data-magnetic
                     className="btn-fx bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center shadow-lg shadow-wine/20"
                   >
-                    <span>Besplatna konsultacija</span>
+                    <span>Zakažite besplatnu konsultaciju</span>
                   </Link>
                   <PhoneCta location="pocetna_hero" className="press px-8 py-5 rounded-xl text-base" />
                 </div>
@@ -241,7 +227,7 @@ export default async function Home() {
                   <div className="font-display font-medium text-3xl text-wine-text leading-none">
                     306%
                   </div>
-                  <p className="text-base md:text-xs text-ink-muted leading-relaxed">
+                  <p className="text-base md:text-sm text-ink-muted leading-relaxed">
                     <strong className="text-ink-text font-medium">Mobilni Vulkanizer Milan.</strong>{' '}
                     Povraćaj na uloženo za pet meseci, naš obračun na osnovu brojki klijenta.{' '}
                     <span className="text-wine-text group-hover:text-ink-text transition-colors">
@@ -295,14 +281,15 @@ export default async function Home() {
               </div>
             </div>
 
-            {/* Ovo je h2, a sve tri kartice ispod su h3 — ranije je prva kartica
-                bila h2 a druge dve h3, iako su na istom nivou. */}
+            {/* Ovo je h2, a sve kartice ispod su h3 — ranije je prva kartica
+                bila h2 a ostale h3, iako su na istom nivou. */}
             <h2 className="font-mono text-xs uppercase tracking-widest text-ink-muted mb-4" data-rv="up">
               Izaberite šta vam je potrebno
             </h2>
             {/* Asimetrični bento iz dizajn sistema (resursi_brenda.md, „Layout“):
-                Google Ads je najveća kartica, jer je to glavna usluga. Ranije su sve
-                četiri kartice bile iste veličine. */}
+                Google Ads je najveća kartica (dve kolone, dva reda), a druge dve
+                usluge stoje jedna ispod druge desno od nje, svaka preko dve kolone.
+                Tri kartice od 2026-11-27, kad je usluga AI agenti uklonjena. */}
             <div
               className="grid sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3.5"
               style={{ perspective: '1200px' }}
@@ -319,7 +306,7 @@ export default async function Home() {
                     className={`group bg-ink-surface hover:bg-ink-surface-hover border hover:border-wine rounded-2xl flex flex-col justify-between ${
                       glavna
                         ? 'sm:col-span-2 lg:row-span-2 border-ink-border-strong p-8 md:p-10 min-h-[260px] lg:min-h-[420px]'
-                        : `border-ink-border p-8 min-h-[200px] ${i === usluge.length - 1 ? 'lg:col-span-2' : ''}`
+                        : 'border-ink-border p-8 min-h-[200px] lg:col-span-2'
                     }`}
                   >
                     <div>
@@ -388,15 +375,18 @@ export default async function Home() {
 
             {/* Linija koja povezuje korake se crta kako posetilac skroluje.
                 Vodi oko kroz korake umesto da ih baci sve odjednom. */}
-            <div className="relative grid gap-5" data-steps>
+            {/* Na telefonu: krug od 40 px u istom redu sa naslovom, linija ispod
+                kruga vezuje korake (P3 nalaz 2: broj se čitao kao kraj prethodnog
+                koraka). Od md naviše raspored je isti kao ranije. */}
+            <div className="relative grid gap-10 md:gap-5" data-steps>
               <div
                 aria-hidden="true"
-                className="absolute left-[27px] top-3 bottom-3 w-0.5 bg-ink-border hidden md:block"
+                className="absolute left-[19px] md:left-[27px] top-3 bottom-3 w-0.5 bg-ink-border"
               />
               <div
                 aria-hidden="true"
                 data-steps-fill
-                className="absolute left-[27px] top-3 w-0.5 bg-gradient-to-b from-wine-text to-wine hidden md:block"
+                className="absolute left-[19px] md:left-[27px] top-3 w-0.5 bg-gradient-to-b from-wine-text to-wine"
                 style={{ height: 'calc(100% - 1.5rem)' }}
               />
               {koraci.map((item, i) => (
@@ -405,15 +395,15 @@ export default async function Home() {
                   data-step
                   data-rv="left"
                   data-rv-delay={i * 90}
-                  className="relative grid md:grid-cols-[56px_1fr] gap-5 items-start"
+                  className="relative grid grid-cols-[40px_1fr] md:grid-cols-[56px_1fr] gap-4 md:gap-5 items-start"
                 >
-                  <div className="step-dot w-14 h-14 rounded-full bg-ink-bg border-2 border-ink-border grid place-items-center font-display text-lg text-ink-muted relative z-10">
+                  <div className="step-dot w-10 h-10 md:w-14 md:h-14 rounded-full bg-ink-bg border-2 border-ink-border grid place-items-center font-display text-base md:text-lg text-ink-muted relative z-10">
                     {item.n}
                   </div>
-                  <div className="pt-2">
+                  <div className="pt-1.5 md:pt-2">
                     <h3 className="font-display font-medium text-lg text-ink-text mb-2">{item.t}</h3>
                     {/* 16px na telefonu, 15px od md nadalje kao i do sada. */}
-                    <p className="text-ink-muted text-base md:text-[15px] leading-relaxed max-w-2xl">
+                    <p className="text-ink-muted text-base md:text-[15px] leading-relaxed max-w-[65ch]">
                       {item.d}
                     </p>
                   </div>
@@ -458,7 +448,7 @@ export default async function Home() {
                 su se videli samo na stranici O nama. Prikazani kao tamne kartice sa
                 bedžom umesto sirovih belih screenshotova (dizajn-kritičar, 2026-09-27):
                 bela pozadina originalnih slika je bila najsvetlija površina na sajtu. */}
-            <AnimatedSection className="grid grid-cols-2 gap-4" smer="left">
+            <AnimatedSection className="grid grid-cols-2 gap-4 order-2 md:order-1" smer="left">
               <a
                 href="/img/nikola-stankovic-slika-sertifikata.png"
                 target="_blank"
@@ -488,7 +478,8 @@ export default async function Home() {
                 </div>
               </a>
             </AnimatedSection>
-            <AnimatedSection delay={100} smer="right">
+            {/* Na telefonu tekst ide pre kartica sertifikata (vizuelna provera P3, nalaz 10). */}
+            <AnimatedSection delay={100} smer="right" className="order-1 md:order-2">
               <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">O nama</div>
               <PotezRazdelnik className="mb-4" />
               <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-4">
@@ -556,28 +547,35 @@ export default async function Home() {
               </div>
             </AnimatedSection>
 
-            <div className="grid md:grid-cols-3 gap-6">
-              {blogPosts.slice(0, 3).map((post, i) => (
-                <AnimatedSection key={post.slug} delay={i * 100}>
+            {/* Dve kartice u redu od md, tri od lg; na md treća ide preko cele
+                širine sa slikom levo (vizuelna provera P3, nalaz 12: tri kartice
+                od ~207 px lomile su meta red i naslove u 4 do 5 redova). */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {blogPosts.slice(0, 3).map((post, i) => {
+                const siroka = i === 2
+                return (
+                <AnimatedSection key={post.slug} delay={i * 100} className={siroka ? 'md:col-span-2 lg:col-span-1' : ''}>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="group bg-ink-surface hover:bg-ink-surface-hover border border-ink-border hover:border-wine rounded-2xl overflow-hidden flex flex-col h-full transition-colors"
+                    className={`group bg-ink-surface hover:bg-ink-surface-hover border border-ink-border hover:border-wine rounded-2xl overflow-hidden flex flex-col h-full transition-colors ${
+                      siroka ? 'md:flex-row lg:flex-col' : ''
+                    }`}
                   >
-                    <div className="h-44 relative overflow-hidden">
+                    <div className={`h-44 relative overflow-hidden ${siroka ? 'md:h-auto md:w-2/5 md:shrink-0 lg:h-44 lg:w-auto' : ''}`}>
                       <Image
                         src={post.img}
                         unoptimized
                         alt={post.title}
                         fill
                         className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
                       <span className="absolute top-4 left-4 bg-wine text-ink-text text-[10px] font-mono uppercase px-3 py-1.5 rounded-full tracking-widest">
                         {post.tag}
                       </span>
                     </div>
                     <div className="p-6 flex-1 flex flex-col">
-                      <div className="flex items-center gap-3 font-mono text-ink-muted text-xs uppercase tracking-widest mb-3">
+                      <div className="flex items-center gap-3 font-mono text-ink-muted text-xs uppercase tracking-widest mb-3 whitespace-nowrap">
                         <span>{post.date}</span>
                         <span>·</span>
                         <span>{post.readTime} čitanja</span>
@@ -593,7 +591,8 @@ export default async function Home() {
                     </div>
                   </Link>
                 </AnimatedSection>
-              ))}
+                )
+              })}
             </div>
           </div>
         </section>

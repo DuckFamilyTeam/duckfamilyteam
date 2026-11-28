@@ -89,7 +89,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       'Besplatan je i gradi poverenje pre nego što neko klikne na vaš sajt. Saznajte kako da ga pametno napravite i optimizujete, za male, srednje i velike firme.',
     date: '2026-07-23',
-    readTime: '9 min',
+    readTime: '5 min',
   },
   {
     slug: 'astro-sajtovi',
@@ -107,9 +107,9 @@ export const blogPosts: BlogPost[] = [
     tag: 'Google Ads',
     title: 'Zašto vaši Google oglasi troše novac bez konverzija?',
     excerpt:
-      'Otkrijte 3 najčešće greške koje prave početnici i kako da podesite Smart Bidding da radi za vaš profit.',
+      'Otkrijte 7 najčešćih grešaka koje prave početnici i kako da podesite Smart Bidding da radi za vaš profit.',
     date: '2026-04-01',
-    readTime: '5 min',
+    readTime: '10 min',
   },
   {
     slug: 'seo-2026',
@@ -119,7 +119,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       'Google algoritam se menja. Fokus se pomera sa kucanja reči na nameru korisnika. Saznajte kako da dominirate.',
     date: '2026-03-15',
-    readTime: '7 min',
+    readTime: '8 min',
   },
   {
     slug: 'ga4-vodic',
@@ -129,6 +129,6 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       'Ne dozvolite da vas gomila brojeva zbuni. Fokusirajte se na ove 3 metrike koje direktno pokazuju koliko zarađujete.',
     date: '2026-02-28',
-    readTime: '6 min',
+    readTime: '11 min',
   },
 ]

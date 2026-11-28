@@ -1,43 +1,43 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import NewsletterForm from '@/components/NewsletterForm'
 import Potpis from '@/components/Potpis'
+import { gbpOsnovnaCena, gbpPostavkaCena } from '@/lib/cenaPodaci'
+
+/**
+ * Tekst prepisan 2026-11-28 (P4-1, nalazi N-029, N-031, N-037, N-040).
+ * Svaka tvrdnja o Google-u ima izvor u listi „Izvori" na dnu, proveren na zvaničnoj
+ * stranici 2026-11-28. Cene se čitaju iz lib/cenaPodaci.ts, ne prepisuju se ručno.
+ */
+
+const NASLOV = 'Google Business profil: vodič za lokalne firme'
+const OPIS =
+  'Kako se Google Business profil podešava i vodi: naziv, kategorija, adresa ili područje rada, recenzije i objave. Šta Google piše, a šta su samo mišljenja.'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Google Business Profil: vaš najjači marketinški alat' },
-  description:
-    'Kako Google Business Profil gradi poverenje i donosi pozive, za male, srednje i velike firme. Vodič za podešavanje, kategorije i optimizaciju.',
+  title: { absolute: 'Google Business profil: vodič za firme u Srbiji' },
+  description: OPIS,
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/google-business-profil',
   },
-  keywords: [
-    'Google Business Profil',
-    'Google My Business optimizacija',
-    'GBP optimizacija Srbija',
-    'lokalni SEO Srbija',
-    'local pack rangiranje',
-    'Google Maps oglašavanje',
-    'poverenje klijenata Google recenzije',
-    'GBP za male firme',
-    'GBP za više lokacija',
-    'Duck Family Team',
-  ],
   openGraph: {
-    title: 'Google Business Profil: vodič za više poziva i poseta',
-    description: 'Kako mala, srednja i velika firma grade poverenje i vidljivost preko Google Business Profila.',
+    title: 'Google Business profil: vodič za firme u Srbiji',
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/blog/google-business-profil',
     type: 'article',
     publishedTime: '2026-07-23',
+    modifiedTime: '2026-11-28',
     authors: ['Duck Family Team'],
     images: [
       {
         url: 'https://www.duckfamilyteam.online/img/blog/google-business-profil.png',
         width: 1200,
         height: 630,
-        alt: 'Google Business Profil na mapi',
+        alt: 'Google Business profil na mapi',
       },
     ],
   },
@@ -46,13 +46,12 @@ export const metadata: Metadata = {
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'Google Business Profil: Zašto je vaš najjači marketinški alat',
-  description:
-    'Kako Google Business Profil gradi poverenje kod klijenata i donosi više poziva i poseta, za male, srednje i velike firme.',
+  headline: NASLOV,
+  description: OPIS,
   image: 'https://www.duckfamilyteam.online/img/blog/google-business-profil.png',
   datePublished: '2026-07-23',
-  dateModified: '2026-07-23',
-  wordCount: 1600,
+  dateModified: '2026-11-28',
+  wordCount: 988,
   author: {
     '@type': 'Organization',
     name: 'Duck Family Team',
@@ -78,21 +77,67 @@ const breadcrumbSchema = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Početna', item: 'https://www.duckfamilyteam.online' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.duckfamilyteam.online/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Google Business Profil', item: 'https://www.duckfamilyteam.online/blog/google-business-profil' },
+    { '@type': 'ListItem', position: 3, name: 'Google Business profil', item: 'https://www.duckfamilyteam.online/blog/google-business-profil' },
   ],
 }
+
+const izvori: { naziv: string; url: string }[] = [
+  { naziv: 'Google, lokalno rangiranje', url: 'https://support.google.com/business/answer/7091' },
+  { naziv: 'Google, pravila za Business Profile (naziv, kategorije, adresa i područje rada)', url: 'https://support.google.com/business/answer/3038177' },
+  { naziv: 'Google, pravila za recenzije', url: 'https://support.google.com/contributionpolicy/answer/7400114' },
+  { naziv: 'Google, gašenje poruka i istorije poziva', url: 'https://support.google.com/business/answer/14919056' },
+  { naziv: 'Google, povezivanje profila sa GA4', url: 'https://support.google.com/analytics/answer/16930347' },
+  { naziv: 'Whitespark, Local Search Ranking Factors 2026 (anketa)', url: 'https://whitespark.ca/local-search-ranking-factors/' },
+  { naziv: 'BrightLocal, Local Consumer Review Survey 2026 (SAD)', url: 'https://www.brightlocal.com/research/local-consumer-review-survey/' },
+]
+
+// Vizuelna provera P4-1 krug 1: #23 (najviše ~66 znakova u redu na 1440; em, ne ch: u ovom fontu je „0" šire od prosečnog slova), #27 (naslovi bez
+// jedne reči u poslednjem redu), #30 (liste sa istim proredom kao pasusi).
+const H2 = 'font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance'
+const P = 'leading-relaxed max-w-[32em]'
+const LINK = 'text-wine-text underline hover:no-underline'
+
+function Lista({ stavke, znak = '→' }: { stavke: ReactNode[]; znak?: string }) {
+  return (
+    <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em]">
+      {stavke.map((item, i) => (
+        <li key={i} className="flex items-start gap-3">
+          <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1" aria-hidden="true">{znak}</span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const koraci: { naslov: string; tekst: string }[] = [
+  {
+    naslov: 'Naziv',
+    tekst: 'Upisuje se stvarni naziv firme, isti kao na tabli: bez grada, usluge, slogana i broja telefona. Google piše da nepotrebne informacije u nazivu mogu da dovedu do suspenzije profila. „Vulkanizer Beograd 0-24“ je rizik; „Auto servis Petrović“ nije.',
+  },
+  {
+    naslov: 'Kategorija',
+    tekst: 'Google savetuje što manje kategorija, i to onih koje dovršavaju rečenicu „Ova firma JESTE ___“. Naš profil ima primarnu „Marketing agency“ i tri dodatne kategorije.',
+  },
+  {
+    naslov: 'Adresa ili područje rada',
+    tekst: 'Firma koja ide kod klijenata (mobilni servis, majstor, dostava) sakriva adresu i upisuje područje rada; Google piše da ono ne treba da bude dalje od oko dva sata vožnje. Firma kod koje klijenti dolaze mora na adresi da ima stalnu tablu sa nazivom i nekoga ko ih prima u radnom vremenu. Mi imamo tablu u Sremčici i primamo klijente svakog dana od 9 do 22 časa, pa nam je adresa vidljiva.',
+  },
+  {
+    naslov: 'Naziv, adresa i telefon svuda isti',
+    tekst: 'Na profilu, na sajtu i u direktorijumima. Telefon pišemo sa +381, a adresu uvek istim oblikom. „Bulevar kralja Aleksandra 73“ i „Bul. kralja Aleksandra 73“ su za poređenje dve različite adrese.',
+  },
+  {
+    naslov: 'Radno vreme',
+    tekst: 'Upisuje se vreme kad klijent može da dođe ili pozove, plus praznično radno vreme: Nova godina, Božić 7. januara, Sretenje, Uskrs, 1. i 2. maj, Dan primirja 11. novembra.',
+  },
+]
 
 export default function GoogleBusinessProfilPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Navbar />
       <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-4 md:px-6">
         <article className="max-w-4xl mx-auto">
@@ -102,25 +147,21 @@ export default function GoogleBusinessProfilPage() {
             <span>/</span>
             <Link href="/blog" className="hover:text-ink-text transition">Blog</Link>
             <span>/</span>
-            <span className="text-ink-text">Google Business Profil</span>
+            <span className="text-ink-text">Google Business profil</span>
           </nav>
 
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
-              Google Business Profil
+              Google Business profil
             </span>
-            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2">
-              Google Business Profil: vaš najjači, a najčešće zanemareni alat
+            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
+              {NASLOV}
             </h1>
             <Potpis className="mx-auto -mt-1 mb-8" />
             <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
-              Besplatan je, prati vas svaki dan na vrhu pretrage i gradi poverenje pre nego što neko uopšte klikne na vaš sajt. A opet, većina firmi ga podesi jednom i nikad se ne vrati.
+              Besplatan je i klijent ga vidi pre vašeg sajta. Ovde je šta Google o njemu piše i kako vodimo sopstveni profil.
             </p>
-            {/* Razdelnik "·" grupisan UZ sledecu stavku (ne sopstveni flex
-                child): na uskom ekranu se lomi zajedno s njom, pa ne ostaje
-                da visi sam na kraju reda (vizuelna provera, krug 7,
-                ispravka 4b). */}
             {/* Autor u svom redu ispod 640 px, pa datum i vreme čitanja zajedno u jednom.
                 Ranije je razdelnik „·" završavao ili počinjao red na telefonu
                 (vizuelna provera, krugovi 10 i 12, ispravka 3d). */}
@@ -128,7 +169,12 @@ export default function GoogleBusinessProfilPage() {
               <span className="block sm:inline">Duck Family Team</span>
               <span className="hidden sm:inline"> · </span>
               <span className="block sm:inline whitespace-nowrap">
-                <time dateTime="2026-07-23">23. jul 2026.</time> · 9 min čitanja
+                <time dateTime="2026-07-23">23. jul 2026.</time> · 5 min čitanja
+              </span>
+              {/* Datum izmene (vlasnik, 2026-11-28): tekst je prepisan u P4-1 i navodi događaje
+                  posle datuma objave. Isti datum je dateModified u BlogPosting. */}
+              <span className="block mt-1">
+                Ažurirano <time dateTime="2026-11-28">28. novembra 2026.</time>
               </span>
             </div>
           </div>
@@ -136,7 +182,7 @@ export default function GoogleBusinessProfilPage() {
           <Image
             src="/img/blog/google-business-profil.svg"
             unoptimized
-            alt="Google Business Profil na mapi, Duck Family Team"
+            alt="Google Business profil na mapi, Duck Family Team"
             width={1200}
             height={600}
             className="w-full h-[250px] md:h-[500px] object-cover rounded-2xl mb-12 md:mb-16 border border-ink-border"
@@ -145,214 +191,165 @@ export default function GoogleBusinessProfilPage() {
 
           {/* Content */}
           <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
-            <p className="leading-relaxed">
-              Zamislite nekoga ko upravo treba uslugu koju vi nudite, vodoinstalatera, frizerski salon, agenciju, prodavnicu. Ne otvara vaš sajt. Ne traži vas na Instagramu. Otvara Google Maps ili prostu Google pretragu, ukuca šta mu treba i grad u kom se nalazi, i za tri sekunde vidi tri firme sa mapom, ocenama, slikama i dugmetom{' '}
-              <strong className="text-ink-text font-medium">Pozovi</strong>. To je{' '}
-              <strong className="text-wine-text font-medium">local pack</strong>, i ako vas tu nema, taj klijent je već otišao kod nekog drugog. Nikad neće ni saznati da postojite.
+            {/* #28: dva pasusa uvoda sa istim razmakom kao ostali pasusi. */}
+            <div className="space-y-4 md:space-y-6">
+            <p className={P}>
+              Kad neko u Beogradu ukuca „vulkanizer Zemun“ ili „servis veš mašina Borča“, prvo vidi mapu sa nekoliko firmi, njihovim ocenama i dugmetom za poziv. Podaci u tim karticama dolaze iz Google Business profila, a ne sa sajta. Za firmu koja radi lokalno, Google Business profil je često prvo što klijent o njoj vidi.
             </p>
-            <p className="leading-relaxed">
-              Google Business Profil, skraćeno <strong className="text-ink-text font-medium">GBP</strong> (nekadašnji Google My Business optimizacija je i dalje čest naziv koji ljudi kucaju u pretragu), nije „još jedna stavka na spisku obaveza“. Za veliku većinu lokalnih firmi u Srbiji to je{' '}
-              <strong className="text-ink-text font-medium">prva stranica koju klijent vidi</strong>, pre sajta, pre društvenih mreža, pre bilo čega drugog. Zato je optimizacija GBP-a jedan od najisplativijih poteza u lokalnom SEO-u u Srbiji, i upravo zato zaslužuje mnogo više pažnje nego što obično dobija.
+            <p className={P}>
+              Vođenje profila je jedna od naših usluga, a svoj profil vodimo sami. Profil Duck Family Team otvoren je 24. jula 2026. i verifikovan je. Primarna kategorija mu je „Marketing agency“, a na dan pisanja ima ocenu 5,0 sa 13 recenzija. U tekstu ga koristimo kao primer.
             </p>
-
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Zašto profil nosi toliku težinu
-              </h2>
-              <p className="leading-relaxed">
-                Prema aktuelnim analizama lokalnih faktora rangiranja, signali sa Google Business Profila čine oko{' '}
-                <strong className="text-ink-text font-medium">32% ukupnog rangiranja u local pack-u</strong>, i čak osam od deset najvažnijih faktora dolazi direktno sa vašeg profila, ne sa sajta. Prva pozicija u local pack-u nosi prosečan CTR od skoro 18%. Sve ispod toga, praktično ste nevidljivi.
-              </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
-                    Praktično
-                  </strong>
-                  Dok vaš sajt čeka mesecima da se popne na organsku SEO poziciju, profil pravilno podešen i optimizovan može se progurati u local pack za nedelje. To je najbrži besplatan put do telefona koji zvoni.
-                </p>
-              </div>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Mala, srednja i velika firma, ista alatka, drugačija igra
-              </h2>
-              <p className="leading-relaxed">
-                Nema univerzalnog recepta, jer profil radi različit posao zavisno od veličine firme:
+              <h2 className={H2}>Kako Google bira firme na mapi</h2>
+              <p className={P}>Google navodi tri faktora za lokalne rezultate:</p>
+              <Lista
+                stavke={[
+                  <><strong className="text-ink-text">Relevantnost:</strong> koliko profil odgovara onome što neko traži.</>,
+                  <><strong className="text-ink-text">Udaljenost:</strong> koliko je firma daleko od mesta pretrage.</>,
+                  <><strong className="text-ink-text">Istaknutost:</strong> koliko je firma poznata, između ostalog po linkovima ka njoj i po broju recenzija.</>,
+                ]}
+              />
+              <p className={P}>
+                Koliko koji faktor vredi, Google ne objavljuje. Procenat „uticaja“ recenzija ili kategorije koji ćete naći po blogovima nije Google-ov podatak. Bolju poziciju na mapi, po Google-u, nije moguće platiti.
               </p>
-              <div className="space-y-4">
-                {[
-                  { n: 'Mala', t: 'Zanatlije, saloni, mobilni servisi', d: 'Za veliki broj malih firmi u Srbiji profil je praktično cela online prisutnost, jedina „stranica“ koju klijent ikad vidi. Radno vreme, poziv jednim klikom, pravac do vas. Ovde svaka nedovršena stavka direktno znači propušten posao.' },
-                  { n: 'Srednja', t: 'Firme sa nekoliko lokacija ili širim spektrom usluga', d: 'Ovde je najvažnija doslednost, isti naziv, adresa i telefon na sajtu, profilu i svim direktorijumima, i sekcija usluga koja se poklapa sa onim što piše na sajtu. Google danas aktivno upoređuje jedno sa drugim.' },
-                  { n: 'Velika', t: 'Lanci i firme sa 10+ lokacija', d: 'Individualno upravljanje profilima više nije opcija. Google nudi grupno upravljanje (Business Groups) i grupnu verifikaciju za 10 i više lokacija, jedan nalog, jedinstven pregled svih podružnica, kontrola pristupa za tim i dosledan brend na svakoj adresi.' },
-                ].map((item) => (
-                  <div key={item.n} className="flex gap-4 bg-ink-bg rounded-xl p-4">
-                    <div className="text-sm font-medium text-wine-text select-none shrink-0 w-20 text-right uppercase tracking-wider pt-1">{item.n}</div>
-                    <div>
-                      <div className="font-medium text-ink-text mb-1">{item.t}</div>
-                      <p className="text-ink-muted text-sm leading-relaxed m-0">{item.d}</p>
+              <p className={P}>
+                Postoji i anketa Whitespark (Local Search Ranking Factors 2026): 47 stručnjaka ocenjuje 187 faktora. To je mišljenje ljudi koji nemaju uvid u Google-ov algoritam, i sami to kažu. Mi ga uzimamo kao smernicu.
+              </p>
+            </div>
+
+            <div className="space-y-4 md:space-y-6">
+              <h2 className={H2}>Kako se Google Business profil podešava od početka</h2>
+              {/* #24 i #25: isti oblik koraka kao ListaBezOkvira „koraci" (broj u krugu, mono
+                  font, linija koja vezuje korake), bez kutije u kutiji; opis u veličini tela. */}
+              <ol className="relative">
+                <span aria-hidden="true" className="absolute left-[15px] top-2 bottom-2 w-px bg-ink-border" />
+                {koraci.map((korak, i) => (
+                  <li key={korak.naslov} className={`relative grid grid-cols-[32px_1fr] gap-4 md:gap-6 ${i < koraci.length - 1 ? 'pb-8' : ''}`}>
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-ink-border-strong bg-ink-surface font-mono text-xs text-wine-text">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div className="pt-0.5">
+                      <h3 className="font-display font-medium text-lg md:text-xl text-ink-text mb-1">{korak.naslov}</h3>
+                      <p className={`${P} m-0`}>{korak.tekst}</p>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Poverenje se gradi na profilu, ne tek na sajtu
-              </h2>
-              <p className="leading-relaxed">
-                Pre nego što neko uopšte razmisli da poseti vaš sajt, već je formirao mišljenje o vama na osnovu profila. Brojke to jasno pokazuju: čak{' '}
-                <strong className="text-ink-text font-medium">97% korisnika čita recenzije</strong> lokalnih firmi, a 88% ih čita direktno na Google-u pre nego što se odluči. Skoro sedam od deset ljudi{' '}
-                <strong className="text-wine-text font-medium">neće ni razmatrati firmu sa ocenom ispod 4 zvezdice</strong>. Firma sa potpuno popunjenim i verifikovanim profilom je za korisnike 2,7 puta poverljivija od one koja to nema.
-              </p>
-              <p className="leading-relaxed">
-                Recenzije danas nose oko petine ukupnog rangiranja u local pack-u, ne broje se samo pet zvezdica, već i koliko ih imate, koliko su sveže i da li uopšte odgovarate na njih. Firme u top 3 pozicije lokalne pretrage imaju u proseku 47 recenzija, one na pozicijama 7 do 10 tek 38. A profili sa 50 ili više recenzija imaju gotovo tri puta veću šansu da se uopšte pojave u local pack-u od onih sa manje od deset.
-              </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">
-                    Šta ovo znači u praksi?
-                  </strong>
-                  Recenzije nisu „lepa stvar da imate“, one su direktan faktor rangiranja i direktan faktor odluke. Traženje recenzije od svakog zadovoljnog klijenta je jedna od retkih besplatnih akcija koja istovremeno podiže i poziciju i poverenje.
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Kako pametno napraviti profil od nule
-              </h2>
-              <p className="leading-relaxed">
-                Ako krećete ispočetka ili sumnjate da je profil loše podešen, evo redosleda koji se najviše isplati:
-              </p>
-              <div className="space-y-4">
-                {[
-                  { n: '1', t: 'Tačna primarna kategorija', d: 'Ovo je pojedinačno najvažniji faktor rangiranja profila. „Vodoinstalater“ i „Hitne vodoinstalaterske usluge“ nisu ista kategorija, birajte onu koja najpreciznije opisuje osnovnu delatnost, ne najširu.' },
-                  { n: '2', t: 'Dosledno ime, adresa, telefon (NAP)', d: 'Identični podaci na sajtu, profilu i svim direktorijumima gde ste pomenuti. Google unakrsno proverava ove podatke, nedoslednost direktno šteti poverenju algoritma u vaš profil.' },
-                  { n: '3', t: 'Pravilna verifikacija', d: 'Bez verifikovanog profila nemate pristup punoj funkcionalnosti niti kredibilitet kod Google-a. Za firme sa jednom lokacijom ide standardnim putem, za 10+ lokacija postoji grupna (chain) verifikacija.' },
-                  { n: '4', t: 'Storefront ili uslužna zona', d: 'Ako klijenti dolaze kod vas, prodavnica, salon, ordinacija, koristite fizičku adresu. Ako vi idete kod klijenata, mobilni vulkanizer, majstor, dostava, podesite uslužnu zonu i sakrijte adresu. Mešanje ova dva modela zbunjuje i Google i klijente.' },
-                  { n: '5', t: 'Sekcija usluga usklađena sa sajtom', d: 'Google danas aktivno poredi šta piše u „Services“ tabu profila sa onim što piše na vašem sajtu, kako bi proverio da li je firma zaista aktivna i relevantna za te usluge.' },
-                ].map((item) => (
-                  <div key={item.n} className="flex gap-4 bg-ink-bg rounded-xl p-4">
-                    <div className="font-display text-3xl text-ink-border-strong select-none shrink-0 w-8 text-right">{item.n}</div>
-                    <div>
-                      <div className="font-medium text-ink-text mb-1">{item.t}</div>
-                      <p className="text-ink-muted text-sm leading-relaxed m-0">{item.d}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Optimizacija koja stvarno pomera iglu
-              </h2>
-              <p className="leading-relaxed">
-                Podešavanje je samo početak. Profil koji se ne dodiruje mesecima gubi vidljivost, jer Google danas nagrađuje{' '}
-                <strong className="text-ink-text font-medium">aktivnost, ne samo postojanje</strong>.
-              </p>
-              <ul className="space-y-3 pl-6 list-none">
-                {[
-                  { e: 'Fotografije', d: 'Profili sa preko 100 fotografija dobijaju znatno više pregleda i zahteva za pravce od onih sa nekoliko slika. Bolje je dodavati 5 do 10 mesečno nego ubaciti pedeset odjednom i zaboraviti na profil.' },
-                  { e: 'Recenzije', d: 'Tražite ih posle svakog posla, odgovarajte na svaku, i pozitivnu i negativnu. Način odgovora na negativnu recenziju često ubedi budućeg klijenta više nego sama recenzija.' },
-                  { e: 'Objave (Posts)', d: 'Redovne objave o ponudama, novostima ili radovima signaliziraju Google-u da je profil živ. Svežina sadržaja je danas jedan od signala koje algoritam direktno prati.' },
-                  { e: 'Pitanja i odgovori', d: 'Sami postavite i odgovorite na najčešća pitanja pre nego što neko postavi netačan odgovor umesto vas, ova sekcija je javna i svako je može uređivati.' },
-                  { e: 'Atributi', d: 'Plaćanje karticom, pristup za osobe sa invaliditetom, parking, radno vreme praznikom, sitni detalji koji vas uklapaju u filtere koje korisnici koriste pri pretrazi.' },
-                ].map((item) => (
-                  <li key={item.e} className="flex items-start gap-3">
-                    <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✓</span>
-                    <span><strong className="text-ink-text">{item.e}</strong>: {item.d}</span>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Organizacija kada imate više lokacija
-              </h2>
-              <p className="leading-relaxed">
-                Za srednje i velike firme najveći rizik nije loš profil, već{' '}
-                <strong className="text-wine-text font-medium">nekonzistentni profili</strong> na različitim adresama. Google danas nudi grupno upravljanje (Business Groups) preko kog centralizovano kontrolišete sve lokacije: jedinstven pregled statistike, masovne izmene podataka i podelu pristupa članovima tima po ulogama. Za lance sa deset ili više lokacija tu je i grupna (bulk) verifikacija, koja štedi nedelje administracije. Pravila, česte greške i strukturu za lance opisali smo u tekstu o{' '}
-                <Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text underline hover:no-underline">Google Business profilima za firme sa više lokacija</Link>.
+              <h2 className={H2}>Recenzije: šta je dozvoljeno, a šta ne</h2>
+              <p className={P}>
+                Recenzije ulaze u istaknutost, treći Google-ov faktor. Zato je pravilo jednostavno: tražite ih od svakog klijenta, bez uslova.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">
-                    Upozorenje
-                  </strong>
-                  Grupno upravljanje ubrzava i dobre i loše navike podjednako. Ako je proces neuređen na pet lokacija, biće neuređen i na pedeset, samo brže.
-                </p>
-              </div>
+              <p className={P}>Google zabranjuje:</p>
+              <Lista
+                znak="✗"
+                stavke={[
+                  'plaćene recenzije, i u novcu i u uslugama',
+                  'recenzije koje nisu iz stvarnog iskustva',
+                  'slanje linka za recenziju samo zadovoljnim klijentima (review gating)',
+                  'pritisak da klijent ostavi recenziju dok je kod vas, i traženje da napiše nešto određeno',
+                ]}
+              />
+              <p className={P}>
+                Odgovarajte na svaku recenziju, posebno. U anketi BrightLocal iz 2026. (1.002 ispitanika u SAD) šablonski odgovor odbija polovinu ispitanika. Podatak je američki, ali se poklapa sa onim što vidimo kad sami biramo majstora.
+              </p>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Greške koje najčešće ubijaju profil
-              </h2>
-              <ul className="space-y-3 pl-6 list-none">
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✗</span>
-                  <span className="text-ink-muted">Ubacivanje ključnih reči u naziv firme („Vulkanizer Beograd Najbrže“), kršenje Google pravila koje može dovesti do suspenzije profila.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✗</span>
-                  <span className="text-ink-muted">Različit naziv ili broj telefona na sajtu, profilu i direktorijumima.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✗</span>
-                  <span className="text-ink-muted">Ignorisanje negativnih recenzija, ćutanje deluje gore od same recenzije.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✗</span>
-                  <span className="text-ink-muted">Zastarelo radno vreme ili slike od pre nekoliko godina.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✗</span>
-                  <span className="text-ink-muted">Duplirani profili za istu lokaciju, zbunjuju algoritam i cepaju recenzije na dva mesta umesto da se sabiraju na jednom.</span>
-                </li>
-              </ul>
+              <h2 className={H2}>Objave, fotografije i atributi</h2>
+              <p className={P}>
+                Google ih nigde ne navodi kao faktore rangiranja. Mi ih ipak koristimo, zato što ih vidi čovek koji bira između tri firme: fotografija urađenog posla, praznično radno vreme, „plaćanje karticom“ ili „ulaz bez stepenica“.
+              </p>
+              <p className={P}>Dve stvari koje se često ne znaju:</p>
+              <Lista
+                stavke={[
+                  'Poruke preko profila (chat) Google je ugasio 31. jula 2024. Ne gradite kontakt sa klijentima oko te funkcije. Umesto njega, u nekim zemljama profil može da ima dugme za WhatsApp ili SMS; da li je dostupno u Srbiji, vidi se u izmeni kontakta na profilu.',
+                  'Profil može da se poveže sa Google Analytics 4. Pozivi, rezervacije i zahtevi za putanju tada se vide u GA4.',
+                ]}
+              />
+            </div>
+
+            <div className="space-y-4 md:space-y-6">
+              <h2 className={H2}>Lanci i firme sa više lokacija</h2>
+              <p className={P}>
+                Lanac, banka ili mreža benzinskih pumpi vodi jedan profil po lokaciji, i svaka lokacija mora da ima tablu i ljude koji primaju klijente. Kako se to postavlja bez dupliranih profila i bez gradskih stranica sa istim tekstom opisali smo u tekstu o{' '}
+                <Link href="/blog/google-business-profil-vise-lokacija" className={LINK}>Google Business profilima za firme sa više lokacija</Link>.
+              </p>
+              <p className={P}>
+                Apoteke imaju i zakonsko ograničenje: objava na profilu ne sme da oglašava lekove koji se izdaju na recept. Šta sme da se objavi piše u tekstu{' '}
+                <Link href="/blog/google-business-profil-za-apoteke" className={LINK}>Google Business profil za apoteke</Link>.
+              </p>
+            </div>
+
+            <div className="space-y-4 md:space-y-6">
+              <h2 className={H2}>Greške zbog kojih firme gube profil</h2>
+              <Lista
+                znak="✗"
+                stavke={[
+                  'Grad ili usluga dopisani u naziv firme.',
+                  'Virtuelna kancelarija ili poštansko sanduče upisani kao adresa.',
+                  'Vidljiva adresa kod firme koja radi samo kod klijenata.',
+                  'Dva profila za istu lokaciju, pa se recenzije dele na dva mesta.',
+                  'Drugi naziv ili drugi telefon na sajtu nego na profilu.',
+                ]}
+              />
             </div>
 
             <hr className="border-ink-border my-8 md:my-12" />
 
-            {/* CTA */}
+            {/* CTA: cene iz lib/cenaPodaci.ts (N-037). */}
             <div className="text-center py-4 md:py-6">
-              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight">
-                Profil vam stoji, a telefon ne zvoni?
+              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
+                Želite da profil vodi neko drugi?
               </h3>
-              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl">
-                Podešavamo i optimizujemo Google Business Profil kao deo lokalnog SEO paketa, od kategorije i verifikacije, do fotografija, objava i sistema za prikupljanje recenzija.
+              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl max-w-[28em] mx-auto text-pretty">
+                Postavljanje i verifikacija profila koštaju {gbpPostavkaCena} evra jednokratno, a mesečno vođenje {gbpOsnovnaCena} evra: dve objave i jedna fotografija nedeljno i odgovori na sve recenzije. Šta tačno radimo piše na stranici{' '}
+                <Link href="/usluge/google-business-profil" className={LINK}>agencija za Google Business profil</Link>.
               </p>
               <Link
                 href="/kontakt"
                 className="bg-wine hover:bg-wine-bright text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base"
               >
-                Optimizuj moj profil
+                Zakažite besplatnu konsultaciju
               </Link>
+            </div>
+
+            {/* Izvori (P4-1). */}
+            <div className="bg-ink-bg p-4 md:p-8 rounded-xl border border-ink-border">
+              <h3 className="text-ink-muted uppercase text-xs md:text-sm tracking-widest font-bold mb-3">Izvori</h3>
+              <ul className="space-y-2 text-sm m-0 list-none pl-0 max-w-[32em]">
+                {izvori.map((izvor) => (
+                  <li key={izvor.url}>
+                    {/* #26: izvori tiši od CTA dugmeta; strelica vezana za poslednju reč. */}
+                    <a href={izvor.url} target="_blank" rel="noopener noreferrer" className="text-ink-muted hover:text-wine-text focus-visible:text-wine-text underline decoration-ink-border underline-offset-4 transition-colors">
+                      {`${izvor.naziv} →`}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm mt-4 mb-0">Stranice su pročitane između avgusta i oktobra 2026, a ponovo proverene 28. novembra.</p>
             </div>
           </div>
 
           {/* Related links */}
-          <div className="mt-12 p-6 bg-ink-surface border border-ink-border rounded-2xl">
-            <h3 className="font-display font-medium text-ink-text mb-4">Povezani tekstovi</h3>
+          {/* #29: tekst u osi sa člankom (isti bočni razmak kao kartica članka). */}
+          <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
+            <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2">
-              <li><Link href="/blog/seo-2026" className="text-wine-text hover:text-ink-text font-medium">SEO u 2026, tematski autoritet i AI pretraga →</Link></li>
-              <li><Link href="/blog/ga4-vodic" className="text-wine-text hover:text-ink-text font-medium">GA4 vodič za preduzetnike →</Link></li>
               <li><Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text hover:text-ink-text font-medium">Google Business profili za firme sa više lokacija →</Link></li>
-              <li><Link href="/blog/cena-vodjenja-google-business-profila" className="text-wine-text hover:text-ink-text font-medium">Cena vođenja Google Business Profila u Srbiji →</Link></li>
-              <li><Link href="/usluge/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Agencija za Google Business profil: šta radimo i koliko košta →</Link></li>
+              <li><Link href="/blog/google-business-profil-za-apoteke" className="text-wine-text hover:text-ink-text font-medium">Google Business profil za apoteke →</Link></li>
+              <li><Link href="/blog/cena-vodjenja-google-business-profila" className="text-wine-text hover:text-ink-text font-medium">Cena vođenja Google Business profila u Srbiji →</Link></li>
+              <li><Link href="/blog/seo-2026" className="text-wine-text hover:text-ink-text font-medium">SEO u 2026: šta Google kaže da radi, a šta ne →</Link></li>
             </ul>
           </div>
 
           {/* Newsletter — traka od jednog reda, ne još jedna CTA kutija sa
-              velikim naslovom. Ranije je ovde stajao pun boks odmah iznad
-              "Nazad na sve blogove" i Footer-ovog "Vreme je da pobedite.",
-              pa je članak imao tri poziva na akciju zaredom (vizuelna
-              provera, krug 7, ispravka 3). Prijava ide preko sopstvene
-              /api/newsletter rute. */}
+              velikim naslovom (vizuelna provera, krug 7, ispravka 3). Prijava
+              ide preko sopstvene /api/newsletter rute. */}
           <div className="mt-12 py-8 border-t border-b border-ink-border flex flex-col md:flex-row items-center md:items-start justify-between gap-6 text-center md:text-left">
             <div className="md:max-w-xs">
               <p className="font-mono text-xs uppercase tracking-widest text-wine-text mb-1">
@@ -373,7 +370,7 @@ export default function GoogleBusinessProfilPage() {
               href="/blog"
               className="text-wine-text font-medium hover:text-ink-text transition text-sm md:text-base flex items-center justify-center gap-2"
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
               </svg>
               Nazad na sve blogove

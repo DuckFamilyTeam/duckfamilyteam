@@ -52,15 +52,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: url,
   },
-  keywords: [
-    'izrada sajta cena',
-    'koliko košta izrada sajta',
-    'izrada sajtova cena',
-    'cena izrade sajta',
-    'izrada sajta za firmu',
-    'održavanje sajta cena',
-    'Duck Family Team',
-  ],
   openGraph: {
     title: 'Koliko košta izrada sajta u Srbiji, i šta ulazi u cenu',
     description:
@@ -120,7 +111,10 @@ const breadcrumbSchema = {
   ],
 }
 
-/** Jedan izvor za FAQ: i JSON-LD i vidljiva sekcija se generišu odavde. */
+/**
+ * Pitanja i odgovori za vidljivu sekciju na dnu teksta. FAQPage markup je uklonjen
+ * 2026-11-27 (odluka vlasnika): Google ga od maja 2026 ne prikazuje (`znanje/08`).
+ */
 const faqs: { q: string; a: string }[] = [
   {
     q: 'Koliko košta izrada sajta za malu firmu?',
@@ -140,15 +134,6 @@ const faqs: { q: string; a: string }[] = [
   },
 ]
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-}
 
 export default function KolikoKostaIzradaSajtaPage() {
   return (
@@ -160,10 +145,6 @@ export default function KolikoKostaIzradaSajtaPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Navbar />
       <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-4 md:px-6">

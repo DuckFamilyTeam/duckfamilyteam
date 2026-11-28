@@ -3,7 +3,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { adsVodjenjeCena, adsStavke, analizaOpcije } from '@/lib/cenaPodaci'
+import FaqAccordion from '@/components/FaqAccordion'
+import { ORGANIZACIJA_ID } from '@/lib/firma'
+import { adsVodjenjeCena, adsStavke, analizaOpcije, formatEvra } from '@/lib/cenaPodaci'
 
 const adsPostavkaCena = adsStavke.find((s) => s.id === 'postavka')!.cena
 const adsGa4Cena = adsStavke.find((s) => s.id === 'ga4-konekcija')!.cena
@@ -12,25 +14,12 @@ const analizaPuna = analizaOpcije.find((a) => a.id === 'puna')!.cena
 const analizaAktivne = analizaOpcije.find((a) => a.id === 'aktivne')!.cena
 import PodvucenaRec from '@/components/PodvucenaRec'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
+import ListaBezOkvira from '@/components/ListaBezOkvira'
 
 export const metadata: Metadata = {
   title: 'Google Ads marketing i kampanje',
   description:
     `Google Ads kampanje fokusirane na pozive i konverzije, ne na broj klikova. Smart Bidding, remarketing, mesečno vođenje ${adsVodjenjeCena} evra. Besplatna konsultacija.`,
-  keywords: [
-    'Google Ads marketing',
-    'Google Ads kampanje',
-    'Google Ads kampanje cena',
-    'cena online reklama',
-    'online reklame',
-    'digitalni marketing',
-    'online marketing',
-    'PPC agencija Srbija',
-    'reklamiranje na Google-u',
-    'vođenje Google Ads kampanja cena',
-    'Google Ads specijalista Srbija',
-    'Duck Family Team',
-  ],
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/usluge/google-ads',
   },
@@ -49,13 +38,8 @@ const serviceSchema = {
   name: 'Google Ads kampanje',
   description:
     'Kreiranje, optimizacija i vođenje Google Ads kampanja za firme u Srbiji. Google Search, Shopping, Display i Remarketing.',
-  provider: {
-    '@type': 'Organization',
-    name: 'Duck Family Team',
-    url: 'https://www.duckfamilyteam.online',
-    telephone: '+381643877524',
-    email: 'stankovic.s.nikola@gmail.com',
-  },
+  // Ista organizacija kao u app/layout.tsx, preko `@id`, ne nov entitet.
+  provider: { '@id': ORGANIZACIJA_ID },
   areaServed: [
     { '@type': 'Country', name: 'Serbia' },
     { '@type': 'City', name: 'Beograd' },
@@ -78,9 +62,9 @@ const breadcrumbSchema = {
   ],
 }
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
+// Pitanja za vidljivu sekciju FAQ. FAQPage markup je uklonjen 2026-11-27 (odluka
+// vlasnika): Google ga od maja 2026 ne prikazuje (`znanje/08`).
+const faqPitanja = {
   mainEntity: [
     {
       '@type': 'Question',
@@ -190,7 +174,6 @@ export default function GoogleAdsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Navbar />
       <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-6 md:px-12">
         <div className="max-w-5xl mx-auto">
@@ -215,8 +198,8 @@ export default function GoogleAdsPage() {
                 Kreiramo, optimizujemo i vodimo Google Search, Shopping, Display i Remarketing kampanje. Fokus je na pozivima i konverzijama, ne na broju klikova.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/#kontakt" className="bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center transition-colors shadow-lg shadow-wine/20">
-                  Besplatna konsultacija
+                <Link href="#kontakt" className="bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center transition-colors shadow-lg shadow-wine/20">
+                  Zakažite besplatnu konsultaciju
                 </Link>
                 <Link href="#cena" className="px-10 py-5 rounded-xl font-semibold text-base text-center border-2 border-ink-border hover:border-wine transition-colors">
                   Pogledaj cenu
@@ -224,7 +207,7 @@ export default function GoogleAdsPage() {
               </div>
             </div>
             <div className="lg:col-span-5">
-              {/* .svg, u istom jeziku kao AI agenti/GBP/blog ilustracije (tanka
+              {/* .svg, u istom jeziku kao GBP i blog ilustracije (tanka
                   parchment linija, wine akcenat, bez teksta i brojki u slici),
                   zamenjuje stari sjajni raster sa telefonom i nišanom
                   (vizuelna provera krug 9/10, stavka Vizuali: "dva jezika
@@ -248,10 +231,10 @@ export default function GoogleAdsPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6">
               Zašto Google Ads
             </h2>
-            <p className="text-ink-muted leading-relaxed mb-4 max-w-3xl">
+            <p className="text-ink-muted leading-relaxed mb-4 max-w-[65ch]">
               Google drži veliku većinu tržišta pretrage u Srbiji. Kad neko traži vašu uslugu, traži je na Google-u. Google Ads vas postavlja tačno u tom trenutku, dok SEO za istu poziciju traži mesece.
             </p>
-            <p className="text-ink-muted leading-relaxed mb-10 max-w-3xl">
+            <p className="text-ink-muted leading-relaxed mb-10 max-w-[65ch]">
               Plaćate samo kada neko klikne na oglas. Vi kontrolišete budžet, ciljnu publiku i lokaciju, od jednog grada do cele Srbije.
             </p>
             <div className="grid md:grid-cols-3 gap-4">
@@ -279,7 +262,7 @@ export default function GoogleAdsPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-3">
               Vrste kampanja koje vodimo
             </h2>
-            <p className="text-ink-muted mb-10">
+            <p className="text-ink-muted mb-10 max-w-[65ch]">
               Kombinujemo više tipova kampanja u zavisnosti od cilja i budžeta.
             </p>
             <div className="grid md:grid-cols-2 gap-4">
@@ -298,17 +281,7 @@ export default function GoogleAdsPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
               Kako vodimo kampanju
             </h2>
-            <div className="space-y-4">
-              {proces.map((item) => (
-                <div key={item.step} className="flex gap-6 bg-ink-surface border border-ink-border rounded-2xl p-6">
-                  <div className="font-mono text-2xl text-ink-border-strong shrink-0 w-10">{item.step}</div>
-                  <div>
-                    <h3 className="font-display font-medium text-lg mb-1">{item.title}</h3>
-                    <p className="text-ink-muted text-sm leading-relaxed">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ListaBezOkvira stavke={proces} oblik="koraci" />
           </section>
 
           {/* ── CENA ── */}
@@ -319,12 +292,12 @@ export default function GoogleAdsPage() {
             </h2>
             <div className="border border-ink-border rounded-2xl overflow-hidden">
               {[
-                ['Mesečno vođenje Google Ads kampanja', `${adsVodjenjeCena} evra mesečno`],
-                ['Jednokratna postavka kampanje, bez mesečnog vođenja', `${adsPostavkaCena} evra po kampanji`],
-                ['Detaljna analiza naloga, sa istorijom kampanja i proverom konverzija', `${analizaPuna} evra`],
-                ['Detaljna analiza naloga, samo trenutne aktivne kampanje', `${analizaAktivne} evra`],
-                ['Povezivanje GA4 sa Google Ads nalogom', `${adsGa4Cena} evra`],
-                ['Povezivanje Google Business profila sa Google Ads nalogom', `${adsGbpCena} evra`],
+                ['Mesečno vođenje Google Ads kampanja', `${formatEvra(adsVodjenjeCena)} / mesečno`],
+                ['Jednokratna postavka kampanje, bez mesečnog vođenja', `${formatEvra(adsPostavkaCena)} / kampanja`],
+                ['Detaljna analiza naloga, sa istorijom kampanja i proverom konverzija', formatEvra(analizaPuna)],
+                ['Detaljna analiza naloga, samo trenutne aktivne kampanje', formatEvra(analizaAktivne)],
+                ['Povezivanje GA4 sa Google Ads nalogom', formatEvra(adsGa4Cena)],
+                ['Povezivanje Google Business profila sa Google Ads nalogom', formatEvra(adsGbpCena)],
               ].map(([label, price], i) => (
                 <div
                   key={label}
@@ -343,17 +316,12 @@ export default function GoogleAdsPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
               Pitanja o Google Ads oglašavanju
             </h2>
-            <div className="space-y-4">
-              {faqSchema.mainEntity.map((item) => (
-                <details key={item.name} className="bg-ink-surface border border-ink-border rounded-2xl p-6 group">
-                  <summary className="font-medium cursor-pointer text-lg list-none flex justify-between items-center gap-4">
-                    {item.name}
-                    <span className="text-wine-text shrink-0 group-open:rotate-180 transition-transform">↓</span>
-                  </summary>
-                  <p className="mt-4 text-ink-muted leading-relaxed">{item.acceptedAnswer.text}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion
+              pitanja={faqPitanja.mainEntity.map((item) => ({
+                question: item.name,
+                answer: item.acceptedAnswer.text,
+              }))}
+            />
           </section>
 
         </div>

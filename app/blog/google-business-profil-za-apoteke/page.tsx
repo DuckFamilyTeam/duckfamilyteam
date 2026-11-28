@@ -14,16 +14,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/google-business-profil-za-apoteke',
   },
-  keywords: [
-    'google business profile za apoteke',
-    'gbp apoteke',
-    'marketing za apoteke',
-    'apoteka na google mapi',
-    'google business profil apoteka',
-    'dežurna apoteka google',
-    'lokalni seo za apoteke',
-    'Duck Family Team',
-  ],
   openGraph: {
     title: 'Google Business Profile za apoteke: kako da vas pacijenti pronađu na Google mapi',
     description:
@@ -84,9 +74,8 @@ const breadcrumbSchema = {
 }
 
 /**
- * Jedan izvor za FAQ: i JSON-LD i vidljiva sekcija se generisu odavde.
- * Google trazi da FAQPage markup doslovno odgovara vidljivom tekstu, pa schema
- * bez vidljive sekcije nije u redu (isti razlog je zapisan u `lib/faqs.ts`).
+ * Pitanja i odgovori za vidljivu sekciju na dnu teksta. FAQPage markup je uklonjen
+ * 2026-11-27 (odluka vlasnika): Google ga od maja 2026 ne prikazuje (`znanje/08`).
  */
 const faqs: { q: string; a: string }[] = [
   {
@@ -107,15 +96,6 @@ const faqs: { q: string; a: string }[] = [
   },
 ]
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-}
 
 const greske = [
   {
@@ -160,10 +140,6 @@ export default function GbpZaApotekePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Navbar />
       <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-4 md:px-6">

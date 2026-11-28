@@ -2,8 +2,7 @@
 
 import { trackPhoneClick } from '@/lib/analytics'
 
-const TELEFON = '+381643877524'
-const TELEFON_PRIKAZ = '064 387 7524'
+import { TELEFON, TELEFON_PRIKAZ } from '@/lib/firma'
 
 /**
  * Klikabilan broj telefona za telo stranice.
@@ -25,7 +24,9 @@ export default function PhoneCta({
     <a
       href={`tel:${TELEFON}`}
       onClick={() => trackPhoneClick(location)}
-      className={`inline-flex items-center justify-center gap-2.5 border border-ink-border-strong hover:border-wine-text text-ink-text font-semibold text-center transition-colors ${className}`}
+      // whitespace-nowrap: broj telefona se nikad ne lomi u više redova (vizuelna
+      // provera P3 krug 1, nalaz 11: pilula na 768 je lomila broj u četiri reda).
+      className={`inline-flex items-center justify-center gap-2.5 whitespace-nowrap border border-ink-border-strong hover:border-wine-text text-ink-text font-semibold text-center transition-colors ${className}`}
     >
       <svg
         className="w-4 h-4 flex-shrink-0 text-wine-text"

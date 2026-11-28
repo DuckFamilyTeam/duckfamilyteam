@@ -3,6 +3,7 @@
 import { useId, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { TELEFON, TELEFON_PRIKAZ } from '@/lib/firma'
 import { proveriKontakt } from '@/lib/validacijaKlijent'
 import { trackLead } from '@/lib/analytics'
 import Turnstile, { turnstileUkljucen } from '@/components/Turnstile'
@@ -67,7 +68,7 @@ export default function ContactForm() {
 
     if (turnstileUkljucen && !turnstileToken) {
       setFormError(
-        'Automatska provera još traje. Sačekajte sekundu i pošaljite ponovo, ili nas pozovite na 064 387 7524.',
+        `Automatska provera još traje. Sačekajte sekundu i pošaljite ponovo, ili nas pozovite na ${TELEFON_PRIKAZ}.`,
       )
       setStatus('error')
       return
@@ -110,8 +111,8 @@ export default function ContactForm() {
         <p className="text-ink-muted text-sm">Hvala na poverenju. Javljamo se u najkraćem roku.</p>
         <p className="text-ink-muted text-sm">
           Ako vam se žuri, pozovite{' '}
-          <a href="tel:+381643877524" className="text-wine-text hover:text-ink-text transition">
-            +381 64 387 7524
+          <a href={`tel:${TELEFON}`} className="text-wine-text hover:text-ink-text transition">
+            {TELEFON_PRIKAZ}
           </a>
           .
         </p>

@@ -13,21 +13,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/google-ads-trosak',
   },
-  keywords: [
-    'Google Ads Srbija',
-    'Google Ads troškovi',
-    'Smart Bidding Srbija',
-    'PPC optimizacija Srbija',
-    'Google Ads konverzije',
-    'Quality Score Google Ads',
-    'negativne ključne reči',
-    'Google Ads budžet',
-    'ROAS optimizacija',
-    'conversion tracking GA4',
-    'Google Ads agencija Srbija',
-    'digitalni marketing Srbija',
-    'Duck Family Team',
-  ],
   openGraph: {
     title: 'Zašto Google oglasi troše novac bez prodaje?',
     description: '7 razloga zašto vaši Google Ads kampanje ne konvertuju i kako to popraviti odmah.',

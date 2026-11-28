@@ -5,13 +5,9 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import BrowserFrame from '@/components/BrowserFrame'
+import { slucajMilanBrojke } from '@/lib/slucajMilan'
 
-const brojke = [
-  { label: 'Uloženo', value: '7.150 €' },
-  { label: 'Period', value: '5 meseci' },
-  { label: 'Neto zarada', value: '21.850 €' },
-  { label: 'Povraćaj', value: '306%' },
-]
+const brojke = slucajMilanBrojke
 
 export const metadata: Metadata = {
   title: 'Rezultati klijenata',

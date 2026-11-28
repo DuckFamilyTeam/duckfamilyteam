@@ -1,5 +1,7 @@
 'use client'
 
+import { TELEFON, TELEFON_PRIKAZ } from '@/lib/firma'
+
 /**
  * Poslednja linija odbrane: greška u samom root layoutu. Tada ne radi ni
  * globals.css, pa su stilovi ovde namerno inline i minimalni.
@@ -13,7 +15,7 @@ export default function GlobalnaGreska({ reset }: { error: Error & { digest?: st
             <h1 style={{ fontSize: 28, fontWeight: 500, marginBottom: 12 }}>Nešto nije u redu</h1>
             <p style={{ color: '#A69A8F', marginBottom: 24 }}>
               Sajt trenutno ne može da se prikaže. Pozovite nas na{' '}
-              <a href="tel:+381643877524" style={{ color: '#D9707C' }}>064 387 7524</a>.
+              <a href={`tel:${TELEFON}`} style={{ color: '#D9707C' }}>{TELEFON_PRIKAZ}</a>.
             </p>
             <button
               type="button"

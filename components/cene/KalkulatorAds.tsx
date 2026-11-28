@@ -106,7 +106,7 @@ export default function KalkulatorAds() {
           </div>
         </div>
       </div>
-      <p className="text-sm text-ink-muted mt-6">
+      <p className="text-sm text-ink-muted mt-6 max-w-[65ch]">
         Ovo je naša naknada za vođenje i postavku. Budžet koji ide direktno Google-u za prikazivanje
         oglasa je poseban i dogovara se prema vašim ciljevima.
       </p>

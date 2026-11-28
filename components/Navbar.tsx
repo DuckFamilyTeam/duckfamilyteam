@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { trackPhoneClick } from '@/lib/analytics'
+import { TELEFON, TELEFON_PRIKAZ } from '@/lib/firma'
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -51,7 +52,6 @@ export default function Navbar() {
     { label: 'Google Ads kampanje', href: '/usluge/google-ads' },
     { label: 'Izrada sajtova', href: '/usluge/izrada-sajtova' },
     { label: 'Google Business profil', href: '/usluge/google-business-profil' },
-    { label: 'AI agenti i automatizacija', href: '/usluge/ai-agenti' },
   ]
 
   const navLinks = [
@@ -169,7 +169,7 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href="tel:+381643877524"
+              href={`tel:${TELEFON}`}
               onClick={() => trackPhoneClick('navbar_desktop')}
               // Bez data-magnetic (vizuelna provera): dugme je usko i blizu ivice
               // ekrana, pa je pomeraj mogao da ga odvuče ispod kursora i promaši klik.
@@ -241,14 +241,14 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href="tel:+381643877524"
+              href={`tel:${TELEFON}`}
               onClick={() => {
                 trackPhoneClick('navbar_mobilni')
                 closeMobile()
               }}
               className="press inline-flex items-center justify-center bg-wine hover:bg-wine-bright text-ink-text px-6 py-5 rounded-2xl text-center text-base font-sans font-semibold mt-4 transition-colors"
             >
-              Pozovite nas: +381 64 387 7524
+              Pozovite nas: {TELEFON_PRIKAZ}
             </a>
           </div>
         </div>

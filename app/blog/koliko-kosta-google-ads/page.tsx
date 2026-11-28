@@ -24,18 +24,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/koliko-kosta-google-ads',
   },
-  keywords: [
-    'koliko košta Google Ads',
-    'cena Google Ads kampanje Srbija',
-    'budžet za Google oglase',
-    'Google Ads cena klika Srbija',
-    'dnevni budžet Google Ads',
-    'Keyword Planner procena cene klika',
-    'Google Ads za male firme',
-    'cena vođenja Google Ads kampanja',
-    'Google Ads aukcija CPC',
-    'Duck Family Team',
-  ],
   openGraph: {
     title: 'Koliko košta Google Ads u Srbiji, i kako se budžet stvarno računa',
     description:
@@ -96,9 +84,8 @@ const breadcrumbSchema = {
 }
 
 /**
- * Jedan izvor za FAQ: i JSON-LD i vidljiva sekcija se generišu odavde.
- * Google traži da FAQPage markup odgovara vidljivom tekstu; do 2026-10-08
- * ova četiri pitanja su postojala samo u schemi (stavka 83).
+ * Pitanja i odgovori za vidljivu sekciju na dnu teksta. FAQPage markup je uklonjen
+ * 2026-11-27 (odluka vlasnika): Google ga od maja 2026 ne prikazuje (`znanje/08`).
  */
 const faqs: { q: string; a: string }[] = [
   {
@@ -119,15 +106,6 @@ const faqs: { q: string; a: string }[] = [
   },
 ]
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-}
 
 export default function KolikoKostaGoogleAdsPage() {
   return (
@@ -139,10 +117,6 @@ export default function KolikoKostaGoogleAdsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Navbar />
       <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-4 md:px-6">

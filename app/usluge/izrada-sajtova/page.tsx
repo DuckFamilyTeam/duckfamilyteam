@@ -3,29 +3,18 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import FaqAccordion from '@/components/FaqAccordion'
+import { ORGANIZACIJA_ID } from '@/lib/firma'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import BrowserFrame from '@/components/BrowserFrame'
-import { sajtCenaMin, sajtCenaMax, sajtBrojTipovaBiznisa, mesecnoOdrzavanje } from '@/lib/cenaPodaci'
+import { sajtCenaMin, sajtCenaMax, sajtBrojTipovaBiznisa, mesecnoOdrzavanje, formatEvra } from '@/lib/cenaPodaci'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
+import ListaBezOkvira from '@/components/ListaBezOkvira'
 
 export const metadata: Metadata = {
   title: 'Izrada sajtova i landing stranica',
   description:
     `Next.js i Astro sajtovi optimizovani za Google od prvog dana. Osnovna cena od ${sajtCenaMin} do ${sajtCenaMax} evra po tipu biznisa, uz dodatke po potrebi. Besplatna konsultacija.`,
-  keywords: [
-    'izrada sajtova Beograd',
-    'izrada sajtova',
-    'izrada web sajtova',
-    'izrada web sajtova cena',
-    'izrada landing stranica',
-    'koliko košta sajt',
-    'cena izrade sajta Beograd',
-    'seo optimizacija sajta',
-    'optimizacija sajta',
-    'seo Srbija',
-    'seo Beograd',
-    'Duck Family Team',
-  ],
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/usluge/izrada-sajtova',
   },
@@ -43,13 +32,8 @@ const serviceSchema = {
   name: 'Izrada sajtova',
   description:
     'Izrada Next.js i Astro sajtova za firme u Srbiji, sa ugrađenom SEO optimizacijom od prvog dana.',
-  provider: {
-    '@type': 'Organization',
-    name: 'Duck Family Team',
-    url: 'https://www.duckfamilyteam.online',
-    telephone: '+381643877524',
-    email: 'stankovic.s.nikola@gmail.com',
-  },
+  // Ista organizacija kao u app/layout.tsx, preko `@id`, ne nov entitet.
+  provider: { '@id': ORGANIZACIJA_ID },
   areaServed: [
     { '@type': 'Country', name: 'Serbia' },
     { '@type': 'City', name: 'Beograd' },
@@ -76,9 +60,9 @@ const breadcrumbSchema = {
   ],
 }
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
+// Pitanja za vidljivu sekciju FAQ. FAQPage markup je uklonjen 2026-11-27 (odluka
+// vlasnika): Google ga od maja 2026 ne prikazuje (`znanje/08`).
+const faqPitanja = {
   mainEntity: [
     {
       '@type': 'Question',
@@ -118,12 +102,12 @@ const faqSchema = {
 const tipovi = [
   {
     title: 'Osnovna cena po tipu biznisa',
-    price: `${sajtCenaMin} - ${sajtCenaMax} evra`,
+    price: `${sajtCenaMin} do ${formatEvra(sajtCenaMax)}`,
     desc: 'Next.js ili Astro sajt, SEO optimizovan. Tačna osnovna cena zavisi od tipa biznisa (npr. frizerski salon, stomatolog, hotel), vidi kalkulator.',
   },
   {
     title: 'Dodaci po potrebi',
-    price: 'od 20 evra',
+    price: 'od 20 €',
     desc: 'Rezervacioni sistem, dvojezičnost, blog/CMS, napredna kontakt forma, SEO paket, logo, tekstovi, fotografije, animacije, dodatne stranice ili revizije.',
   },
   {
@@ -133,7 +117,7 @@ const tipovi = [
   },
   {
     title: 'Mesečno održavanje',
-    price: `${mesecnoOdrzavanje} evra / mesečno`,
+    price: `${formatEvra(mesecnoOdrzavanje)} / mesečno`,
     desc: 'Do 3 izmene mesečno i redovna kontrola stabilnosti sajta, za klijente koji već imaju sajt kod nas.',
   },
 ]
@@ -152,7 +136,6 @@ export default function IzradaSajtovaPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Navbar />
       <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-6 md:px-12">
         <div className="max-w-5xl mx-auto">
@@ -177,8 +160,8 @@ export default function IzradaSajtovaPage() {
                 Next.js i Astro sajtovi sa ugrađenom osnovnom SEO optimizacijom, bez posebne naplate, ključne reči i meta podaci su deo same izrade. Dublji SEO paket je dostupan kao dodatak, ako vam zatreba.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/#kontakt" className="bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center transition-colors shadow-lg shadow-wine/20">
-                  Besplatna konsultacija
+                <Link href="#kontakt" className="bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center transition-colors shadow-lg shadow-wine/20">
+                  Zakažite besplatnu konsultaciju
                 </Link>
                 <Link href="#cena" className="px-10 py-5 rounded-xl font-semibold text-base text-center border-2 border-ink-border hover:border-wine transition-colors">
                   Pogledaj cenu
@@ -189,7 +172,7 @@ export default function IzradaSajtovaPage() {
                 oko 578 px i gurao sadržaj ispod preloma (vizuelna provera,
                 krug 12, ispravka 3b). Sada je oko 337 px, bez sečenja crteža. */}
             <div className="lg:col-span-5 max-w-md mx-auto w-full lg:max-w-none">
-              {/* .svg, u istom jeziku kao AI agenti/GBP/blog ilustracije (tanka
+              {/* .svg, u istom jeziku kao GBP i blog ilustracije (tanka
                   parchment linija, wine akcenat, bez teksta i brojki u slici),
                   zamenjuje stari sjajni raster sa munjom i perspektivnom mrežom
                   (vizuelna provera krug 9/10, stavka Vizuali: "dva jezika
@@ -247,10 +230,10 @@ export default function IzradaSajtovaPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6">
               Zašto Next.js ili Astro, ne WordPress
             </h2>
-            <p className="text-ink-muted leading-relaxed mb-4 max-w-3xl">
+            <p className="text-ink-muted leading-relaxed mb-4 max-w-[65ch]">
               WordPress sajtovi nose sobom sporije učitavanje, više bezbednosnih rupa i teže SEO podešavanje. Next.js i Astro sajtovi su brži po prirodi tehnologije, jer se najveći deo stranice generiše unapred.
             </p>
-            <p className="text-ink-muted leading-relaxed mb-10 max-w-3xl">
+            <p className="text-ink-muted leading-relaxed mb-10 max-w-[65ch]">
               Google direktno koristi brzinu učitavanja kao faktor rangiranja. Cilj na svakom sajtu koji pravimo je učitavanje ispod 2 sekunde.
             </p>
           </section>
@@ -261,7 +244,7 @@ export default function IzradaSajtovaPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-3">
               Kako se formira cena
             </h2>
-            <p className="text-ink-muted mb-10">
+            <p className="text-ink-muted mb-10 max-w-[65ch]">
               Cena zavisi od tipa biznisa, dodataka i roka izrade. Nema skrivenih troškova.{' '}
               <Link href="/cene" className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
                 Izračunajte tačnu cenu za vaš sajt u kalkulatoru
@@ -289,14 +272,7 @@ export default function IzradaSajtovaPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
               Šta je uključeno u svaki sajt
             </h2>
-            <div className="grid md:grid-cols-3 gap-4">
-              {ukljuceno.map((item) => (
-                <div key={item.title} className="bg-ink-surface border border-ink-border rounded-2xl p-6">
-                  <h3 className="font-medium mb-2">{item.title}</h3>
-                  <p className="text-ink-muted text-sm leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            <ListaBezOkvira stavke={ukljuceno} />
           </section>
 
           {/* ── FAQ ── */}
@@ -305,17 +281,12 @@ export default function IzradaSajtovaPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
               Pitanja o izradi sajtova
             </h2>
-            <div className="space-y-4">
-              {faqSchema.mainEntity.map((item) => (
-                <details key={item.name} className="bg-ink-surface border border-ink-border rounded-2xl p-6 group">
-                  <summary className="font-medium cursor-pointer text-lg list-none flex justify-between items-center gap-4">
-                    {item.name}
-                    <span className="text-wine-text shrink-0 group-open:rotate-180 transition-transform">↓</span>
-                  </summary>
-                  <p className="mt-4 text-ink-muted leading-relaxed">{item.acceptedAnswer.text}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion
+              pitanja={faqPitanja.mainEntity.map((item) => ({
+                question: item.name,
+                answer: item.acceptedAnswer.text,
+              }))}
+            />
           </section>
 
         </div>

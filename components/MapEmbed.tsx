@@ -1,10 +1,14 @@
 'use client'
 
 import { useState } from 'react'
+import { NAZIV, ADRESA_PRIKAZ, MAPA_CID, MAPA_URL } from '@/lib/firma'
 
-const mapEmbedQuery = encodeURIComponent(
-  'Duck Family Team - Online Marketing, Porodice Josipović 2, Sremčica, Beograd',
-)
+// Mapa se traži preko `cid` profila, ne tekstualnim upitom po nazivu: upit je
+// nosio stari naziv („... - Online Marketing“), a `cid` uvek pokazuje tačno ovaj
+// profil. Provereno 2026-11-27 (curl): adresa sa `cid` i `output=embed` jednim
+// skokom 301 vodi na `google.com/maps/embed?...`, koji odgovara 200 bez
+// X-Frame-Options i nosi naziv i adresu profila. API ključ nije potreban.
+const mapEmbedSrc = `https://www.google.com/maps?cid=${MAPA_CID}&output=embed`
 
 /**
  * Google mapa se učitava tek na klik.
@@ -20,7 +24,7 @@ export default function MapEmbed() {
   if (loaded) {
     return (
       <iframe
-        src={`https://www.google.com/maps?q=${mapEmbedQuery}&output=embed`}
+        src={mapEmbedSrc}
         width="100%"
         height="320"
         style={{ border: 0 }}
@@ -31,7 +35,7 @@ export default function MapEmbed() {
         // je sa drugog origin-a (google.com), CSP `frame-src` dozvoljava samo
         // google.com, a mapa se učitava tek na klik.
         referrerPolicy="strict-origin-when-cross-origin"
-        title="Duck Family Team - Online Marketing na Google mapi"
+        title={`${NAZIV} na Google mapi`}
         className="grayscale-[40%] block"
       />
     )
@@ -39,7 +43,7 @@ export default function MapEmbed() {
 
   return (
     <div className="min-h-[200px] md:min-h-[240px] py-8 bg-ink-surface flex flex-col items-center justify-center text-center gap-4 px-6">
-      <p className="text-ink-text font-medium">Porodice Josipović 2, Sremčica, Beograd</p>
+      <p className="text-ink-text font-medium">{ADRESA_PRIKAZ}</p>
       <p className="text-ink-muted text-xs max-w-sm leading-relaxed">
         Mapu učitava Google. Klikom prihvatate da se vaša IP adresa prosledi Google-u i da Google
         postavi svoje kolačiće.
@@ -52,7 +56,7 @@ export default function MapEmbed() {
         Prikaži mapu
       </button>
       <a
-        href="https://www.google.com/maps?cid=13771670212645560743"
+        href={MAPA_URL}
         target="_blank"
         rel="noopener noreferrer"
         // min-h 44px (izmereno 16px): meta za dodir, bez promene tipografije.

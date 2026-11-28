@@ -6,8 +6,9 @@ import ContactForm from './ContactForm'
 import MapEmbed from './MapEmbed'
 import { openCookieSettings } from './CookieConsent'
 import { trackEmailClick, trackPhoneClick, trackReviewClick } from '@/lib/analytics'
+import { TELEFON, TELEFON_PRIKAZ, MEJL, ADRESA_PRIKAZ, RADNO_VREME_PRIKAZ, MAPA_URL } from '@/lib/firma'
 
-const googleMapsUrl = 'https://www.google.com/maps?cid=13771670212645560743'
+const googleMapsUrl = MAPA_URL
 const googleReviewUrl = 'https://g.page/r/CachkcwXzR6_EBM/review'
 
 interface FooterProps {
@@ -71,32 +72,40 @@ export default function Footer({
               <p className="text-ink-muted text-base md:text-lg max-w-md">{ctaDescription}</p>
             )}
           </div>
-          <div className="space-y-4">
-            <p className="font-mono text-ink-muted text-xs uppercase tracking-widest">
+          {/* Oznaka uz svoju vrednost (4 px), stavke međusobno 28 px, isto kao na
+              /kontakt (vizuelna provera P3, nalaz 6: oznake su lebdele između dve
+              vrednosti). */}
+          <div className="space-y-7">
+            <div>
+            <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-1">
               Direktna linija
             </p>
             <a
-              href="tel:+381643877524"
+              href={`tel:${TELEFON}`}
               onClick={() => trackPhoneClick('futer')}
               // flex + min-h 44px umesto `block`: izmereno 32px na 390px.
               className="flex items-center min-h-[44px] font-display font-medium text-2xl md:text-4xl hover:text-wine-text transition tracking-tight"
             >
-              +381 64 387 7524
+              {TELEFON_PRIKAZ}
             </a>
-            <p className="font-mono text-ink-muted pt-6 text-xs uppercase tracking-widest">Email</p>
+            </div>
+            <div>
+            <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-1">Email</p>
             <a
-              href="mailto:stankovic.s.nikola@gmail.com"
+              href={`mailto:${MEJL}`}
               onClick={() => trackEmailClick('futer')}
               // flex + min-h 44px umesto `block`: izmereno 28px na 390px.
               className="flex items-center min-h-[44px] text-lg md:text-2xl font-medium hover:text-wine-text transition break-all"
             >
-              stankovic.s.nikola@gmail.com
+              {MEJL}
             </a>
-            <p className="font-mono text-ink-muted pt-6 text-xs uppercase tracking-widest">
+            </div>
+            <div>
+            <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-1">
               Adresa
             </p>
             <p className="text-lg md:text-xl font-medium text-ink-text">
-              Porodice Josipović 2, Sremčica, Beograd
+              {ADRESA_PRIKAZ}
             </p>
             <div className="flex flex-wrap gap-x-6 gap-y-2 mt-1">
               <a
@@ -146,16 +155,19 @@ export default function Footer({
               </a>
             </div>
             {/* Radno vreme mora znak za znak da odgovara Google Business profilu
-                (svih sedam dana 09:00-22:00) — posetilac koji vidi jedno vreme na
+                (vrednost iz lib/firma.ts) — posetilac koji vidi jedno vreme na
                 mapi a drugo na sajtu ne zna kad da pozove. Stoji ispod adresnog
                 bloka, a ne između adrese i njenih linkova za mapu, da ti linkovi
                 ne bi izgledali kao da pripadaju radnom vremenu. */}
-            <p className="font-mono text-ink-muted pt-6 text-xs uppercase tracking-widest">
+            </div>
+            <div>
+            <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-1">
               Radno vreme
             </p>
             <p className="text-lg md:text-xl font-medium text-ink-text">
-              Svaki dan, 09:00–22:00
+              {RADNO_VREME_PRIKAZ}
             </p>
+            </div>
           </div>
         </div>
 
@@ -181,9 +193,11 @@ export default function Footer({
         <MapEmbed />
       </div>
 
-      <div className="max-w-7xl mx-auto mt-20 pt-10 border-t border-ink-border flex flex-col md:flex-row justify-between items-center gap-6 text-ink-muted text-xs font-mono uppercase tracking-widest text-center">
+      {/* Na 768 (md do lg) oba reda levo, jedan ispod drugog (vizuelna provera
+          P3, nalaz 13); red tek od lg, kad sve staje u jednu liniju. */}
+      <div className="max-w-7xl mx-auto mt-20 pt-10 border-t border-ink-border flex flex-col lg:flex-row justify-between items-center md:items-start lg:items-center gap-6 text-ink-muted text-xs font-mono uppercase tracking-widest text-center md:text-left">
         <p>© {godina} Nikola Stanković, Duck Family Team. Sva prava zadržana.</p>
-        <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
+        <div className="flex flex-wrap justify-center md:justify-start gap-x-8 gap-y-3">
           {/* Svih šest stavki donjeg reda je na 390px merilo 16px visine.
               `inline-flex items-center min-h-[44px]` im daje metu za dodir po
               WCAG 2.2, bez promene tipografije i rasporeda. */}

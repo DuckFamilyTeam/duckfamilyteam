@@ -129,8 +129,8 @@ export default function KalkulatorSajt() {
           <h2 className="font-display font-medium text-xl">Rok</h2>
         </div>
         <p className="text-sm text-ink-muted mb-5 ml-10">Kraći rok množi finalnu cenu.</p>
-        <div className="ml-10">
-          <RadioPilule naziv="Rok izrade" opcije={rokovi} vrednost={rokId} onChange={setRokId} />
+        <div className="sm:ml-10">
+          <RadioPilule naziv="Rok izrade" opcije={rokovi} vrednost={rokId} onChange={setRokId} segmenti />
         </div>
       </div>
 
@@ -152,7 +152,7 @@ export default function KalkulatorSajt() {
         </div>
       )}
 
-      <div className="text-sm text-ink-muted space-y-2 border-t border-ink-border pt-6">
+      <div className="text-sm text-ink-muted space-y-2 border-t border-ink-border pt-6 [&>p]:max-w-[65ch]">
         <p>
           <span className="text-ink-text font-medium">Održavanje sajta: </span>
           {formatEvra(mesecnoOdrzavanje)} mesečno, posebno od jednokratne cene izrade.

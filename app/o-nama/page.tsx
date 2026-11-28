@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
 import PodvucenaRec from '@/components/PodvucenaRec'
+import { ORGANIZACIJA_ID } from '@/lib/firma'
 
 export const metadata: Metadata = {
   title: 'O nama',
@@ -26,9 +27,10 @@ const aboutPageSchema = {
   '@type': 'AboutPage',
   name: 'O nama',
   url: 'https://www.duckfamilyteam.online/o-nama',
+  // Ista organizacija kao u app/layout.tsx, preko `@id`; ovde joj se samo
+  // dodaju osnivači.
   mainEntity: {
-    '@type': 'Organization',
-    name: 'Duck Family Team',
+    '@id': ORGANIZACIJA_ID,
     founder: [
       { '@type': 'Person', name: 'Nikola Stanković' },
       { '@type': 'Person', name: 'Anđela Stanković' },

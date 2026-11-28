@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ContactForm from '@/components/ContactForm'
 import PodvucenaRec from '@/components/PodvucenaRec'
+import { ORGANIZACIJA_ID, TELEFON, TELEFON_PRIKAZ, MEJL, ADRESA_PRIKAZ, RADNO_VREME_PRIKAZ } from '@/lib/firma'
 
 export const metadata: Metadata = {
   title: 'Kontakt',
@@ -26,20 +27,8 @@ const contactPageSchema = {
   '@type': 'ContactPage',
   name: 'Kontakt',
   url: 'https://www.duckfamilyteam.online/kontakt',
-  about: {
-    '@type': 'Organization',
-    name: 'Duck Family Team',
-    telephone: '+381643877524',
-    email: 'stankovic.s.nikola@gmail.com',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Porodice Josipović 2',
-      addressLocality: 'Sremčica',
-      addressRegion: 'Beograd',
-      postalCode: '11253',
-      addressCountry: 'RS',
-    },
-  },
+  // Ista organizacija kao u app/layout.tsx (telefon, adresa i radno vreme su tamo).
+  about: { '@id': ORGANIZACIJA_ID },
 }
 
 const breadcrumbSchema = {
@@ -85,24 +74,24 @@ export default function KontaktPage() {
             <div className="space-y-6">
               <div>
                 <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Direktna linija</p>
-                <a href="tel:+381643877524" className="block font-display font-medium text-3xl hover:text-wine-text transition">
-                  +381 64 387 7524
+                <a href={`tel:${TELEFON}`} className="block font-display font-medium text-3xl hover:text-wine-text transition">
+                  {TELEFON_PRIKAZ}
                 </a>
               </div>
               <div>
                 <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Email</p>
-                <a href="mailto:stankovic.s.nikola@gmail.com" className="block text-xl font-medium hover:text-wine-text transition break-all">
-                  stankovic.s.nikola@gmail.com
+                <a href={`mailto:${MEJL}`} className="block text-xl font-medium hover:text-wine-text transition break-all">
+                  {MEJL}
                 </a>
               </div>
               <div>
                 <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Adresa</p>
-                <p className="text-xl font-medium">Porodice Josipović 2, Sremčica, Beograd</p>
+                <p className="text-xl font-medium">{ADRESA_PRIKAZ}</p>
               </div>
               {/* Isto radno vreme kao na Google Business profilu i u futeru. */}
               <div>
                 <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Radno vreme</p>
-                <p className="text-xl font-medium">Svaki dan, 09:00–22:00</p>
+                <p className="text-xl font-medium">{RADNO_VREME_PRIKAZ}</p>
               </div>
             </div>
 

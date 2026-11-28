@@ -14,16 +14,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/cena-vodjenja-google-business-profila',
   },
-  keywords: [
-    'google business profile cena',
-    'cena gbp mesečno',
-    'koliko košta gbp',
-    'vođenje google business profila',
-    'optimizacija google business profila',
-    'agencija za google business profile',
-    'cena vođenja google business profila',
-    'Duck Family Team',
-  ],
   openGraph: {
     title: 'Cena vođenja Google Business Profila u Srbiji: od čega zavisi mesečna cena',
     description:
@@ -84,9 +74,8 @@ const breadcrumbSchema = {
 }
 
 /**
- * Jedan izvor za FAQ: i JSON-LD i vidljiva sekcija se generišu odavde.
- * Google traži da FAQPage markup odgovara vidljivom tekstu; do 2026-10-08
- * ova četiri pitanja su postojala samo u schemi (stavka 83).
+ * Pitanja i odgovori za vidljivu sekciju na dnu teksta. FAQPage markup je uklonjen
+ * 2026-11-27 (odluka vlasnika): Google ga od maja 2026 ne prikazuje (`znanje/08`).
  */
 const faqs: { q: string; a: string }[] = [
   {
@@ -107,15 +96,6 @@ const faqs: { q: string; a: string }[] = [
   },
 ]
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-}
 
 export default function CenaVodjenjaGbpPage() {
   return (
@@ -127,10 +107,6 @@ export default function CenaVodjenjaGbpPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Navbar />
       <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-4 md:px-6">

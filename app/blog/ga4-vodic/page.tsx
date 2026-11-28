@@ -13,20 +13,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/ga4-vodic',
   },
-  keywords: [
-    'GA4 analitika Srbija',
-    'Google Analytics 4 vodič',
-    'GA4 konverzije podešavanje',
-    'GA4 Google Ads integracija',
-    'GA4 events tracking',
-    'Google Tag Manager Srbija',
-    'GA4 metrike Srbija',
-    'konverzije praćenje Srbija',
-    'GA4 za preduzetnike',
-    'web analitika Srbija',
-    'digitalni marketing Srbija',
-    'Duck Family Team',
-  ],
   openGraph: {
     title: 'GA4 vodič: šta zapravo treba da gledate?',
     description: 'Fokusirajte se na 3 metrike koje direktno pokazuju koliko zarađujete.',

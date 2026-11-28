@@ -69,7 +69,7 @@ export default function KalkulatorGbp() {
           </div>
         </div>
       </div>
-      <p className="text-sm text-ink-muted mt-6">
+      <p className="text-sm text-ink-muted mt-6 max-w-[65ch]">
         Postavljanje i verifikacija se plaćaju jednom, na početku. Mesečno vođenje je po profilu,
         pa pet poslovnica znači pet profila.
       </p>

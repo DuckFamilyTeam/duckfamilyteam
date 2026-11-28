@@ -19,7 +19,7 @@
 ## Rezultati
 
 - [Rezultati](https://www.duckfamilyteam.online/rezultati): Pregled rezultata koje smemo da pokažemo brojkama
-- [Mobilni Vulkanizer Milan](https://www.duckfamilyteam.online/rezultati/mobilni-vulkanizer-milan): Jedini case study sa brojkama. Uloženo 7.150 evra kroz pet meseci, neto zarada 21.850 evra. Povraćaj od 306 odsto je obračun agencije na osnovu brojki koje je klijent dao usmeno, ne nezavisno verifikovan podatak.
+- [Mobilni Vulkanizer Milan](https://www.duckfamilyteam.online/rezultati/mobilni-vulkanizer-milan): Studija slučaja. Uloženo 7.150 evra kroz pet meseci, neto zarada 21.850 evra. Povraćaj od 306 odsto je obračun agencije na osnovu brojki koje je klijent dao usmeno, ne nezavisno verifikovan podatak.
 
 ## Blog / Sadržaj
 
@@ -31,7 +31,7 @@
 - [Koliko košta Google Ads u Srbiji, i kako se budžet stvarno računa](https://www.duckfamilyteam.online/blog/koliko-kosta-google-ads): Prosečna cena klika za Srbiju ne postoji. Kako da izvučete svoju iz Keyword Planner-a, i iz čega se sastoji mesečni trošak kampanje.
 - [Google Business Profil: vaš najjači, a najčešće zanemareni alat](https://www.duckfamilyteam.online/blog/google-business-profil): Besplatan je i gradi poverenje pre nego što neko klikne na vaš sajt. Saznajte kako da ga pametno napravite i optimizujete, za male, srednje i velike firme.
 - [Astro sajtovi: kada su najbolji izbor, a kada nisu](https://www.duckfamilyteam.online/blog/astro-sajtovi): Island Architecture, nulti JavaScript i Lighthouse score 100. Za koje sajtove je Astro prava odluka, a za koje je Next.js bolji.
-- [Zašto vaši Google oglasi troše novac bez konverzija?](https://www.duckfamilyteam.online/blog/google-ads-trosak): Otkrijte 3 najčešće greške koje prave početnici i kako da podesite Smart Bidding da radi za vaš profit.
+- [Zašto vaši Google oglasi troše novac bez konverzija?](https://www.duckfamilyteam.online/blog/google-ads-trosak): Otkrijte 7 najčešćih grešaka koje prave početnici i kako da podesite Smart Bidding da radi za vaš profit.
 - [SEO u 2026: da li su ključne reči i dalje bitne?](https://www.duckfamilyteam.online/blog/seo-2026): Google algoritam se menja. Fokus se pomera sa kucanja reči na nameru korisnika. Saznajte kako da dominirate.
 - [GA4 vodič za preduzetnike: šta zapravo treba da gledate?](https://www.duckfamilyteam.online/blog/ga4-vodic): Ne dozvolite da vas gomila brojeva zbuni. Fokusirajte se na ove 3 metrike koje direktno pokazuju koliko zarađujete.
 

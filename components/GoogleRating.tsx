@@ -1,6 +1,7 @@
 import type { GoogleReviewsSummary } from '@/lib/googleReviews'
+import { MAPA_URL } from '@/lib/firma'
 
-const googleReviewsUrl = 'https://www.google.com/maps?cid=13771670212645560743'
+const googleReviewsUrl = MAPA_URL
 
 /** 1 recenzija, 2–4 recenzije, 5+ recenzija — sa izuzetkom za 11–14. */
 function recenzijaOblik(broj: number): string {

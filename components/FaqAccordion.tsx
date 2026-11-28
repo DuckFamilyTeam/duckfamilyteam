@@ -13,10 +13,17 @@ import { homeFaqs } from '@/lib/faqs'
  * godinama nije mogla animirati bez JavaScripta; sada može, a element ostaje
  * potpuno funkcionalan i u browserima koji to još ne podržavaju.
  */
-export default function FaqAccordion() {
+// Jedna FAQ komponenta za početnu, /cene i stranice usluga (vizuelna provera P3,
+// nalaz 7: ranije dva izgleda, chevron i 15 px na početnoj, strelica „↓" i 18 px
+// na ostalim stranicama). Bez `pitanja` prikazuje pitanja sa početne.
+export default function FaqAccordion({
+  pitanja = homeFaqs,
+}: {
+  pitanja?: { question: string; answer: string }[]
+} = {}) {
   return (
     <div className="space-y-4">
-      {homeFaqs.map((faq) => (
+      {pitanja.map((faq) => (
         <details
           key={faq.question}
           data-faq

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { TELEFON, TELEFON_PRIKAZ } from '@/lib/firma'
 
 /**
  * Greška pri renderovanju stranice. Posetilac nikad ne vidi tehničku poruku ni
@@ -17,8 +18,8 @@ export default function Greska({ reset }: { error: Error & { digest?: string }; 
         <h1 className="font-display font-medium text-3xl md:text-4xl mb-4">Nešto nije u redu</h1>
         <p className="text-ink-muted mb-8">
           Stranica trenutno ne može da se prikaže. Pokušajte ponovo ili nas pozovite na{' '}
-          <a href="tel:+381643877524" className="text-wine-text underline underline-offset-2">
-            064 387 7524
+          <a href={`tel:${TELEFON}`} className="text-wine-text underline underline-offset-2">
+            {TELEFON_PRIKAZ}
           </a>
           .
         </p>

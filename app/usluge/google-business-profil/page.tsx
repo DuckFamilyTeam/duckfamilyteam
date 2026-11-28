@@ -3,27 +3,17 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { gbpOsnovnaCena, gbpPostavkaCena, gbpDodatak } from '@/lib/cenaPodaci'
+import FaqAccordion from '@/components/FaqAccordion'
+import { ORGANIZACIJA_ID } from '@/lib/firma'
+import { gbpOsnovnaCena, gbpPostavkaCena, gbpDodatak, formatEvra } from '@/lib/cenaPodaci'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
+import ListaBezOkvira from '@/components/ListaBezOkvira'
 
 export const metadata: Metadata = {
   title: { absolute: 'Agencija za Google Business profil: cena vođenja' },
   description:
     `Agencija za vođenje Google Business profila u Beogradu: 2 objave i 1 fotografija nedeljno, odgovori na sve recenzije. Postavljanje i verifikacija ${gbpPostavkaCena}€ jednokratno, vođenje ${gbpOsnovnaCena}€ mesečno.`,
-  keywords: [
-    'google business profile cena',
-    'agencija za google business profile',
-    'vođenje gbp cena',
-    'gbp agencija beograd',
-    'vođenje Google Business profila',
-    'optimizacija Google Business profila',
-    'lokalni seo',
-    'local seo',
-    'GBP optimizacija Srbija',
-    'Google mape optimizacija',
-    'Duck Family Team',
-  ],
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/usluge/google-business-profil',
   },
@@ -41,13 +31,8 @@ const serviceSchema = {
   name: 'Vođenje Google Business profila',
   description:
     `Agencija za vođenje Google Business profila za firme u Srbiji: objave, fotografije, odgovaranje na recenzije i optimizacija profila za lokalnu pretragu. Postavljanje i verifikacija profila ${gbpPostavkaCena} evra jednokratno, vođenje ${gbpOsnovnaCena} evra mesečno po profilu.`,
-  provider: {
-    '@type': 'Organization',
-    name: 'Duck Family Team',
-    url: 'https://www.duckfamilyteam.online',
-    telephone: '+381643877524',
-    email: 'stankovic.s.nikola@gmail.com',
-  },
+  // Ista organizacija kao u app/layout.tsx, preko `@id`, ne nov entitet.
+  provider: { '@id': ORGANIZACIJA_ID },
   areaServed: [
     { '@type': 'Country', name: 'Serbia' },
     { '@type': 'City', name: 'Beograd' },
@@ -78,9 +63,9 @@ const breadcrumbSchema = {
   ],
 }
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
+// Pitanja za vidljivu sekciju FAQ. FAQPage markup je uklonjen 2026-11-27 (odluka
+// vlasnika): Google ga od maja 2026 ne prikazuje (`znanje/08`).
+const faqPitanja = {
   mainEntity: [
     {
       '@type': 'Question',
@@ -153,7 +138,6 @@ export default function GoogleBusinessProfilPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Navbar />
       <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-6 md:px-12">
         <div className="max-w-5xl mx-auto">
@@ -180,8 +164,8 @@ export default function GoogleBusinessProfilPage() {
                 Tražite pouzdanu agenciju za Google Business profil koja profesionalno vodi vaš GBP nalog? Duck Family Team vodi profile lokalnih biznisa u Beogradu po jasnoj, fiksnoj ceni po profilu, bez skrivenih troškova. Ispod pronalazite tačnu cenu vođenja GBP-a, šta je uključeno u uslugu i zašto klijenti biraju baš nas.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/#kontakt" className="bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center transition-colors shadow-lg shadow-wine/20">
-                  Besplatna konsultacija
+                <Link href="#kontakt" className="bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center transition-colors shadow-lg shadow-wine/20">
+                  Zakažite besplatnu konsultaciju
                 </Link>
                 <Link href="#cena" className="px-10 py-5 rounded-xl font-semibold text-base text-center border-2 border-ink-border hover:border-wine transition-colors">
                   Pogledaj cenu
@@ -211,10 +195,10 @@ export default function GoogleBusinessProfilPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6">
               Zašto je Google Business profil bitan
             </h2>
-            <p className="text-ink-muted leading-relaxed mb-4 max-w-3xl">
+            <p className="text-ink-muted leading-relaxed mb-4 max-w-[65ch]">
               Kad neko u vašem gradu pretraži uslugu koju nudite, Google prvo prikazuje mapu sa profilima firmi u okolini, pre svih ostalih rezultata. Profil bez fotografija, bez odgovora na recenzije i bez redovnih objava gubi u odnosu na konkurenciju koja se time bavi.
             </p>
-            <p className="text-ink-muted leading-relaxed mb-10 max-w-3xl">
+            <p className="text-ink-muted leading-relaxed mb-10 max-w-[65ch]">
               Ovo je isti profil na kom stoje i vaše Google recenzije.
             </p>
           </section>
@@ -241,7 +225,7 @@ export default function GoogleBusinessProfilPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6">
               Cena i šta je uključeno
             </h2>
-            <p className="text-ink-muted leading-relaxed mb-4 max-w-3xl">
+            <p className="text-ink-muted leading-relaxed mb-4 max-w-[65ch]">
               Cena je razdvojena na dve stavke, jer su i poslovi različiti. Postavljanje i verifikacija profila se rade jednom, na početku, i to je {gbpPostavkaCena} evra. Posle toga ide mesečno vođenje, {gbpOsnovnaCena} evra po profilu. Pisali smo detaljnije o{' '}
               <Link href="/blog/cena-vodjenja-google-business-profila" className="text-wine-text underline hover:no-underline">ceni vođenja GBP profila</Link>
               {' '}u Srbiji.
@@ -252,22 +236,22 @@ export default function GoogleBusinessProfilPage() {
                   <h3 className="font-medium text-lg mb-1">Postavljanje i verifikacija profila</h3>
                   <p className="text-ink-muted text-sm">Otvaranje i verifikacija profila, kategorije, usluge, opis, radno vreme i atributi.</p>
                 </div>
-                <span className="font-mono text-wine-text text-lg whitespace-nowrap">{gbpPostavkaCena} evra jednokratno</span>
+                <span className="font-mono text-wine-text text-lg whitespace-nowrap">{formatEvra(gbpPostavkaCena)} / jednokratno</span>
               </div>
               <div className="p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-ink-bg">
                 <div>
                   <h3 className="font-medium text-lg mb-1">Mesečno vođenje profila</h3>
                   <p className="text-ink-muted text-sm">2 objave i 1 fotografija nedeljno, odgovaranje na sve recenzije, mesečni izveštaj.</p>
                 </div>
-                <span className="font-mono text-wine-text text-lg whitespace-nowrap">{gbpOsnovnaCena} evra mesečno</span>
+                <span className="font-mono text-wine-text text-lg whitespace-nowrap">{formatEvra(gbpOsnovnaCena)} / mesečno</span>
               </div>
             </div>
-            <ul className="text-ink-muted leading-relaxed mb-8 max-w-3xl list-disc pl-5 space-y-1">
+            <ul className="text-ink-muted leading-relaxed mb-8 max-w-[65ch] list-disc pl-5 space-y-1">
               <li>Više lokacija ili poslovnica: cena se računa po profilu, jer svaki nosi svoje objave, recenzije i fotografije. Svaki dodatni profil je +{gbpOsnovnaCena} evra mesečno. Kako se takvi profili uređuju bez duplikata i suspenzija pročitajte u tekstu o <Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text underline hover:no-underline">Google Business profilima za firme sa više lokacija</Link>.</li>
               <li>Pojačano objavljivanje: 4 objave i 2 fotografije nedeljno umesto standardnih 2 i 1, uz doplatu od {gbpDodatak.cena} evra mesečno.</li>
               <li>Ako već imate uredan i verifikovan profil, postavljanje se ne naplaćuje i počinjemo odmah od mesečnog vođenja.</li>
             </ul>
-            <p className="text-ink-muted leading-relaxed max-w-3xl">
+            <p className="text-ink-muted leading-relaxed max-w-[65ch]">
               Za tačan predlog cene prilagođen vašem biznisu, pogledajte i naš{' '}
               <Link href="/cene" className="text-wine-text underline hover:no-underline">opšti cenovnik</Link>
               {' '}ili zakažite besplatnu konsultaciju. U razgovoru od 15 minuta dobijate konkretan predlog, bez obaveze. Ako prvo želite da vidite kako profil uopšte radi, pogledajte naš{' '}
@@ -281,14 +265,7 @@ export default function GoogleBusinessProfilPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
               Zašto Duck Family Team
             </h2>
-            <div className="grid md:grid-cols-2 gap-4">
-              {zasto_mi.map((item) => (
-                <div key={item.title} className="bg-ink-surface border border-ink-border rounded-2xl p-6">
-                  <h3 className="font-display font-medium text-xl mb-2">{item.title}</h3>
-                  <p className="text-ink-muted text-sm leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            <ListaBezOkvira stavke={zasto_mi} />
           </section>
 
           {/* ── REZULTATI ── */}
@@ -297,7 +274,7 @@ export default function GoogleBusinessProfilPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6">
               Rezultati klijenata
             </h2>
-            <p className="text-ink-muted leading-relaxed mb-6 max-w-3xl">
+            <p className="text-ink-muted leading-relaxed mb-6 max-w-[65ch]">
               Pogledajte kako smo klijentima iz različitih delatnosti pomogli da budu vidljiviji na Google mapi i u pretrazi.
             </p>
             <Link
@@ -314,17 +291,12 @@ export default function GoogleBusinessProfilPage() {
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
               Pitanja o Google Business profilu
             </h2>
-            <div className="space-y-4">
-              {faqSchema.mainEntity.map((item) => (
-                <details key={item.name} className="bg-ink-surface border border-ink-border rounded-2xl p-6 group">
-                  <summary className="font-medium cursor-pointer text-lg list-none flex justify-between items-center gap-4">
-                    {item.name}
-                    <span className="text-wine-text shrink-0 group-open:rotate-180 transition-transform">↓</span>
-                  </summary>
-                  <p className="mt-4 text-ink-muted leading-relaxed">{item.acceptedAnswer.text}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion
+              pitanja={faqPitanja.mainEntity.map((item) => ({
+                question: item.name,
+                answer: item.acceptedAnswer.text,
+              }))}
+            />
           </section>
 
         </div>
