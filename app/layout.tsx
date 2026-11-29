@@ -74,11 +74,11 @@ const ORGANIZATION_ID = ORGANIZACIJA_ID
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Google Ads i Google Business profil | Duck Family Team',
+    default: 'Google Ads, Google profil i sajtovi | Duck Family Team',
     template: '%s | Duck Family Team',
   },
   description:
-    'Google Ads kampanje, Google Business profil i sajtovi za firme u Beogradu i Srbiji. Merimo pozive i upite, ne klikove. Besplatna konsultacija.',
+    'Duck Family Team iz Beograda vodi Google Ads kampanje i Google Business profile i pravi sajtove za lokalne firme, bez ugovora. Besplatna konsultacija.',
   authors: [{ name: 'Duck Family Team', url: siteUrl }],
   creator: 'Duck Family Team',
   publisher: 'Duck Family Team',
@@ -100,15 +100,15 @@ export const metadata: Metadata = {
     locale: 'sr_RS',
     url: siteUrl,
     siteName: 'Duck Family Team',
-    title: 'Duck Family Team | Google Ads i Google Business profil',
+    title: 'Duck Family Team | Marketing agencija Beograd',
     description:
-      'Pretvaramo klikove u kupce. Google Ads kampanje, Google Business profil i brzi sajtovi, sa merenjem koje pokazuje šta donosi upite.',
+      'Google Ads kampanje, Google Business profil i sajtovi za lokalne firme iz Beograda, sa mesečnim izveštajem u PDF-u.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Duck Family Team | Google Ads i Google Business profil',
+    title: 'Duck Family Team | Marketing agencija Beograd',
     description:
-      'Google Ads kampanje, Google Business profil i brzi sajtovi. Merljivi rezultati, bez skrivenih troškova.',
+      'Google Ads kampanje, Google Business profil i sajtovi za lokalne firme iz Beograda, sa mesečnim izveštajem u PDF-u.',
   },
   // Namerno bez `alternates.canonical` na nivou layouta: taj canonical nasleđuje
   // SVAKA stranica koja ne postavi sopstveni, pa je npr. 404 stranica tvrdila da

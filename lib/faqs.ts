@@ -13,17 +13,17 @@ export const homeFaqs: Faq[] = [
   {
     question: 'Zašto Google Ads umesto društvenih mreža?',
     answer:
-      'Google Ads hvata ljude u momentu namere. Dok na društvenim mrežama ometate ljude u zabavi, na Google-u se pojavljujete tačno onda kada neko traži vaše rešenje. To je razlika između „sviđanja“ i „kupovine“.',
+      'Na Google-u se oglas prikazuje onome ko u tom trenutku traži uslugu. Na društvenim mrežama oglas prekida nekoga ko je došao zbog nečeg drugog. Za hitne usluge, kao što je mobilni vulkanizer, zato prvo biramo Google.',
   },
   {
     question: 'Da li se bavite i SEO-om?',
     answer:
-      'Osnovna SEO optimizacija (meta podaci, struktura stranica, brzina učitavanja) ugrađena je u svaku izradu sajta i u vođenje Google Business profila, bez posebne naplate. Za dublju optimizaciju, istraživanje ključnih reči i sadržajnu strategiju, nudimo poseban SEO paket kao dodatak u kalkulatoru cena. Prvi pomaci u organskim pozicijama se obično vide za 3 do 6 meseci.',
+      'Osnovna SEO optimizacija (meta podaci, struktura stranica, brzina učitavanja) ugrađena je u svaku izradu sajta i u vođenje Google Business profila, bez posebne naplate. Za dublju optimizaciju, istraživanje ključnih reči i sadržajnu strategiju postoji SEO paket kao dodatak u kalkulatoru cena.',
   },
   {
     question: 'Da li AI pregledi (AI Overviews) menjaju način na koji se rangirate?',
     answer:
-      'Menjaju. Google sve češće nudi generisan odgovor iznad rezultata, pa deo pretraga završi bez klika na sajt. Zato radimo na tome da vaš sadržaj bude jasan, potkrepljen i lak za citiranje, i da profil i sajt nose iste podatke o firmi.',
+      'Menjaju izgled rezultata, jer deo pretraga dobije odgovor iznad linkova. Google piše da za pojavljivanje u AI pregledima ne treba posebna optimizacija, nego isti SEO kao i inače. Zato pazimo da sajt i profil nose iste, tačne podatke o firmi.',
   },
   {
     question: 'Koliko košta vaša usluga?',
@@ -31,28 +31,20 @@ export const homeFaqs: Faq[] = [
       `Vođenje Google Ads kampanja je ${adsVodjenjeCena} evra mesečno. Google Business profil je ${gbpPostavkaCena} evra jednokratno za postavljanje i verifikaciju, pa ${gbpOsnovnaCena} evra mesečno za vođenje. Izrada sajta ide od ${sajtCenaMin} do ${sajtCenaMax} evra osnovne cene po tipu biznisa, uz dodatke po potrebi (rezervacije, blog, dvojezičnost, SEO paket i slično). Tačan iznos za vaš slučaj daje kalkulator na stranici Cene, a besplatna konsultacija ne obavezuje ni na šta.`,
   },
   {
-    question: 'Radite li sa manjim biznisima ili samo sa velikim firmama?',
+    question: 'Radite li sa manjim biznisima?',
     answer:
-      'Radimo sa firmama svih veličina, od lokalnih zanatlija i salona do srednjih kompanija. Spremni smo i za e-commerce projekte. Strategiju i budžet uvek prilagođavamo realnim mogućnostima i ciljevima klijenta.',
+      'Da. Svi naši klijenti su male lokalne firme: mobilni vulkanizer, servis bele tehnike, kozmetički salon, salon za nokte i tepih servis.',
   },
+  // „Koliko dugo traje izrada sajta?" i „Već imam sajt..." uklonjeni sa početne 2026-11-29
+  // (P4-4, N-023): ista pitanja postoje na /usluge/izrada-sajtova.
   {
-    question: 'Koliko dugo traje izrada sajta?',
+    question: 'Da li se vezujem ugovorom?',
     answer:
-      'Fleksibilan rok je 14 dana. Ako vam treba brže, nudimo ubrzanu izradu za 7 ili za 3 dana, uz doplatu koju vidite u kalkulatoru na stranici Cene.',
-  },
-  {
-    question: 'Već imam sajt, možete li ga samo poboljšati?',
-    answer:
-      'Da. Radimo i audit i optimizaciju postojećih sajtova, brzinu učitavanja, SEO osnove, mobilnu prilagođenost i podešavanje konverzija, bez da morate da krećete ispočetka, osim ako je to zaista neophodno.',
-  },
-  {
-    question: 'Da li se vezujem ugovorom na duži period?',
-    answer:
-      'Ne insistiramo na dugoročnim ugovorima. Radije dokazujemo vrednost rezultatima iz meseca u mesec, saradnju možete prekinuti u svakom trenutku uz razuman otkazni rok.',
+      'Ne. Ugovora nema, pa nema ni otkaznog roka. Ako niste zadovoljni, saradnja se završava kad to kažete.',
   },
   {
     question: 'Da li garantujete prvo mesto na Google-u?',
     answer:
-      'Nijedna ozbiljna agencija ne može da garantuje tačnu poziciju, jer Google algoritam nije pod nečijom kontrolom. Ono što garantujemo je transparentan rad, primena proverenih SEO i Google Ads tehnika i mesečno izveštavanje o napretku.',
+      'Ne. Google piše da niko ne može da garantuje prvo mesto u pretrazi, a mesto oglasa zavisi od aukcije. Garantujemo da ćete svakog meseca dobiti izveštaj sa brojkama.',
   },
 ]

@@ -5,20 +5,34 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import BrowserFrame from '@/components/BrowserFrame'
+import PotezRazdelnik from '@/components/PotezRazdelnik'
 import { slucajMilanBrojke } from '@/lib/slucajMilan'
 
+/**
+ * Tekst prepisan 2026-11-29 (P4-4, nalazi N-051, N-034, N-027). Mesta klijenata: odgovor
+ * vlasnika od 2026-11-29. Ostali klijenti se samo pominju, bez opisa saradnje (vlasnik,
+ * 2026-11-29). Brojke Specijaltehnika su iz slučaja na blogu (Google Ads nalog, početak
+ * novembra 2026).
+ */
+
 const brojke = slucajMilanBrojke
+
+const specijaltehnikBrojke = [
+  { value: '76%', label: 'gornji oglasi' },
+  { value: '68%', label: 'prvi oglas' },
+  { value: '100%', label: 'udeo u prikazima' },
+]
 
 export const metadata: Metadata = {
   title: 'Rezultati klijenata',
   description:
-    'Stvarni, proverljivi rezultati klijenata Duck Family Team, sa studijom slučaja Mobilnog Vulkanizera Milana. Bez izmišljenih testimonijala, samo dokazive brojke.',
+    'Rezultati za pet klijenata iz Borče i Kaluđerice: 306% povraćaja kod Mobilnog Vulkanizera Milana i Specijaltehnik prvi u 68% prikaza oglasa.',
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/rezultati',
   },
   openGraph: {
     title: 'Rezultati klijenata | Duck Family Team',
-    description: 'Stvarni, proverljivi rezultati, bez izmišljenih testimonijala.',
+    description: 'Rezultati za pet klijenata iz Borče i Kaluđerice, sa brojkama tamo gde ih imamo.',
     url: 'https://www.duckfamilyteam.online/rezultati',
     type: 'website',
   },
@@ -53,15 +67,11 @@ export default function RezultatiPage() {
             <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">
               Ono što možemo da dokažemo
             </div>
-            {/* Zarez zalepljen uz "Rezultati" unutar PodvucenaRec, isti
-                razlog kao na o-nama (krug 10): sa text-balance element-granica
-                posle </PodvucenaRec> je mesto preloma, pa bi zarez ostao sam
-                na početku sledećeg reda. */}
             <h1 className="font-display font-medium text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6 max-w-3xl text-balance">
-              <PodvucenaRec>Rezultati,</PodvucenaRec> ne obećanja
+              <PodvucenaRec>Rezultati</PodvucenaRec> za pet klijenata iz Borče i Kaluđerice
             </h1>
-            <p className="text-lg text-ink-muted leading-relaxed max-w-2xl">
-              Ovde stoji samo ono što možemo da dokažemo brojkama. Nema uniformnih citata petnaest zadovoljnih klijenata, ima jedan slučaj sa stvarnim ulaganjem i stvarnom zaradom, i žive Google recenzije na našoj početnoj strani.
+            <p className="text-lg text-ink-muted leading-relaxed max-w-[34em] text-pretty">
+              Brojke objavljujemo samo tamo gde ih imamo: Mobilni Vulkanizer Milan ima pun obračun, a Specijaltehnik podatke iz Google Ads naloga. Žive Google recenzije su na našoj početnoj strani.
             </p>
           </section>
 
@@ -70,7 +80,7 @@ export default function RezultatiPage() {
               jedan pasus. Sad nosi traku od 4 brojke i sličicu istog snimka
               sa studije slučaja, kao dodatni dokaz (vizuelna provera, krug 7,
               ispravka 5f). */}
-          <section>
+          <section className="mb-6">
             <Link
               href="/rezultati/mobilni-vulkanizer-milan"
               className="group block bg-ink-surface hover:bg-ink-surface-hover border border-ink-border hover:border-wine rounded-2xl p-5 sm:p-8 md:p-10 transition-colors"
@@ -85,10 +95,10 @@ export default function RezultatiPage() {
                   <div className="font-mono text-[11px] uppercase tracking-widest text-wine-text mb-3.5">
                     Google Ads &amp; SEO
                   </div>
-                  <h2 className="font-display font-medium text-2xl md:text-3xl mb-3">
-                    Mobilni Vulkanizer Milan, 306 odsto povraćaja za pet meseci
+                  <h2 className="font-display font-medium text-2xl md:text-3xl mb-3 text-balance">
+                    Mobilni Vulkanizer Milan, 306 odsto povraćaja za pet meseci
                   </h2>
-                  <p className="text-ink-muted leading-relaxed mb-6">
+                  <p className="text-ink-muted leading-relaxed mb-6 text-pretty">
                     7.150 evra uloženo, 21.850 evra neto zarade posle svih troškova, u pet meseci. Povraćaj je naš obračun na osnovu brojki koje je dao klijent. Kampanja se i dalje vodi.
                   </p>
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
@@ -117,6 +127,48 @@ export default function RezultatiPage() {
                 </div>
               </div>
             </Link>
+          </section>
+
+          {/* ── DRUGI SLUČAJ: SPECIJALTEHNIK ── (N-051, N-034; ista kartica, bez snimka) */}
+          <section className="mb-16">
+            <Link
+              href="/blog/google-ads-servis-bele-tehnike-pogresne-pretrage"
+              className="group block bg-ink-surface hover:bg-ink-surface-hover border border-ink-border hover:border-wine rounded-2xl p-5 sm:p-8 md:p-10 transition-colors"
+            >
+              <div className="font-mono text-[11px] uppercase tracking-widest text-wine-text mb-3.5">
+                Google Ads
+              </div>
+              <h2 className="font-display font-medium text-2xl md:text-3xl mb-3 text-balance">
+                Specijaltehnik, kampanja vraćena na prave pozive
+              </h2>
+              <p className="text-ink-muted leading-relaxed mb-6 max-w-[34em] text-pretty">
+                Servis bele tehnike iz Borče. Kampanju smo prebacili sa Performance Max na Search i podelili na Bosch, Siemens i hitne intervencije. Posle šest meseci počela je da troši na pogrešne pretrage, pa smo je popravili.
+              </p>
+              <div className="grid grid-cols-3 gap-3 mb-3 max-w-xl">
+                {specijaltehnikBrojke.map((item) => (
+                  <div key={item.label} className="bg-ink-bg border border-ink-border rounded-xl p-3 text-center">
+                    <div className="font-display font-medium text-lg text-wine-text mb-0.5 whitespace-nowrap">{item.value}</div>
+                    <div className="text-ink-muted text-[10px] uppercase tracking-widest font-mono">{item.label}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-ink-muted text-sm mb-6">Prikazi oglasa, početak novembra 2026, iz Google Ads naloga.</p>
+              <div className="flex items-center gap-2 text-sm font-medium">
+                Pročitaj ceo slučaj →
+              </div>
+            </Link>
+          </section>
+
+          {/* ── OSTALI KLIJENTI ── samo pominjanje, bez opisa saradnje (vlasnik, 2026-11-29).
+              Potez iznad naslova kao kod ostalih H2 na sajtu (vizuelna provera P4-4, #56). */}
+          <section>
+            <PotezRazdelnik className="mb-4" />
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6 text-balance">
+              Ostali klijenti
+            </h2>
+            <p className="text-lg text-ink-muted leading-relaxed max-w-[34em] text-pretty">
+              Sarađivali smo i sa Tepih Servisom Jevtić, Diviana Beauty Studiom i Shara Mara Nails, a povremeno im pomažemo kad im zaškripi.
+            </p>
           </section>
 
         </div>

@@ -16,20 +16,23 @@ import StickyCta from '@/components/StickyCta'
 import { getGoogleReviewsSummary, getGoogleReviews } from '@/lib/googleReviews'
 import { blogPosts } from '@/lib/blogPosts'
 import { homeFaqs } from '@/lib/faqs'
-import { adsVodjenjeCena, adsStavke, formatEvra } from '@/lib/cenaPodaci'
+import { adsVodjenjeCena, adsStavke, formatEvra, gbpOsnovnaCena } from '@/lib/cenaPodaci'
+import { RADNO_VREME } from '@/lib/firma'
 
 const pocetnaPostavkaCena = adsStavke.find((s) => s.id === 'postavka')!.cena
 
+// „od 9 do 22" iz jedinog izvora radnog vremena (lib/firma.ts).
+const SAT_OD = Number(RADNO_VREME.otvara.slice(0, 2))
+const SAT_DO = Number(RADNO_VREME.zatvara.slice(0, 2))
+
 export const metadata: Metadata = {
-  // Naslov i opis prepisani 2026-10-05 po GSC podacima (stavka 78, CTR eksperiment).
-  // Akronim „GBP“ ne prepoznaje onaj ko traži `reklamiranje firme`, pa ga nema u naslovu.
-  // Pozicioniranje je od 2026-11-25 (odluka vlasnika, `_KLIJENT_INFO.md`): Beograd je
-  // prioritet, cela Srbija kad nas klijent pozove ili pronađe. Primarna reč početne je
-  // „marketing agencija Beograd“ (`kljucne-reci.md`); naslov i tekst menja sesija P4-4,
-  // posle čitanja rezultata CTR eksperimenta u GSC-u.
-  title: 'Reklamiranje firme na Google-u | Duck Family Team',
+  // P4-4 (2026-11-29): primarna reč „marketing agencija Beograd" (`kljucne-reci.md`), u
+  // title-u, prvom pasusu i jednom H2; H1 ostaje brend (P-6). CTR eksperiment iz stavke 78
+  // je zatvoren pre izmene: 47 dana pre i posle 2026-10-05 čista `/` je imala po 1 klik.
+  // Pozicioniranje od 2026-11-25: Beograd je prioritet (`_KLIJENT_INFO.md`).
+  title: 'Marketing agencija Beograd | Duck Family Team',
   description:
-    'Vodimo Google Ads kampanje i Google Business profil, i pravimo sajtove sa ugrađenim SEO-om. Fokus na pozivima, ne na klikovima. Besplatna konsultacija.',
+    'Marketing agencija iz Beograda: vodimo Google Ads kampanje i Google Business profile i pravimo sajtove za lokalne firme. Bez ugovora, konsultacija besplatna.',
   // Bez kose crte na kraju, da se poklopi sa sitemap.ts.
   alternates: { canonical: 'https://www.duckfamilyteam.online' },
 }
@@ -37,23 +40,23 @@ export const metadata: Metadata = {
 const koraci = [
   {
     n: '01',
-    t: 'Dubinska analiza',
-    d: 'Analiziramo vaš biznis model, konkurenciju i ciljnu grupu. Identifikujemo ključne reči sa visokom namerom kupovine i postavljamo nekoliko pitanja da razumemo vaše potrebe.',
+    t: 'Besplatna konsultacija',
+    d: 'Petnaest minuta, telefonom ili kod nas u Sremčici. Pogledamo vaš sajt, profil ili kampanju i kažemo šta prvo treba uraditi.',
   },
   {
     n: '02',
-    t: 'Strategija i setup',
-    d: 'Kreiramo kampanje sa preciznim targetiranjem. Postavljamo GA4 tracking, konverzije i custom dashboards. Dajemo vam kompletan plan rada pre nego što počnemo.',
+    t: 'Ponuda bez ugovora',
+    d: 'Cenu računamo po cenovniku koji vidite na stranici Cene. Ugovora nema, a saradnju prekidate kad hoćete.',
   },
   {
     n: '03',
-    t: 'Lansiranje i testiranje',
-    d: 'Pokrećemo kampanje i vršimo A/B testiranje oglasa, landing stranica i bid strategija. Sve se meri, ništa se ne pretpostavlja.',
+    t: 'Postavka',
+    d: 'Anđela prikupi podatke o vašoj firmi i konkurenciji, a Nikola postavlja kampanju ili profil. Sajt pravimo za 14 dana, ili za 7 i 3 dana uz doplatu.',
   },
   {
     n: '04',
-    t: 'Optimizacija i skaliranje',
-    d: 'Kontinuirano pratimo performanse i skaliramo ono što radi. Mesečni izveštaji sa konkretnim preporukama za rast.',
+    t: 'Mesečni izveštaj',
+    d: 'Jednom mesečno šaljemo PDF. Za kampanje u njemu su potrošnja, pozivi, konverzije i cena po klijentu, i po njemu menjamo ono što ne radi.',
   },
 ]
 
@@ -62,19 +65,19 @@ const usluge = [
     href: '/usluge/google-ads',
     oznaka: 'Najtraženije',
     naslov: 'Google Ads kampanje',
-    opis: 'PPC kampanje fokusirane na konverzije i pozive, ne na broj klikova. Smart Bidding, remarketing, potpuna transparentnost.',
+    opis: 'Search kampanje za firme koje žive od poziva, uz mesečni izveštaj u PDF-u. Prvi mesec kod Milana: 126 poslova, po njegovim rečima.',
   },
   {
     href: '/usluge/izrada-sajtova',
     oznaka: 'Sajtovi',
     naslov: 'Izrada brzih sajtova',
-    opis: 'Next.js sajtovi optimizovani za Google od prvog dana.',
+    opis: 'Brz sajt sa osnovnim SEO-om, gotov za 14 dana, ili brže uz doplatu.',
   },
   {
     href: '/usluge/google-business-profil',
     oznaka: 'Google Maps',
     naslov: 'Google Business profil',
-    opis: 'Postavljanje i optimizacija profila da vas klijenti pronađu lokalno.',
+    opis: `Objave, fotografije i odgovor na svaku recenziju, ${gbpOsnovnaCena} evra mesečno.`,
   },
 ]
 
@@ -120,7 +123,7 @@ export default async function Home() {
                   data-hero-in
                   style={{ '--d': '0ms' } as React.CSSProperties}
                 >
-                  Google Ads i GBP agencija, Beograd
+                  Marketing agencija · Beograd
                 </div>
 
                 {/* Reči se dele na serveru — ceo naslov je u HTML-u od prvog
@@ -170,7 +173,7 @@ export default async function Home() {
                     uvek, nema šta da se „otkriva“, pa je animacija uklonjena u
                     celini umesto samo ublažena. */}
                 <p className="text-base md:text-lg text-ink-muted leading-relaxed max-w-xl mb-8">
-                  Google Ads kampanje, Google Business profil i brzi sajtovi za lokalne biznise koji žele da ih klijenti stvarno pronađu.
+                  Marketing agencija iz Beograda za lokalne firme: vodimo Google Ads kampanje i Google Business profil, a sajt pravimo za 14 dana.
                 </p>
 
                 <div
@@ -284,7 +287,7 @@ export default async function Home() {
             {/* Ovo je h2, a sve kartice ispod su h3 — ranije je prva kartica
                 bila h2 a ostale h3, iako su na istom nivou. */}
             <h2 className="font-mono text-xs uppercase tracking-widest text-ink-muted mb-4" data-rv="up">
-              Izaberite šta vam je potrebno
+              Usluge naše marketing agencije u Beogradu
             </h2>
             {/* Asimetrični bento iz dizajn sistema (resursi_brenda.md, „Layout“):
                 Google Ads je najveća kartica (dve kolone, dva reda), a druge dve
@@ -369,7 +372,7 @@ export default async function Home() {
                 Naš proces
               </h2>
               <p className="text-ink-muted text-lg leading-relaxed">
-                Transparentan i merljiv. Evo kako funkcionišemo:
+                Isti redosled za sve tri usluge, od prvog poziva do prvog izveštaja.
               </p>
             </AnimatedSection>
 
@@ -403,7 +406,7 @@ export default async function Home() {
                   <div className="pt-1.5 md:pt-2">
                     <h3 className="font-display font-medium text-lg text-ink-text mb-2">{item.t}</h3>
                     {/* 16px na telefonu, 15px od md nadalje kao i do sada. */}
-                    <p className="text-ink-muted text-base md:text-[15px] leading-relaxed max-w-[65ch]">
+                    <p className="text-ink-muted text-base md:text-[15px] leading-relaxed max-w-[34em] text-pretty">
                       {item.d}
                     </p>
                   </div>
@@ -422,11 +425,11 @@ export default async function Home() {
             <AnimatedSection smer="zoom">
               <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">Cene</div>
               <PotezRazdelnik className="mb-4 mx-auto" />
-              <h2 className="font-display font-medium text-3xl md:text-5xl tracking-tight mb-6">
-                Koliko košta Google Ads, GBP i izrada sajta
+              <h2 className="font-display font-medium text-3xl md:text-5xl tracking-tight mb-6 text-balance">
+                Koliko košta Google Ads, Google profil i izrada sajta
               </h2>
               <p className="text-ink-muted text-lg max-w-2xl mx-auto mb-8">
-                Pun, transparentan cenovnik, bez skrivenih troškova.
+                Sve cene su na jednoj stranici, a cenu sajta računa kalkulator.
               </p>
               <Link
                 href="/cene"
@@ -482,11 +485,11 @@ export default async function Home() {
             <AnimatedSection delay={100} smer="right" className="order-1 md:order-2">
               <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">O nama</div>
               <PotezRazdelnik className="mb-4" />
-              <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-4">
-                Nikola i Anđela, tim iza Duck Family Team
+              <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-4 text-balance">
+                Nikola i Anđela, ko radi na vašem nalogu
               </h2>
               <p className="text-ink-muted leading-relaxed mb-6">
-                Svaku kampanju i svaki sajt radimo nas dvoje lično, ne prosleđujemo vaš nalog nepoznatom timu.
+                Kampanje i profile vodi Nikola, a Anđela radi analizu, prikuplja podatke i piše tekstove. Vaš nalog ne ide nikome trećem. Klijenti su nam iz Borče i Kaluđerice, a primamo ih u Sremčici, svakog dana od {SAT_OD} do {SAT_DO}, ili dolazimo kod njih.
               </p>
               {/* Meta za dodir: izmereno 25px na 390px (vidi i „Pogledaj rezultate
                   klijenata" u hero sekciji — isti obrazac). */}
@@ -508,7 +511,7 @@ export default async function Home() {
             <AnimatedSection>
               <PotezRazdelnik className="mb-4 mx-auto" />
               <h2 className="font-display font-medium text-3xl md:text-5xl text-ink-text text-center mb-12">
-                Ekspertski odgovori
+                Česta pitanja
               </h2>
               <FaqAccordion />
             </AnimatedSection>

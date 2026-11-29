@@ -36,8 +36,8 @@ export default function Metrics({ metrike }: { metrike: Metrika[] }) {
             Brojevi
           </div>
           <PotezRazdelnik className="mb-4" />
-          <h2 className="font-display font-medium text-3xl md:text-5xl text-ink-text tracking-tight">
-            Rezultati, ne obećanja
+          <h2 className="font-display font-medium text-3xl md:text-5xl text-ink-text tracking-tight text-balance">
+            Brojke koje možemo da dokažemo
           </h2>
         </div>
 
