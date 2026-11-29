@@ -6,27 +6,35 @@ import Footer from '@/components/Footer'
 import FaqAccordion from '@/components/FaqAccordion'
 import { ORGANIZACIJA_ID } from '@/lib/firma'
 import { adsVodjenjeCena, adsStavke, analizaOpcije, formatEvra } from '@/lib/cenaPodaci'
+import PodvucenaRec from '@/components/PodvucenaRec'
+import PotezRazdelnik from '@/components/PotezRazdelnik'
+import ListaBezOkvira from '@/components/ListaBezOkvira'
+
+/**
+ * Tekst prepisan 2026-11-29 (P4-3, nalazi N-022, N-024, N-028, N-034, N-043).
+ * Primarna reč „Google Ads agencija" (P-5). Podaci o Milanovom prvom mesecu (maj 2026)
+ * su iz `01_Klijent_Mobilni_Vulkanizer` (konverzije iz panela; poslovi i zarada usmeno
+ * od klijenta, uz ogradu), uz dozvolu vlasnika. Raspored stranice se ne menja (P-8).
+ */
 
 const adsPostavkaCena = adsStavke.find((s) => s.id === 'postavka')!.cena
 const adsGa4Cena = adsStavke.find((s) => s.id === 'ga4-konekcija')!.cena
 const adsGbpCena = adsStavke.find((s) => s.id === 'gbp-konekcija')!.cena
 const analizaPuna = analizaOpcije.find((a) => a.id === 'puna')!.cena
 const analizaAktivne = analizaOpcije.find((a) => a.id === 'aktivne')!.cena
-import PodvucenaRec from '@/components/PodvucenaRec'
-import PotezRazdelnik from '@/components/PotezRazdelnik'
-import ListaBezOkvira from '@/components/ListaBezOkvira'
+
+const NASLOV = 'Google Ads agencija u Beogradu: vođenje kampanja'
+const OPIS = `Google Ads agencija za lokalne firme u Beogradu: Search kampanje koje mere pozive, mesečni izveštaj u PDF-u, bez ugovora. Vođenje ${adsVodjenjeCena} € mesečno.`
 
 export const metadata: Metadata = {
-  title: 'Google Ads marketing i kampanje',
-  description:
-    `Google Ads kampanje fokusirane na pozive i konverzije, ne na broj klikova. Smart Bidding, remarketing, mesečno vođenje ${adsVodjenjeCena} evra. Besplatna konsultacija.`,
+  title: { absolute: NASLOV },
+  description: OPIS,
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/usluge/google-ads',
   },
   openGraph: {
-    title: 'Google Ads marketing i kampanje',
-    description:
-      'PPC kampanje fokusirane na konverzije i pozive. Smart Bidding, remarketing, potpuna transparentnost.',
+    title: NASLOV,
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/usluge/google-ads',
     type: 'website',
   },
@@ -35,9 +43,8 @@ export const metadata: Metadata = {
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Google Ads kampanje',
-  description:
-    'Kreiranje, optimizacija i vođenje Google Ads kampanja za firme u Srbiji. Google Search, Shopping, Display i Remarketing.',
+  name: 'Vođenje Google Ads kampanja',
+  description: `Vođenje Google Ads kampanja za lokalne firme: Search, Performance Max, Shopping, Display i remarketing, uz merenje poziva i mesečni izveštaj. Vođenje ${adsVodjenjeCena} evra mesečno, bez ugovora.`,
   // Ista organizacija kao u app/layout.tsx, preko `@id`, ne nov entitet.
   provider: { '@id': ORGANIZACIJA_ID },
   areaServed: [
@@ -49,7 +56,7 @@ const serviceSchema = {
     '@type': 'Offer',
     priceCurrency: 'EUR',
     price: String(adsVodjenjeCena),
-    description: `Mesečno vođenje Google Ads kampanja, ${adsVodjenjeCena} evra mesečno.`,
+    description: `Mesečno vođenje Google Ads kampanja, ${adsVodjenjeCena} evra mesečno.`,
   },
 }
 
@@ -64,110 +71,93 @@ const breadcrumbSchema = {
 
 // Pitanja za vidljivu sekciju FAQ. FAQPage markup je uklonjen 2026-11-27 (odluka
 // vlasnika): Google ga od maja 2026 ne prikazuje (`znanje/08`).
-const faqPitanja = {
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Koliko košta vođenje Google Ads kampanja?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `Mesečno vođenje Google Ads kampanja košta ${adsVodjenjeCena} evra. U to spada svakodnevno praćenje, podešavanje ponuda i mesečni izveštaj sa konkretnim brojkama. Jednokratna postavka kampanje, bez mesečnog vođenja, košta ${adsPostavkaCena} evra po kampanji.`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Koliko brzo se vide rezultati Google Ads kampanja?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Prve posete stižu u prvih 24 do 48 sati od pokretanja kampanje. Kampanja radi stabilnije posle 2 do 4 nedelje, kada algoritam sakupi dovoljno podataka za Smart Bidding.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Šta je Smart Bidding?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Smart Bidding je Google-ov automatizovani sistem licitiranja koji koristi mašinsko učenje za optimizaciju konverzija u realnom vremenu. Koristimo ga zajedno sa remarketingom da vratimo posetioce koji nisu odmah konvertovali.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Radite li Google Ads i za manje firme?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Da, radimo sa firmama svih veličina, od lokalnih zanatlija do srednjih kompanija. Budžet i strategiju prilagođavamo realnim mogućnostima i ciljevima klijenta.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Da li garantujete prvo mesto na Google-u?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Nijedna ozbiljna agencija ne može da garantuje tačnu poziciju, jer Google algoritam nije pod nečijom kontrolom. Garantujemo transparentan rad, primenu proverenih tehnika i mesečno izveštavanje o napretku.',
-      },
-    },
-  ],
-}
+const faqPitanja = [
+  {
+    question: 'Koliko košta vođenje Google Ads kampanja?',
+    answer: `Mesečno vođenje je ${adsVodjenjeCena} evra. U to ulazi svakodnevno praćenje kampanje, izmene ključnih i negativnih reči i mesečni izveštaj u PDF-u. Jednokratna postavka kampanje, bez vođenja, je ${adsPostavkaCena} evra po kampanji. Budžet za klikove plaćate Google-⁠u odvojeno.`,
+  },
+  {
+    question: 'Za koliko se vide prvi rezultati?',
+    answer: 'Kod Mobilnog vulkanizera Milana već u prvom mesecu, u maju 2026. Google Ads je zabeležio 210 konverzija, a Milan je prijavio 126 obavljenih poslova i oko 5.210 evra čiste zarade. Poslove i zaradu naveo je on; mi ih nismo merili.',
+  },
+  {
+    question: 'Šta piše u mesečnom izveštaju?',
+    answer: 'Koliko je potrošeno, koliko je bilo poziva i konverzija, koliko je ljudi videlo oglase, prosečna cena klika i cena po klijentu, i da li kampanje rade kako treba. Šaljemo ga kao PDF.',
+  },
+  {
+    question: 'Moram li da potpišem ugovor na godinu dana?',
+    answer: 'Ne. Ugovora nema, a saradnju prekidate kad odlučite, bez otkaznog roka.',
+  },
+  {
+    question: 'Da li garantujete prvo mesto?',
+    answer: 'Ne. Mesto oglasa zavisi od aukcije: od ponude, kvaliteta oglasa i stranice i od konkurencije. Kod Specijaltehnika je početkom novembra 2026. oglas bio prvi u 68% prikaza, ali to je merenje, a ne obećanje.',
+  },
+]
 
+// N-028: svaka vrsta ima stvaran primer ili jasan uslov (odgovor vlasnika, 2026-11-29).
 const kampanje = [
   {
-    title: 'Google Search kampanje',
-    desc: 'Oglas se prikazuje kada ljudi aktivno traže vašu uslugu. Najveća namera kupovine, direktne konverzije i pozivi.',
-  },
-  {
-    title: 'Google Shopping kampanje',
-    desc: 'Proizvod se prikazuje sa slikom, cenom i nazivom prodavnice direktno u pretrazi. Za online prodavnice koje žele veću prodaju.',
-  },
-  {
-    title: 'Google Display mreža',
-    desc: 'Baneri na milionima sajtova i YouTube-u. Za prepoznatljivost brenda i dosezanje ljudi koji tek istražuju.',
-  },
-  {
-    title: 'Remarketing kampanje',
-    desc: 'Oglas prati ljude koji su već posetili vaš sajt ali nisu pozvali ili kupili. Radi se o toploj publici koja vas već poznaje.',
+    title: 'Search kampanje',
+    desc: 'Oglas u rezultatima pretrage, za ljude koji traže vašu uslugu. Ovako vodimo Mobilnog vulkanizera Milana i Specijaltehnik.',
   },
   {
     title: 'Performance Max',
-    desc: 'Google-ova kampanja koja automatski raspoređuje oglase na Search, Display, YouTube, Gmail i Maps.',
+    desc: 'Google sam raspoređuje oglase na pretragu, mapu, YouTube i druge svoje mreže. Specijaltehnik ga je imao pre nas, bez rezultata, pa smo ga prebacili na Search.',
+  },
+  {
+    title: 'Shopping kampanje',
+    desc: 'Proizvod sa slikom i cenom u pretrazi, za online prodavnice. Vodili smo ih za jednu prodavnicu igračaka.',
+  },
+  {
+    title: 'Display mreža',
+    desc: 'Baneri na sajtovima i u aplikacijama. Radili smo ih za istu prodavnicu igračaka.',
+  },
+  {
+    title: 'Remarketing',
+    desc: 'Oglasi za ljude koji su već bili na vašem sajtu. Uvodimo ga kad sajt već ima redovne posete.',
   },
   {
     title: 'Lokalno ciljanje',
-    desc: 'Za biznise koji targetiraju kupce u Beogradu ili bilo kom gradu u Srbiji. Search i Performance Max kampanje ograničavamo na područje u kom radite.',
+    desc: 'Oglas samo tamo gde izlazite na teren. Za Specijaltehnik su to Borča i Zemun, a za Milana delovi Beograda u kojima radi.',
   },
 ]
 
 const proces = [
   {
     step: '01',
-    title: 'Analiza naloga i konkurencije',
-    desc: 'Pre pokretanja kampanje analiziramo vaše tržište, konkurente i ključne reči sa realnim potencijalom za konverziju.',
+    title: 'Analiza tržišta i konkurencije',
+    desc: 'Pre pokretanja gledamo ko se već oglašava, šta nudi i koje fraze ljudi stvarno kucaju. Specijaltehniku smo tako našli ponudu koju malo ko ima: besplatan dolazak u Borči.',
   },
   {
     step: '02',
-    title: 'Struktura kampanje i ključne reči',
-    desc: 'Biramo ključne reči sa visokom namerom kupovine, organizovane u tematske grupe oglasa radi nižeg troška po kliku.',
+    title: 'Grupe oglasa i ključne reči',
+    desc: 'Reči delimo u grupe po onome što ljudi traže. Kod Specijaltehnika su to Bosch, Siemens i hitne intervencije.',
   },
   {
     step: '03',
-    title: 'Pisanje oglasa',
-    desc: 'Pišemo oglase koji vode na jasnu akciju, poziv ili formu. Po potrebi predlažemo izmene na landing stranici.',
+    title: 'Oglasi',
+    desc: 'Pišemo oglase koji vode na poziv ili formu. Ako stranica na koju oglas vodi koči poziv, predlažemo izmene.',
   },
   {
     step: '04',
-    title: 'Podešavanje konverzija',
-    desc: 'Svaka kampanja dobija praćenje konverzija, poziva i formi u GA4. Bez ovoga se ne zna šta zaista radi.',
+    title: 'Merenje',
+    desc: 'Podešavamo da se klik na broj telefona beleži kao konverzija, pa se vidi koje reči i oglasi dovode do poziva.',
   },
   {
     step: '05',
-    title: 'Optimizacija',
-    desc: 'Pauziramo ključne reči koje ne rade, testiramo oglase i skaliramo budžet na ono što donosi pozive.',
+    title: 'Praćenje i izmene',
+    desc: 'Čitamo izveštaj termina pretrage, dodajemo negativne reči i gasimo ono što troši bez poziva.',
   },
   {
     step: '06',
     title: 'Mesečni izveštaj',
-    desc: 'Svakog meseca dobijate izveštaj sa impresijama, klikovima, cenom po kliku i brojem konverzija.',
+    desc: 'Jednom mesečno, u PDF-u: potrošnja, pozivi, konverzije, broj prikaza, prosečna cena klika, cena po klijentu i da li kampanje rade kako treba.',
   },
 ]
+
+// Isto kao na usluzi GBP (vizuelna provera P4-2, #36 i #41): red teksta najviše ~66 znakova.
+const P = 'text-ink-muted leading-relaxed max-w-[34em] text-pretty'
+const LINK = 'text-wine-text underline hover:no-underline'
 
 export default function GoogleAdsPage() {
   return (
@@ -189,13 +179,13 @@ export default function GoogleAdsPage() {
           <section className="mb-20 grid lg:grid-cols-12 gap-10 lg:items-center">
             <div className="lg:col-span-7">
               <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">
-                Google Ads marketing
+                Google Ads
               </div>
               <h1 className="font-display font-medium text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6 text-balance">
-                Google Ads kampanje koje dovode <PodvucenaRec>pozive</PodvucenaRec>
+                Google Ads agencija za firme koje žive od <PodvucenaRec>poziva</PodvucenaRec>
               </h1>
-              <p className="text-lg text-ink-muted leading-relaxed max-w-2xl mb-8">
-                Kreiramo, optimizujemo i vodimo Google Search, Shopping, Display i Remarketing kampanje. Fokus je na pozivima i konverzijama, ne na broju klikova.
+              <p className="text-lg text-ink-muted leading-relaxed max-w-[28em] text-pretty mb-8">
+                Kao Google Ads agencija vodimo Search kampanje za lokalne firme i merimo pozive koje donose. Mesečno vođenje {adsVodjenjeCena} evra, bez ugovora.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="#kontakt" className="bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center transition-colors shadow-lg shadow-wine/20">
@@ -228,30 +218,33 @@ export default function GoogleAdsPage() {
           {/* ── ZAŠTO ── */}
           <section className="mb-20">
             <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6">
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6 text-balance">
               Zašto Google Ads
             </h2>
-            <p className="text-ink-muted leading-relaxed mb-4 max-w-[65ch]">
-              Google drži veliku većinu tržišta pretrage u Srbiji. Kad neko traži vašu uslugu, traži je na Google-u. Google Ads vas postavlja tačno u tom trenutku, dok SEO za istu poziciju traži mesece.
+            <p className={`${P} mb-4`}>
+              Google u Srbiji ima 96% pretraga (StatCounter, oktobar 2026). Kad neko traži hitnu uslugu, traži je tamo, a oglas se pojavi baš u tom trenutku. Organski rezultat za istu pretragu gradi se mesecima.
             </p>
-            <p className="text-ink-muted leading-relaxed mb-10 max-w-[65ch]">
-              Plaćate samo kada neko klikne na oglas. Vi kontrolišete budžet, ciljnu publiku i lokaciju, od jednog grada do cele Srbije.
+            <p className={`${P} mb-10`}>
+              Plaćate klik, ne prikaz oglasa. Budžet, sate u kojima se oglas prikazuje i područje zadajete vi, od jednog naselja do cele Srbije.
             </p>
             <div className="grid md:grid-cols-3 gap-4">
               <div className="bg-ink-surface border border-ink-border rounded-2xl p-6">
-                <div className="font-display font-medium text-3xl text-wine-text mb-2">96,5%</div>
-                <div className="text-ink-muted text-sm">Google udeo u pretrazi u Srbiji (StatCounter, avgust 2026)</div>
-              </div>
-              <div className="bg-ink-surface border border-ink-border rounded-2xl p-6">
-                <div className="font-display font-medium text-3xl text-wine-text mb-2">24h</div>
-                <div className="text-ink-muted text-sm">Prve posete od pokretanja kampanje</div>
+                <div className="font-display font-medium text-3xl text-wine-text mb-2">96,1%</div>
+                <div className="text-ink-muted text-sm">Google udeo u pretrazi u Srbiji (StatCounter, oktobar 2026)</div>
               </div>
               <Link
                 href="/rezultati/mobilni-vulkanizer-milan"
                 className="bg-ink-surface hover:bg-ink-surface-hover border border-ink-border hover:border-wine rounded-2xl p-6 transition-colors"
               >
+                <div className="font-display font-medium text-3xl text-wine-text mb-2">126</div>
+                <div className="text-ink-muted text-sm">poslova u prvom mesecu, Mobilni vulkanizer Milan, maj 2026 (podatak klijenta) →</div>
+              </Link>
+              <Link
+                href="/rezultati/mobilni-vulkanizer-milan"
+                className="bg-ink-surface hover:bg-ink-surface-hover border border-ink-border hover:border-wine rounded-2xl p-6 transition-colors"
+              >
                 <div className="font-display font-medium text-3xl text-wine-text mb-2">306%</div>
-                <div className="text-ink-muted text-sm">Povraćaj na uloženo, Mobilni Vulkanizer Milan, 5 meseci (naš obračun) →</div>
+                <div className="text-ink-muted text-sm">Povraćaj na uloženo, Mobilni Vulkanizer Milan, 5 meseci (naš obračun) →</div>
               </Link>
             </div>
           </section>
@@ -259,38 +252,43 @@ export default function GoogleAdsPage() {
           {/* ── TIPOVI KAMPANJA ── */}
           <section className="mb-20">
             <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-3">
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-3 text-balance">
               Vrste kampanja koje vodimo
             </h2>
-            <p className="text-ink-muted mb-10 max-w-[65ch]">
-              Kombinujemo više tipova kampanja u zavisnosti od cilja i budžeta.
+            <p className={`${P} mb-10`}>
+              Za lokalne servise skoro uvek počinjemo od Search kampanje, jer ona prikazuje oglas onome ko u tom trenutku traži uslugu. Ostale vrste uvodimo kad za njih postoji razlog.
             </p>
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid md:grid-cols-2 gap-4 mb-8">
               {kampanje.map((item) => (
                 <div key={item.title} className="bg-ink-surface border border-ink-border rounded-2xl p-6">
                   <h3 className="font-display font-medium text-xl mb-2">{item.title}</h3>
-                  <p className="text-ink-muted text-sm leading-relaxed">{item.desc}</p>
+                  <p className="text-ink-muted text-sm leading-relaxed text-pretty">{item.desc}</p>
                 </div>
               ))}
             </div>
+            {/* N-034: drugi stvaran slučaj, ranije bez dolaznog linka sa usluge. */}
+            <p className={P}>
+              Kako smo Specijaltehniku popravili kampanju koja je počela da troši na pogrešne pozive opisali smo u tekstu{' '}
+              <Link href="/blog/google-ads-servis-bele-tehnike-pogresne-pretrage" className={LINK}>Google Ads za servis bele tehnike</Link>.
+            </p>
           </section>
 
           {/* ── PROCES ── */}
           <section className="mb-20">
             <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10 text-balance">
               Kako vodimo kampanju
             </h2>
             <ListaBezOkvira stavke={proces} oblik="koraci" />
           </section>
 
-          {/* ── CENA ── */}
+          {/* ── CENA ── (N-043: cenovne upite nosi tekst o ceni, ova sekcija daje našu cenu) */}
           <section id="cena" className="mb-20">
             <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6">
-              Koliko košta Google Ads
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6 text-balance">
+              Cena vođenja kod nas
             </h2>
-            <div className="border border-ink-border rounded-2xl overflow-hidden">
+            <div className="border border-ink-border rounded-2xl overflow-hidden mb-6">
               {[
                 ['Mesečno vođenje Google Ads kampanja', `${formatEvra(adsVodjenjeCena)} / mesečno`],
                 ['Jednokratna postavka kampanje, bez mesečnog vođenja', `${formatEvra(adsPostavkaCena)} / kampanja`],
@@ -308,20 +306,21 @@ export default function GoogleAdsPage() {
                 </div>
               ))}
             </div>
+            <p className={P}>
+              Kampanje lično vodi Nikola Stanković. Ugovora nema, a saradnja traje dok su obe strane zadovoljne. Ovo je cena našeg rada; koliko ide Google-⁠u i kako da izračunate budžet objasnili smo u tekstu{' '}
+              <Link href="/blog/koliko-kosta-google-ads" className={LINK}>Google oglašavanje cena</Link>
+              . Uz kampanju Milanu vodimo i profil na mapi, a šta tu radimo piše na stranici{' '}
+              <Link href="/usluge/google-business-profil" className={LINK}>agencija za Google Business profil</Link>.
+            </p>
           </section>
 
           {/* ── FAQ ── */}
           <section className="mb-20">
             <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
-              Pitanja o Google Ads oglašavanju
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10 text-balance">
+              Pitanja o Google Ads oglašavanju
             </h2>
-            <FaqAccordion
-              pitanja={faqPitanja.mainEntity.map((item) => ({
-                question: item.name,
-                answer: item.acceptedAnswer.text,
-              }))}
-            />
+            <FaqAccordion pitanja={faqPitanja} />
           </section>
 
         </div>

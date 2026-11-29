@@ -69,7 +69,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       'Google Business Profile je besplatan alat, ali vođenje nije. Šta pomera mesečnu cenu, kada se isplati raditi sami, i koliko mi naplaćujemo.',
     date: '2026-08-31',
-    readTime: '6 min',
+    readTime: '5 min',
   },
   {
     slug: 'koliko-kosta-google-ads',
@@ -79,7 +79,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       'Prosečna cena klika za Srbiju ne postoji. Kako da izvučete svoju iz Keyword Planner-a, i iz čega se sastoji mesečni trošak kampanje.',
     date: '2026-08-19',
-    readTime: '9 min',
+    readTime: '10 min',
   },
   {
     slug: 'google-business-profil',

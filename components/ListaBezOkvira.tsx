@@ -8,6 +8,10 @@
  *
  * - `linije`: red = naslov levo, opis desno, tanka linija između redova.
  * - `koraci`: broj u mono fontu i vertikalna linija koja vezuje korake.
+ *
+ * 2026-11-29 (vizuelna provera P4-3, #45; ranije P4-2 #40, #41): opis je iste veličine
+ * kao telo stranice, najviše ~66 znakova u redu (34em) i bez jedne reči u poslednjem redu.
+ * Ranije je na >= 768 bio sitniji (text-sm) i do 87 znakova u redu.
  */
 type Stavka = { title: string; desc: string; step?: string }
 
@@ -29,7 +33,7 @@ export default function ListaBezOkvira({
             </span>
             <div className="pt-0.5">
               <h3 className="font-display font-medium text-lg mb-1">{item.title}</h3>
-              <p className="text-ink-muted text-base md:text-sm leading-relaxed max-w-[65ch]">{item.desc}</p>
+              <p className="text-ink-muted text-base leading-relaxed max-w-[34em] text-pretty">{item.desc}</p>
             </div>
           </li>
         ))}
@@ -45,7 +49,7 @@ export default function ListaBezOkvira({
           className="grid gap-1.5 md:grid-cols-[minmax(0,15rem)_1fr] md:gap-10 border-t border-ink-border py-5"
         >
           <dt className="font-display font-medium text-lg text-ink-text">{item.title}</dt>
-          <dd className="text-ink-muted text-base md:text-sm leading-relaxed max-w-[65ch]">{item.desc}</dd>
+          <dd className="text-ink-muted text-base leading-relaxed max-w-[34em] text-pretty">{item.desc}</dd>
         </div>
       ))}
     </dl>

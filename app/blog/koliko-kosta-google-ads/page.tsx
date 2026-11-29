@@ -15,23 +15,31 @@ const primeriBudzeta = [5, 10, 20].map((dnevni) => {
   return { dnevni, googleMesecno, ukupno: googleMesecno + adsVodjenjeCena }
 })
 
+const NASLOV = 'Google oglašavanje cena: kako se računa budžet'
+const OPIS =
+  'Google oglašavanje cena u Srbiji: dnevni budžet od 10 evra je najviše 304 evra mesečno. Kako se računa budžet, cena klika i šta se plaća agenciji.'
+
+// Isto kao članci iz P4-1 i P4-2: red do ~66 znakova (em, ne ch), naslovi sa
+// text-balance, kratka reč ne ostaje sama u poslednjem redu.
+const H2 = 'font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance'
+const P = 'leading-relaxed max-w-[32em] text-pretty'
+
 export const metadata: Metadata = {
-  // `budžet` dodat u naslov 2026-10-05: stranica je na poz. 11 za upit `google ads budžet`,
-  // a ta reč je dotad postojala samo u opisu, ne i u naslovu (stavka 78).
-  title: 'Koliko košta Google Ads: cena oglašavanja i budžet',
-  description:
-    'Cena Google oglašavanja u Srbiji: dnevni budžet od 10 evra je najviše 304 evra mesečno. Kako se računa budžet i šta se plaća agenciji.',
+  // P4-3 (2026-11-29): CTR eksperiment iz stavke 78 zatvoren (47 dana pre izmene 2026-10-05:
+  // 137 prikaza, 3 klika; 47 dana posle: 263 prikaza, 1 klik), pa naslov nosi primarnu reč
+  // „Google oglašavanje cena" iz mape (N-043).
+  title: { absolute: 'Google oglašavanje cena: koliko košta Google Ads' },
+  description: OPIS,
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/koliko-kosta-google-ads',
   },
   openGraph: {
-    title: 'Koliko košta Google Ads u Srbiji, i kako se budžet stvarno računa',
-    description:
-      'Prosečna cena klika za Srbiju ne postoji. Evo kako da izvučete svoju cifru iz Keyword Planner-a i iz čega se sastoji mesečni trošak.',
+    title: 'Google oglašavanje cena: koliko košta Google Ads',
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/blog/koliko-kosta-google-ads',
     type: 'article',
     publishedTime: '2026-08-19',
-    modifiedTime: '2026-11-17',
+    modifiedTime: '2026-11-29',
     authors: ['Duck Family Team'],
     images: [
       {
@@ -47,13 +55,12 @@ export const metadata: Metadata = {
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'Koliko košta Google Ads u Srbiji: kako se stvarno računa mesečni budžet',
-  description:
-    'Iz čega se sastoji trošak Google Ads kampanje, kako Google naplaćuje klik, kako se izvlači sopstvena procena cene klika i šta se plaća agenciji.',
+  headline: NASLOV,
+  description: OPIS,
   image: 'https://www.duckfamilyteam.online/img/blog/koliko-kosta-google-ads.jpg',
   datePublished: '2026-08-19',
-  dateModified: '2026-11-17',
-  wordCount: 1900,
+  dateModified: '2026-11-29',
+  wordCount: 1835,
   author: {
     '@type': 'Organization',
     name: 'Duck Family Team',
@@ -79,7 +86,7 @@ const breadcrumbSchema = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Početna', item: 'https://www.duckfamilyteam.online' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.duckfamilyteam.online/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Koliko košta Google Ads', item: 'https://www.duckfamilyteam.online/blog/koliko-kosta-google-ads' },
+    { '@type': 'ListItem', position: 3, name: 'Google oglašavanje cena', item: 'https://www.duckfamilyteam.online/blog/koliko-kosta-google-ads' },
   ],
 }
 
@@ -89,20 +96,20 @@ const breadcrumbSchema = {
  */
 const faqs: { q: string; a: string }[] = [
   {
-    q: 'Koliki je minimalni budžet za Google Ads?',
-    a: 'Google Ads nema propisan minimalni budžet. Vi zadajete prosečan dnevni budžet kampanje i možete ga menjati u svakom trenutku. Pitanje nije koliki je minimum koji Google traži, nego koliko klikova mesečno vam treba da biste dobili dovoljno konverzija za odluku.',
+    q: 'Da li Google Ads ima minimalni budžet?',
+    a: 'Google ne propisuje fiksnu cenu ni mesečnu pretplatu. Vi zadajete prosečan dnevni budžet i menjate ga u svakom trenutku. Pravo pitanje je koliko klikova mesečno vam treba da biste dobili dovoljno poziva za odluku.',
   },
   {
     q: 'Koliko je prosečna cena klika u Srbiji?',
-    a: 'Jedinstvena prosečna cena klika za Srbiju ne postoji, jer se cena formira po aukciji za svaku pojedinačnu pretragu i razlikuje se po delatnosti, gradu, uređaju i dobu dana. Svoju procenu izvlačite iz Keyword Planner-a, iz kolona sa procenom ponude za vrh stranice.',
+    a: 'Jedinstvena prosečna cena klika za Srbiju ne postoji, jer se cena formira po aukciji za svaku pojedinačnu pretragu i razlikuje se po delatnosti, gradu, uređaju i dobu dana. Svoju procenu izvlačite iz Keyword Planner-⁠a, iz kolona sa procenom ponude za vrh stranice.',
   },
   {
     q: 'Da li dnevni budžet može da se prekorači?',
     a: 'Na pojedinačan dan potrošnja može da ide do dvostrukog prosečnog dnevnog budžeta, ali u obračunskom periodu Google neće naplatiti više od 30,4 puta prosečan dnevni budžet. Broj 30,4 je prosečan broj dana u mesecu, 365 podeljeno sa 12.',
   },
   {
-    q: 'Koliko košta vođenje Google Ads kampanja u agenciji?',
-    a: `Kod nas mesečno vođenje kampanja košta ${adsVodjenjeCena} evra, a jednokratna postavka kampanje bez mesečnog vođenja ${adsPostavkaCena} evra po kampanji. To je odvojeno od budžeta koji plaćate Google-u.`,
+    q: 'Koliko košta vođenje Google Ads kampanja u agenciji?',
+    a: `Kod nas mesečno vođenje kampanja košta ${adsVodjenjeCena} evra, a jednokratna postavka kampanje bez mesečnog vođenja ${adsPostavkaCena} evra po kampanji. To je odvojeno od budžeta koji plaćate Google-⁠u.`,
   },
 ]
 
@@ -127,16 +134,16 @@ export default function KolikoKostaGoogleAdsPage() {
             <span>/</span>
             <Link href="/blog" className="hover:text-ink-text transition">Blog</Link>
             <span>/</span>
-            <span className="text-ink-text">Koliko košta Google Ads</span>
+            <span className="text-ink-text">Google oglašavanje cena</span>
           </nav>
 
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
-              Google Ads
+              Google Ads · cena
             </span>
-            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2">
-              Koliko košta Google Ads u Srbiji, i kako se budžet stvarno računa
+            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
+              {NASLOV}
             </h1>
             <Potpis className="mx-auto -mt-1 mb-8" />
             <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
@@ -153,7 +160,11 @@ export default function KolikoKostaGoogleAdsPage() {
               <span className="block sm:inline">Duck Family Team</span>
               <span className="hidden sm:inline"> · </span>
               <span className="block sm:inline whitespace-nowrap">
-                <time dateTime="2026-08-19">19. avgust 2026.</time> · 9 min čitanja
+                <time dateTime="2026-08-19">19. avgust 2026.</time> · 10 min čitanja
+              </span>
+              {/* Datum izmene, isto kao u P4-1 i P4-2. Isti datum je dateModified. */}
+              <span className="block mt-1">
+                Ažurirano <time dateTime="2026-11-29">29. novembra 2026.</time>
               </span>
             </div>
           </div>
@@ -175,20 +186,23 @@ export default function KolikoKostaGoogleAdsPage() {
 
           {/* Content */}
           <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
-            <p className="leading-relaxed">
-              Pitanje stigne skoro uvek u istom obliku:{' '}
+            {/* #47 (P4-3): uvod u jednoj grupi, razmak kao među ostalim pasusima. */}
+            <div className="space-y-4 md:space-y-6">
+            <p className={P}>
+              Ko pretraži „google oglašavanje cena“, obično traži jedan broj. Pitanje nam stigne skoro uvek u istom obliku:{' '}
               <em className="text-ink-text not-italic font-medium">„Koliko mi treba mesečno za Google oglase?“</em>{' '}
-              Čovek očekuje jedan broj. Mi na to pitanje ne možemo pošteno da odgovorimo jednim brojem, i nijedna agencija ne može, a da ne pogađa.
+              Mi na to pitanje ne možemo pošteno da odgovorimo jednim brojem, i nijedna agencija ne može, a da ne pogađa.
             </p>
-            <p className="leading-relaxed">
+            <p className={P}>
               Ali to ne znači da je odgovor magla. Postoji postupak kojim se za konkretnu delatnost i konkretan grad dolazi do cifre koja drži vodu, i taj postupak možete da odradite sami, za dvadesetak minuta, pre nego što bilo kome date novac. U ovom tekstu ga razlažemo korak po korak.
             </p>
+            </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Orijentir mesečne cene
+              <h2 className={H2}>
+                Google oglašavanje cena: orijentir za mesec
               </h2>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Cena Google oglašavanja zavisi pre svega od budžeta koji sami zadate. Google za mesec ne naplaćuje više od 30,4 puta prosečan dnevni budžet, pa se gornja granica računa odmah. Vođenje kampanje kod nas se plaća odvojeno.
               </p>
               <div className="overflow-x-auto">
@@ -196,62 +210,65 @@ export default function KolikoKostaGoogleAdsPage() {
                   <thead className="bg-ink-surface text-ink-text">
                     <tr>
                       <th className="p-3 md:p-4 font-medium">Dnevni budžet</th>
-                      <th className="p-3 md:p-4 font-medium">Najviše Google-u mesečno</th>
-                      <th className="p-3 md:p-4 font-medium">Uz vođenje kod nas ({adsVodjenjeCena} evra)</th>
+                      <th className="p-3 md:p-4 font-medium">Najviše Google-⁠u mesečno</th>
+                      <th className="p-3 md:p-4 font-medium">Uz vođenje kod nas ({adsVodjenjeCena} evra)</th>
                     </tr>
                   </thead>
                   <tbody>
                     {primeriBudzeta.map((r) => (
                       <tr key={r.dnevni} className="border-t border-ink-border">
-                        <td className="p-3 md:p-4">{r.dnevni} evra</td>
-                        <td className="p-3 md:p-4">{r.googleMesecno} evra</td>
-                        <td className="p-3 md:p-4">{r.ukupno} evra</td>
+                        <td className="p-3 md:p-4">{r.dnevni} evra</td>
+                        <td className="p-3 md:p-4">{r.googleMesecno} evra</td>
+                        <td className="p-3 md:p-4">{r.ukupno} evra</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className="leading-relaxed text-ink-muted">
-                Ovo je gornja granica potrošnje po Google-ovom pravilu, ne preporuka budžeta i ne cena klika. Koliko klikova taj novac kupuje zavisi od delatnosti i grada, a kako da to procenite pokazujemo niže.
+              <p className={P}>
+                Ovo je gornja granica potrošnje po Google-⁠ovom pravilu, ne preporuka budžeta i ne cena klika. Koliko klikova taj novac kupuje zavisi od delatnosti i grada, a kako da to procenite pokazujemo niže.
               </p>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
+              <h2 className={H2}>
                 Tri različita troška koja ljudi zovu istim imenom
               </h2>
-              <p className="leading-relaxed">
-                Najveći deo zabune oko cene dolazi odatle što se tri odvojene stavke guraju pod jednu reč. Kad neko kaže „Google Ads me košta 300 evra“, to može da znači bilo koju od njih.
+              <p className={P}>
+                Najveći deo zabune oko cene dolazi odatle što se tri odvojene stavke guraju pod jednu reč. Kad neko kaže „Google Ads me košta 300 evra“, to može da znači bilo koju od njih.
               </p>
-              <div className="space-y-4">
+              <div className="relative">
+                <span aria-hidden="true" className="absolute left-[15px] top-2 bottom-2 w-px bg-ink-border" />
                 {[
                   {
                     n: '1',
-                    t: 'Budžet koji ide Google-u',
-                    d: 'Novac za same klikove. Ide direktno Google-u sa vaše kartice, vi ga zadajete i menjate kad hoćete. Ovo je jedini deo koji zaista kupuje posetioce.',
+                    t: 'Budžet koji ide Google-⁠u',
+                    d: 'Novac za same klikove. Ide direktno Google-⁠u sa vaše kartice, vi ga zadajete i menjate kad hoćete. Ovo je jedini deo koji zaista kupuje posetioce.',
                   },
                   {
                     n: '2',
                     t: 'Rad na kampanji',
-                    d: `Ono što plaćate čoveku ili agenciji koja kampanju postavlja i vodi. Kod nas je to ${adsVodjenjeCena} evra mesečno za vođenje, ili ${adsPostavkaCena} evra po kampanji za jednokratnu postavku bez vođenja. Odvojeno od budžeta i nikad se ne uzima kao procenat potrošnje.`,
+                    d: `Ono što plaćate čoveku ili agenciji koja kampanju postavlja i vodi. Kod nas je to ${adsVodjenjeCena} evra mesečno za vođenje, ili ${adsPostavkaCena} evra po kampanji za jednokratnu postavku bez vođenja. Odvojeno od budžeta i nikad se ne uzima kao procenat potrošnje.`,
                   },
                   {
                     n: '3',
                     t: 'Ono na šta klik sleće',
                     d: 'Stranica, merenje, telefon koji neko diže. Ovo je jednokratno i najčešće se preskoči, pa onda budžet iz stavke 1 curi u stranicu koja ne ume da pretvori posetioca u poziv.',
                   },
-                ].map((item) => (
-                  <div key={item.n} className="flex gap-4 bg-ink-bg rounded-xl p-4">
-                    <div className="font-display text-3xl text-ink-border-strong select-none shrink-0 w-8 text-right">{item.n}</div>
-                    <div>
-                      <div className="font-medium text-ink-text mb-1">{item.t}</div>
-                      <p className="text-ink-muted text-sm leading-relaxed m-0">{item.d}</p>
+                ].map((item, i, niz) => (
+                  <div key={item.n} className={`relative grid grid-cols-[32px_1fr] gap-4 md:gap-6 ${i < niz.length - 1 ? 'pb-8' : ''}`}>
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-ink-border-strong bg-ink-surface font-mono text-xs text-wine-text">
+                      {item.n.padStart(2, '0')}
+                    </span>
+                    <div className="pt-0.5">
+                      <h3 className="font-display font-medium text-lg md:text-xl text-ink-text mb-1">{item.t}</h3>
+                      <p className={`${P} m-0`}>{item.d}</p>
                     </div>
                   </div>
                 ))}
               </div>
               <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
+                <p className="text-ink-text m-0 max-w-[32em] text-pretty">
                   <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
                     Praktično
                   </strong>
@@ -261,66 +278,67 @@ export default function KolikoKostaGoogleAdsPage() {
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
+              <h2 className={H2}>
                 Kako Google zapravo naplaćuje klik
               </h2>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Google Ads{' '}
-                <strong className="text-ink-text font-medium">nema propisan minimalni budžet</strong>. Nema ulaznice, nema paketa, nema obavezne godišnje potrošnje. Zadate prosečan dnevni budžet i to je to.
+                <strong className="text-ink-text font-medium">nema fiksnu cenu ni mesečnu pretplatu</strong>. Zadate prosečan dnevni budžet i menjate ga kad hoćete.
               </p>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Cena se formira aukcijski, i to za svaku pojedinačnu pretragu iznova. Ono što je važno, a retko se kaže naglas: vi po pravilu plaćate{' '}
-                <strong className="text-wine-text font-medium">manje od svoje maksimalne ponude</strong>. Google naplaćuje najmanji iznos koji je bio potreban da pređete prag i pretečete oglašivača neposredno ispod vas. Ako iza vas nema nikoga, plaćate rezervnu cenu.
+                <strong className="text-ink-text font-medium">manje od svoje maksimalne ponude</strong>. Google naplaćuje najmanji iznos koji je bio potreban da pređete prag i pretečete oglašivača neposredno ispod vas. Ako iza vas nema nikoga, plaćate rezervnu cenu.
               </p>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Posledica je konkretna. Vaša stvarna cena klika ne zavisi samo od toga koliko ste spremni da date, nego i od toga koliko je oglašivača u vašoj niši i koliko su relevantni njihovi oglasi. Dobro napisan oglas sa dobrom stranicom plaća{' '}
                 <strong className="text-ink-text font-medium">jeftiniji klik za istu poziciju</strong> od lošeg oglasa sa istom ponudom.
               </p>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
+              <h2 className={H2}>
                 Dnevni budžet nije dnevni limit
               </h2>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Ovo iznenadi skoro svakoga ko prvi put otvori nalog i sledećeg jutra vidi da je potrošeno više nego što je zadao.
               </p>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Google prosečan dnevni budžet tretira kao prosek, ne kao plafon. Na dan sa jakim saobraćajem kampanja može da potroši{' '}
                 <strong className="text-ink-text font-medium">do dvostrukog dnevnog budžeta</strong>, da nadoknadi dane kad je saobraćaja bilo manje. Plafon postoji, ali je mesečni: u obračunskom periodu ne može vam biti naplaćeno više od{' '}
-                <strong className="text-wine-text font-medium">30,4 puta prosečan dnevni budžet</strong>. Broj 30,4 je prosečan broj dana u mesecu, 365 podeljeno sa 12.
+                <strong className="text-ink-text font-medium">30,4 puta prosečan dnevni budžet</strong>. Broj 30,4 je prosečan broj dana u mesecu, 365 podeljeno sa 12.
               </p>
               <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
+                <p className="text-ink-text m-0 max-w-[32em] text-pretty">
                   <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">
                     Računica u jednom redu
                   </strong>
-                  Hoćete da mesečno na klikove date najviše 304 evra? Dnevni budžet postavite na 10 evra. Ne na 304 podeljeno sa 31.
+                  Hoćete da mesečno na klikove date najviše 304 evra? Dnevni budžet postavite na 10 evra. Ne na 304 podeljeno sa 31.
                 </p>
               </div>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
+              <h2 className={H2}>
                 Zašto „prosečna cena klika za Srbiju“ ne postoji
               </h2>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Pošto se cena formira po aukciji, ona se menja po delatnosti, po gradu, po uređaju, po dobu dana i po tome ko je taj mesec odlučio da pojača oglašavanje. Klik za hitnu intervenciju vodoinstalatera i klik za prodaju sadnica nisu isti proizvod i nemaju razloga da koštaju slično.
               </p>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Zato tekstove koji vam nude jedan broj kao „prosek za srpsko tržište“ tretirajte kao dekoraciju. Nije da je broj nužno pogrešan, nego{' '}
                 <strong className="text-ink-text font-medium">ne odnosi se ni na šta što vi prodajete</strong>. Vaš broj postoji, samo ga treba izvući.
               </p>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Kako da izvučete svoju procenu iz Keyword Planner-a
+              <h2 className={H2}>
+                Kako da izvučete svoju procenu iz Keyword Planner-⁠a
               </h2>
-              <p className="leading-relaxed">
-                Keyword Planner je Google-ov besplatan alat unutar Ads naloga. Za ovo ne morate imati aktivnu kampanju, dovoljno je da nalog postoji.
+              <p className={P}>
+                Keyword Planner je Google-⁠ov besplatan alat unutar Ads naloga. Za ovo ne morate imati aktivnu kampanju, dovoljno je da nalog postoji.
               </p>
-              <div className="space-y-4">
+              <div className="relative">
+                <span aria-hidden="true" className="absolute left-[15px] top-2 bottom-2 w-px bg-ink-border" />
                 {[
                   {
                     n: '1',
@@ -335,19 +353,21 @@ export default function KolikoKostaGoogleAdsPage() {
                   {
                     n: '3',
                     t: 'Gledajte dve kolone sa procenom ponude za vrh stranice',
-                    d: 'Niži raspon je približno 20. percentil onoga što su oglašivači istorijski plaćali za vrh stranice, viši raspon približno 80. percentil. To nisu prosek i maksimum, nego dve tačke iste raspodele. Podaci se odnose na poslednjih 30 dana.',
+                    d: 'Niži raspon je približno 20. percentil onoga što su oglašivači istorijski plaćali za vrh stranice, viši raspon približno 80. percentil. To nisu prosek i maksimum, nego dve tačke iste raspodele. Podaci se odnose na poslednjih 30 dana.',
                   },
                   {
                     n: '4',
                     t: 'Za planiranje uzmite viši raspon',
                     d: 'Niži raspon je scenario u kom vam sve ide na ruku. Ako budžet postavite po njemu, prvi mesec će vas demantovati. Kod fraza sa malo istorije procena zna i da izostane, tu se planira grubo i ispravlja posle prvih stvarnih podataka.',
                   },
-                ].map((item) => (
-                  <div key={item.n} className="flex gap-4 bg-ink-bg rounded-xl p-4">
-                    <div className="font-display text-3xl text-ink-border-strong select-none shrink-0 w-8 text-right">{item.n}</div>
-                    <div>
-                      <div className="font-medium text-ink-text mb-1">{item.t}</div>
-                      <p className="text-ink-muted text-sm leading-relaxed m-0">{item.d}</p>
+                ].map((item, i, niz) => (
+                  <div key={item.n} className={`relative grid grid-cols-[32px_1fr] gap-4 md:gap-6 ${i < niz.length - 1 ? 'pb-8' : ''}`}>
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-ink-border-strong bg-ink-surface font-mono text-xs text-wine-text">
+                      {item.n.padStart(2, '0')}
+                    </span>
+                    <div className="pt-0.5">
+                      <h3 className="font-display font-medium text-lg md:text-xl text-ink-text mb-1">{item.t}</h3>
+                      <p className={`${P} m-0`}>{item.d}</p>
                     </div>
                   </div>
                 ))}
@@ -355,126 +375,142 @@ export default function KolikoKostaGoogleAdsPage() {
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
+              <h2 className={H2}>
                 Od cene klika do mesečnog budžeta
               </h2>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Sad imate procenu cene klika. Pretvaranje te cifre u mesečni budžet ide unazad, od posla koji hoćete da dobijete, a ne unapred od para koje vam se ne čini strašno da date.
               </p>
-              <ul className="space-y-3 pl-6 list-none">
+              <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
                 {[
-                  { e: 'Koliko vredi jedan klijent', d: 'Ne cena jedne usluge, nego koliko taj čovek ostavi kod vas prvi put, i da li se vraća. Servis koji od klijenta ima 40 evra godišnje i onaj koji ima 400 ne smeju da imaju isti budžet.' },
+                  { e: 'Koliko vredi jedan klijent', d: 'Ne cena jedne usluge, nego koliko taj čovek ostavi kod vas prvi put, i da li se vraća. Servis koji od klijenta ima 40 evra godišnje i onaj koji ima 400 ne smeju da imaju isti budžet.' },
                   { e: 'Koliko poziva pretvorite u posao', d: 'Ako od deset poziva zaključite tri, to je vaš procenat. Ne procenjujte ga naviše, ovo je jedini broj koji već znate iz sopstvenog posla.' },
                   { e: 'Koliko klikova daje jedan poziv', d: 'Ovo je jedina nepoznata na početku. Za planiranje se uzima gruba pretpostavka, pa se ispravlja čim stignu prvi stvarni podaci, obično posle dve do tri nedelje.' },
                   { e: 'Pomnožite unazad', d: 'Klikovi po pozivu puta cena klika daje cenu jednog poziva. Puta broj poziva koji vam mesečno treba, dobijate budžet. Ako ta cifra ispadne veća od onoga što klijent vredi, kampanja nema smisla i to je vredan nalaz, ne loša vest.' },
                 ].map((item) => (
                   <li key={item.e} className="flex items-start gap-3">
-                    <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✓</span>
+                    <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center" aria-hidden="true">✓</span>
                     <span><strong className="text-ink-text">{item.e}</strong>: {item.d}</span>
                   </li>
                 ))}
               </ul>
-              <p className="leading-relaxed">
-                Postoji i donja granica ispod koje računica nema smisla, i ona nije Google-ova nego statistička. Budžet koji mesečno kupi deset klikova ne daje dovoljno podataka da se iz njih bilo šta zaključi. Prva dva do tri meseca kampanje niste kupili samo posetioce, nego i{' '}
+              <p className={P}>
+                Postoji i donja granica ispod koje računica nema smisla, i ona nije Google-⁠ova nego statistička. Budžet koji mesečno kupi deset klikova ne daje dovoljno podataka da se iz njih bilo šta zaključi. Prva dva do tri meseca kampanje niste kupili samo posetioce, nego i{' '}
                 <strong className="text-ink-text font-medium">saznanje šta u vašoj niši radi</strong>. Ko taj period preskoči, gasi kampanju tačno u trenutku kad je počela da uči.
               </p>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Jedan slučaj sa stvarnim brojkama
+              <h2 className={H2}>
+                Dva slučaja iz naše prakse
               </h2>
-              <p className="leading-relaxed">
-                Portfolio sa deset logotipa nemamo i nećemo ga izmišljati. Imamo jedan slučaj koji smemo da pokažemo brojkama, mobilni vulkanizer.
+              <p className={P}>
+                Portfolio sa deset logotipa nemamo i nećemo ga izmišljati. Brojkama o zaradi smemo da pokažemo jedan slučaj, mobilni vulkanizer.
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+              {/* #50 (P4-3 krug 2): pločice 2 × 2 na svim širinama; u četiri kolone
+                  krupne brojke nisu stajale na 768 i 1440. Brojka se ne lomi. */}
+              <div className="grid grid-cols-2 gap-3 md:gap-4">
                 {[
-                  { k: '7.150 €', v: 'uloženo' },
+                  { k: '7.150 €', v: 'uloženo' },
                   { k: '5 meseci', v: 'trajanje' },
-                  { k: '21.850 €', v: 'neto zarada' },
+                  { k: '21.850 €', v: 'neto zarada' },
                   { k: '306%', v: 'povraćaj' },
                 ].map((item) => (
                   <div key={item.v} className="bg-ink-bg rounded-xl p-4 text-center">
-                    <div className="font-mono text-lg md:text-2xl text-wine-text mb-1">{item.k}</div>
+                    <div className="font-display font-medium text-2xl md:text-4xl text-wine-text mb-1 whitespace-nowrap">{item.k}</div>
                     <div className="text-xs md:text-sm text-ink-muted leading-snug">{item.v}</div>
                   </div>
                 ))}
               </div>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Neto zarada je posle svih troškova. Povraćaj od 306 odsto je{' '}
                 <strong className="text-ink-text font-medium">naš obračun na osnovu brojki koje je klijent dao usmeno</strong>, ne nezavisno verifikovan podatak, i tako ga i predstavljamo. Isto tako, jedan slučaj je jedan slučaj. On pokazuje da se ovako nešto dešava, ne da će se desiti vama.
+              </p>
+              <p className={P}>
+                Drugi slučaj, Specijaltehnik, nema brojke o zaradi, ali pokazuje šta se dešava sa budžetom kad kampanja počne da troši na pogrešne pretrage. Opisali smo ga u tekstu{' '}
+                <Link href="/blog/google-ads-servis-bele-tehnike-pogresne-pretrage" className="text-wine-text underline hover:no-underline">Google Ads za servis bele tehnike</Link>.
               </p>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
+              <h2 className={H2}>
                 Kad Google Ads nije pravo mesto za vaš novac
               </h2>
-              <p className="leading-relaxed">
+              <p className={P}>
                 Ovo je deo koji agencije obično preskoče, pa ga pišemo prvi.
               </p>
-              <ul className="space-y-3 pl-6 list-none">
+              <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
                 <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✗</span>
+                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center" aria-hidden="true">✗</span>
                   <span className="text-ink-muted">Niko vašu uslugu ne traži pretragom. Ako ljudi ne kucaju to što prodajete, oglas nema gde da se pojavi. Tu pre Ads-a idu{' '}
-                    <Link href="/usluge/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Google Business profil</Link> i sadržaj.
+                    <Link href="/usluge/google-business-profil" className="text-wine-text underline hover:no-underline">Google Business profil</Link> i sadržaj.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✗</span>
+                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center" aria-hidden="true">✗</span>
                   <span className="text-ink-muted">Zarada po klijentu je premala da pokrije cenu poziva. Računica iz prethodne sekcije to pokaže za deset minuta, pre nego što potrošite prvi dinar.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✗</span>
+                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center" aria-hidden="true">✗</span>
                   <span className="text-ink-muted">Nema ko da se javi na telefon. Kampanja koja radi znači pozive u toku radnog dana. Neodgovoren poziv je plaćen klik bačen u celosti.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✗</span>
+                  <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center" aria-hidden="true">✗</span>
                   <span className="text-ink-muted">Budžet stiže samo za jedan mesec probe. Jedan mesec je prekratko da kampanja izađe iz faze učenja, a taman dovoljno da zaključite pogrešnu stvar.</span>
                 </li>
               </ul>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
+              <h2 className={H2}>
                 Kratak rezime
               </h2>
-              <p className="leading-relaxed">
-                Trošak Google Ads kampanje razložite na budžet za Google, rad na kampanji i stranicu na koju klik sleće. Google nema minimum, naplaćuje aukcijski i po pravilu manje od vaše maksimalne ponude, a dnevni budžet je prosek sa mesečnim plafonom od 30,4 puta dnevni iznos.
+              <p className={P}>
+                Trošak Google Ads kampanje razložite na budžet za Google, rad na kampanji i stranicu na koju klik sleće. Google nema fiksnu cenu, naplaćuje aukcijski i po pravilu manje od vaše maksimalne ponude, a dnevni budžet je prosek sa mesečnim plafonom od 30,4 puta dnevni iznos.
               </p>
-              <p className="leading-relaxed">
-                Prosečnu cenu klika za Srbiju nemojte tražiti jer je nema. Izvucite svoju iz Keyword Planner-a, uzmite viši raspon, pa unazad od vrednosti klijenta izračunajte budžet. Ako brojke ne izlaze, to ste saznali besplatno.
+              <p className={P}>
+                Prosečnu cenu klika za Srbiju nemojte tražiti jer je nema. Izvucite svoju iz Keyword Planner-⁠a, uzmite viši raspon, pa unazad od vrednosti klijenta izračunajte budžet. Ako brojke ne izlaze, to ste saznali besplatno.
               </p>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
+              <h2 className={H2}>
                 Česta pitanja
               </h2>
               <div className="space-y-4">
                 {faqs.map((f) => (
-                  <div key={f.q} className="bg-ink-bg rounded-xl p-5 md:p-6">
-                    <h3 className="font-medium text-ink-text mb-2">{f.q}</h3>
-                    <p className="text-ink-muted text-base leading-relaxed m-0">{f.a}</p>
+                  <div key={f.q} className="bg-ink-bg rounded-xl p-4 sm:p-5 md:p-6">
+                    <h3 className="font-medium text-ink-text mb-2 text-balance">{f.q}</h3>
+                    <p className="text-ink-muted leading-relaxed m-0 max-w-[32em] text-pretty">{f.a}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Izvori */}
-            <div className="bg-ink-bg p-5 md:p-8 rounded-xl border border-ink-border">
+            <div className="bg-ink-bg p-4 md:p-8 rounded-xl border border-ink-border">
               <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-3">
                 Izvori za tvrdnje o naplati i budžetu
               </strong>
-              <ul className="space-y-2 text-sm md:text-base m-0 list-none pl-0">
+              <ul className="space-y-2 text-sm m-0 list-none pl-0 max-w-[32em]">
                 <li>
                   <a
                     href="https://support.google.com/google-ads/answer/1704443"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-wine-text hover:text-ink-text font-medium"
+                    className="text-ink-muted hover:text-wine-text focus-visible:text-wine-text underline decoration-ink-border underline-offset-4 transition-colors"
                   >
-                    Google Ads Help: prekoračenje i prosečan dnevni budžet →
+                    Google Ads Help: mesečni plafon od 30,4 puta →
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://support.google.com/google-ads/answer/10486637"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink-muted hover:text-wine-text focus-visible:text-wine-text underline decoration-ink-border underline-offset-4 transition-colors"
+                  >
+                    Google Ads Help: dnevna potrošnja do dvostrukog budžeta →
                   </a>
                 </li>
                 <li>
@@ -482,19 +518,29 @@ export default function KolikoKostaGoogleAdsPage() {
                     href="https://support.google.com/google-ads/answer/6297"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-wine-text hover:text-ink-text font-medium"
+                    className="text-ink-muted hover:text-wine-text focus-visible:text-wine-text underline decoration-ink-border underline-offset-4 transition-colors"
                   >
-                    Google Ads Help: stvarna cena po kliku →
+                    Google Ads Help: stvarna cena po kliku →
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://support.google.com/google-ads/answer/6292661"
+                    href="https://support.google.com/google-ads/answer/3022575"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-wine-text hover:text-ink-text font-medium"
+                    className="text-ink-muted hover:text-wine-text focus-visible:text-wine-text underline decoration-ink-border underline-offset-4 transition-colors"
                   >
-                    Google Ads Help: procena ponude za vrh stranice →
+                    Google Ads Help: raspon ponude u Keyword Planner-⁠u →
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://business.google.com/us/resources/articles/how-much-google-ads-cost/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink-muted hover:text-wine-text focus-visible:text-wine-text underline decoration-ink-border underline-offset-4 transition-colors"
+                  >
+                    Google: koliko košta Google Ads →
                   </a>
                 </li>
               </ul>
@@ -504,10 +550,10 @@ export default function KolikoKostaGoogleAdsPage() {
 
             {/* CTA */}
             <div className="text-center py-4 md:py-6">
-              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight">
+              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
                 Da izračunamo vašu cifru zajedno?
               </h3>
-              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl">
+              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl max-w-[28em] mx-auto text-pretty">
                 Prođemo kroz vaše fraze, vaš grad i vrednost jednog klijenta, pa dobijete raspon budžeta i procenu da li se kampanja uopšte isplati. Ako se ne isplati, to ćemo vam i reći.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -515,7 +561,7 @@ export default function KolikoKostaGoogleAdsPage() {
                   href="/kontakt"
                   className="bg-wine hover:bg-wine-bright text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base"
                 >
-                  Izračunaj moj budžet
+                  Zakažite besplatnu konsultaciju
                 </Link>
                 <Link
                   href="/cene"
@@ -528,8 +574,9 @@ export default function KolikoKostaGoogleAdsPage() {
           </div>
 
           {/* Related links */}
-          <div className="mt-12 p-6 bg-ink-surface border border-ink-border rounded-2xl">
-            <h3 className="font-display font-medium text-ink-text mb-4">Povezani tekstovi</h3>
+          {/* Tekst u osi sa člankom (P4-1, #29). */}
+          <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
+            <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2">
               <li><Link href="/blog/google-ads-trosak" className="text-wine-text hover:text-ink-text font-medium">Zašto Google oglasi troše novac bez konverzija →</Link></li>
               <li><Link href="/blog/ga4-vodic" className="text-wine-text hover:text-ink-text font-medium">GA4 vodič za preduzetnike →</Link></li>
