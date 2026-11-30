@@ -4,23 +4,35 @@ import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import FaqAccordion from '@/components/FaqAccordion'
-import { ORGANIZACIJA_ID } from '@/lib/firma'
+import { ORGANIZACIJA_ID, RADNO_VREME } from '@/lib/firma'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import BrowserFrame from '@/components/BrowserFrame'
 import { sajtCenaMin, sajtCenaMax, sajtBrojTipovaBiznisa, mesecnoOdrzavanje, formatEvra } from '@/lib/cenaPodaci'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
 import ListaBezOkvira from '@/components/ListaBezOkvira'
 
+/**
+ * Tekst prepisan 2026-11-29 (P4-5, nalazi N-019, N-020, N-022, N-024, N-027). Primarna reč
+ * „izrada sajtova Beograd" (`kljucne-reci.md`). Rok ostaje 14 dana (vlasnik, 2026-11-29).
+ * Raspored stranice se ne menja (P-8).
+ */
+
+// „od 9 do 22" iz jedinog izvora radnog vremena (lib/firma.ts).
+const SAT_OD = Number(RADNO_VREME.otvara.slice(0, 2))
+const SAT_DO = Number(RADNO_VREME.zatvara.slice(0, 2))
+
+const NASLOV = 'Izrada sajtova Beograd: brzi sajtovi za lokalne firme'
+const OPIS = `Izrada sajtova za firme iz Beograda: Next.js ili Astro sajt sa osnovnim SEO-om, od ${sajtCenaMin} do ${sajtCenaMax} evra po tipu biznisa, gotov za 14 dana. Besplatna konsultacija.`
+
 export const metadata: Metadata = {
-  title: 'Izrada sajtova i landing stranica',
-  description:
-    `Next.js i Astro sajtovi optimizovani za Google od prvog dana. Osnovna cena od ${sajtCenaMin} do ${sajtCenaMax} evra po tipu biznisa, uz dodatke po potrebi. Besplatna konsultacija.`,
+  title: { absolute: NASLOV },
+  description: OPIS,
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/usluge/izrada-sajtova',
   },
   openGraph: {
-    title: 'Izrada sajtova i landing stranica',
-    description: 'Next.js i Astro sajtovi optimizovani za Google od prvog dana.',
+    title: NASLOV,
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/usluge/izrada-sajtova',
     type: 'website',
   },
@@ -31,7 +43,7 @@ const serviceSchema = {
   '@type': 'Service',
   name: 'Izrada sajtova',
   description:
-    'Izrada Next.js i Astro sajtova za firme u Srbiji, sa ugrađenom SEO optimizacijom od prvog dana.',
+    'Izrada Next.js i Astro sajtova za firme iz Beograda i Srbije, sa osnovnim SEO-om i rokom od 14 dana.',
   // Ista organizacija kao u app/layout.tsx, preko `@id`, ne nov entitet.
   provider: { '@id': ORGANIZACIJA_ID },
   areaServed: [
@@ -69,7 +81,7 @@ const faqPitanja = {
       name: 'Koliko košta izrada sajta?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Osnovna cena zavisi od tipa biznisa i ide od ${sajtCenaMin} do ${sajtCenaMax} evra, plus dodaci po potrebi (rezervacioni sistem, dvojezičnost, blog, napredna kontakt forma, SEO paket, logo, tekstovi, fotografije, animacije, dodatne stranice). Fleksibilan rok izrade je 14 dana, ubrzana izrada za 7 ili 3 dana ide uz doplatu. Mesečno održavanje sa do 3 izmene košta ${mesecnoOdrzavanje} evra mesečno. Tačan iznos za vaš slučaj izračunava kalkulator na stranici Cene.`,
+        text: `Osnovna cena zavisi od tipa biznisa i ide od ${sajtCenaMin} do ${sajtCenaMax} evra, plus dodaci po potrebi (rezervacioni sistem, dvojezičnost, blog, napredna kontakt forma, SEO paket, logo, tekstovi, fotografije, animacije, dodatne stranice). Fleksibilan rok izrade je 14 dana, ubrzana izrada za 7 ili 3 dana ide uz doplatu. Mesečno održavanje sa do 3 izmene košta ${mesecnoOdrzavanje} evra mesečno. Cenu za vaš sajt daje kalkulator na stranici Cene.`,
       },
     },
     {
@@ -85,7 +97,7 @@ const faqPitanja = {
       name: 'Da li će sajt biti optimizovan za Google?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Da. Svaki sajt uključuje meta opise, ključne reči po stranici, JSON-LD structured data, sitemap i brzo učitavanje, bez posebne naplate. Za dublju optimizaciju nudimo poseban SEO paket kao dodatak, dostupan u kalkulatoru cena.',
+        text: 'Da. Svaki sajt dobija naslov i opis za svaku stranicu, strukturisane podatke (JSON-⁠LD), mapu sajta i brzo učitavanje, bez posebne naplate. Za dublju optimizaciju postoji SEO paket kao dodatak u kalkulatoru cena.',
       },
     },
     {
@@ -94,6 +106,14 @@ const faqPitanja = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Da. Radimo audit i optimizaciju postojećih sajtova, brzinu učitavanja, SEO osnove i mobilnu prilagođenost, bez da morate da krenete ispočetka, osim ako je to zaista neophodno.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Da li moram da dođem kod vas?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Ne mora. Sve može telefonom i mejlom, a ako vam je lakše uživo, primamo vas u Sremčici svakog dana od ${SAT_OD} do ${SAT_DO} ili dolazimo kod vas.`,
       },
     },
   ],
@@ -123,12 +143,12 @@ const tipovi = [
 ]
 
 const ukljuceno = [
-  { title: 'SEO optimizacija', desc: 'Title tagovi, meta opisi, H1-H6 hijerarhija, JSON-LD structured data, sitemap.' },
-  { title: 'Brzo učitavanje', desc: 'Cilj je učitavanje ispod 2 sekunde i visok Lighthouse skor na svakom sajtu.' },
+  { title: 'SEO osnove', desc: 'Naslov i opis svake stranice, raspored naslova, strukturisani podaci (JSON-⁠LD) i mapa sajta.' },
+  { title: 'Brzo učitavanje', desc: 'Cilj su Google-ove granice za Core Web Vitals, na primer glavni sadržaj za najviše 2,5 sekunde.' },
   { title: 'Mobilno prilagođen', desc: 'Dizajn koji radi na svim ekranima, od telefona do velikog monitora.' },
-  { title: 'Sigurnost', desc: 'HTTPS, sigurni HTTP zaglavlja, bez ranjivosti karakterističnih za stare CMS platforme.' },
-  { title: 'Otvoreni grafovi', desc: 'Optimizovano deljenje na Facebook, Instagram i drugim mrežama.' },
-  { title: 'GA4 analitika', desc: 'Praćenje saobraćaja i konverzija od prvog dana posle lansiranja.' },
+  { title: 'Sigurnost', desc: 'HTTPS i bezbednosna zaglavlja, bez dodataka koje treba stalno ažurirati.' },
+  { title: 'Izgled linka na mrežama', desc: 'Kad neko podeli link na Facebook-u ili Instagramu, prikažu se naslov, opis i slika koje smo podesili.' },
+  { title: 'Merenje u GA4', desc: 'Posete i pozivi se mere od prvog dana, uz pristanak posetioca na kolačiće.' },
 ]
 
 export default function IzradaSajtovaPage() {
@@ -154,10 +174,10 @@ export default function IzradaSajtovaPage() {
                 Next.js i Astro sajtovi
               </div>
               <h1 className="font-display font-medium text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6 text-balance">
-                <PodvucenaRec>Brzi</PodvucenaRec> sajtovi, optimizovani za Google od prvog dana
+                Izrada sajtova u Beogradu, gotovih za <PodvucenaRec>14{' '}dana</PodvucenaRec>
               </h1>
-              <p className="text-lg text-ink-muted leading-relaxed max-w-2xl mb-8">
-                Next.js i Astro sajtovi sa ugrađenom osnovnom SEO optimizacijom, bez posebne naplate, ključne reči i meta podaci su deo same izrade. Dublji SEO paket je dostupan kao dodatak, ako vam zatreba.
+              <p className="text-lg text-ink-muted leading-relaxed max-w-[28em] text-pretty mb-8">
+                Izrada sajtova za firme iz Beograda: Next.js ili Astro sajt sa osnovnim SEO-om, od {sajtCenaMin} do {sajtCenaMax}{' '}evra po tipu biznisa.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="#kontakt" className="bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center transition-colors shadow-lg shadow-wine/20">
@@ -199,12 +219,12 @@ export default function IzradaSajtovaPage() {
             <div className="font-mono text-xs uppercase tracking-widest text-wine-text mb-3">
               Primer sajta koji smo izradili
             </div>
-            <h2 className="font-display font-medium text-2xl md:text-3xl tracking-tight mb-6 max-w-2xl">
+            <h2 className="font-display font-medium text-2xl md:text-3xl tracking-tight mb-6 max-w-2xl text-balance">
               Milanov mobilni servis za gume, izrađen i optimizovan kod nas
             </h2>
             <BrowserFrame
               url="mobilnivulkanizermilan.com"
-              caption="mobilnivulkanizermilan.com · snimak septembar 2026."
+              caption="mobilnivulkanizermilan.com · snimak septembar 2026."
               className="max-w-3xl"
             >
               <Image
@@ -220,34 +240,42 @@ export default function IzradaSajtovaPage() {
               href="/rezultati/mobilni-vulkanizer-milan"
               className="inline-flex items-center gap-2 text-wine-text hover:text-ink-text font-medium mt-4 text-sm"
             >
-              Pogledajte ceo slučaj, 306 odsto povraćaja za pet meseci →
+              Pogledajte ceo slučaj, 306{' '}odsto povraćaja za{' '}pet{' '}meseci{' '}→
             </Link>
+            {/* N-022: linkovi na srodne usluge, tekst linka = reč te stranice iz mape. */}
+            <p className="text-ink-muted leading-relaxed mt-6 max-w-[34em] text-pretty">
+              Za Milana smo i{' '}
+              <Link href="/usluge/google-ads" className="text-wine-text underline hover:no-underline">Google Ads agencija</Link>{' '}
+              i{' '}
+              <Link href="/usluge/google-business-profil" className="text-wine-text underline hover:no-underline">agencija za Google Business profil</Link>
+              : uz sajt mu vodimo oglase i profil na mapi.
+            </p>
           </section>
 
           {/* ── ZAŠTO ── */}
           <section className="mb-20">
             <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6">
-              Zašto Next.js ili Astro, ne WordPress
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6 text-balance">
+              Zašto Next.js ili Astro umesto WordPress-a
             </h2>
-            <p className="text-ink-muted leading-relaxed mb-4 max-w-[65ch]">
-              WordPress sajtovi nose sobom sporije učitavanje, više bezbednosnih rupa i teže SEO podešavanje. Next.js i Astro sajtovi su brži po prirodi tehnologije, jer se najveći deo stranice generiše unapred.
+            <p className="text-ink-muted leading-relaxed mb-4 max-w-[34em] text-pretty">
+              WordPress sajt zavisi od dodataka koje treba stalno ažurirati, a svaki dodatak je još koda koji se učitava. Next.js i Astro stranicu generišu unapred, pa posetilac odmah dobija gotovu stranicu.
             </p>
-            <p className="text-ink-muted leading-relaxed mb-10 max-w-[65ch]">
-              Google direktno koristi brzinu učitavanja kao faktor rangiranja. Cilj na svakom sajtu koji pravimo je učitavanje ispod 2 sekunde.
+            <p className="text-ink-muted leading-relaxed mb-10 max-w-[34em] text-pretty">
+              Google piše da koristi Core Web Vitals u rangiranju, ali da nijedan signal nije presudan. Brzina je zato pre svega važna posetiocu koji vas traži sa telefona. Cilj nam je da sajt prođe Google-ove granice, na primer da se glavni sadržaj pojavi za najviše 2,5{' '}sekunde.
             </p>
           </section>
 
           {/* ── TIPOVI SAJTOVA ── */}
           <section id="cena" className="mb-20">
             <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-3">
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-3 text-balance">
               Kako se formira cena
             </h2>
-            <p className="text-ink-muted mb-10 max-w-[65ch]">
-              Cena zavisi od tipa biznisa, dodataka i roka izrade. Nema skrivenih troškova.{' '}
+            <p className="text-ink-muted leading-relaxed mb-10 max-w-[34em] text-pretty">
+              Cena zavisi od tipa biznisa, dodataka i roka izrade. Tačnu cenu za vaš sajt{' '}
               <Link href="/cene" className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
-                Izračunajte tačnu cenu za vaš sajt u kalkulatoru
+                izračunajte u kalkulatoru
               </Link>
               , a šta sve ulazi u cenu sajta i kako da uporedite dve ponude piše u tekstu{' '}
               <Link href="/blog/koliko-kosta-izrada-sajta" className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
@@ -260,7 +288,7 @@ export default function IzradaSajtovaPage() {
                 <div key={item.title} className="bg-ink-surface border border-ink-border rounded-2xl p-6">
                   <h3 className="font-display font-medium text-xl mb-1">{item.title}</h3>
                   <div className="font-mono text-wine-text text-sm mb-3">{item.price}</div>
-                  <p className="text-ink-muted text-sm leading-relaxed">{item.desc}</p>
+                  <p className="text-ink-muted text-sm leading-relaxed text-pretty">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -269,7 +297,7 @@ export default function IzradaSajtovaPage() {
           {/* ── ŠTA JE UKLJUČENO ── */}
           <section className="mb-20">
             <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10 text-balance">
               Šta je uključeno u svaki sajt
             </h2>
             <ListaBezOkvira stavke={ukljuceno} />
@@ -278,7 +306,7 @@ export default function IzradaSajtovaPage() {
           {/* ── FAQ ── */}
           <section className="mb-20">
             <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10">
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10 text-balance">
               Pitanja o izradi sajtova
             </h2>
             <FaqAccordion

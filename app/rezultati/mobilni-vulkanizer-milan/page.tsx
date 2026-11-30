@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import BrowserFrame from '@/components/BrowserFrame'
+import PotezRazdelnik from '@/components/PotezRazdelnik'
 
 export const metadata: Metadata = {
   title: 'Slučaj: Mobilni Vulkanizer Milan',
@@ -68,7 +69,7 @@ export default function MilanCaseStudyPage() {
           {/* ── HERO ── */}
           <section className="mb-14">
             <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">
-              Google Ads &amp; SEO, mobilni servis za gume
+              Google Ads, Google profil i sajt, mobilni servis za gume
             </div>
             {/* md:text-6xl, ne text-5xl: isti razlog kao na o-nama — najmanji
                 H1 na sajtu je bio prebliz veličini Footer CTA naslova
@@ -108,37 +109,53 @@ export default function MilanCaseStudyPage() {
 
           {/* ── COPY ── */}
           <section className="mb-16 max-w-3xl">
-            <p className="text-lg text-ink-text leading-relaxed mb-4">
-              Milan vozi mobilni servis za gume u Beogradu. Pre saradnje, telefon mu je zvonio povremeno. Sarađujemo od maja 2026. U prvih pet meseci (od maja do septembra 2026) uložio je 7.150 evra u kampanju i sajt, primio 1.109 poziva i potvrdio 706 terena. Neto zarada, kada su plaćeni svi troškovi, radnici i popravke, iznosila je 21.850 evra. To je 306 odsto povraćaja na uloženo, prema našem obračunu na osnovu ovih brojki. Kampanja se i dalje vodi.
+            {/* #59 (P4-5): red do ~66 znakova, kao sekcija „Prvi mesec" ispod. */}
+            <p className="text-lg text-ink-text leading-relaxed mb-4 max-w-[34em] text-pretty">
+              Milan vozi mobilni servis za gume iz Borče, po celom Beogradu. Pre saradnje imao je, po svojim rečima, oko jednog klijenta dnevno. Sarađujemo od maja 2026. U prvih pet meseci (od maja do septembra 2026) uložio je 7.150 evra u kampanju i sajt, primio 1.109 poziva i potvrdio 706 terena. Neto zarada, kada su plaćeni svi troškovi, radnici i popravke, iznosila je 21.850 evra. To je 306 odsto povraćaja na uloženo, prema našem obračunu na osnovu ovih brojki. Kampanja se i dalje vodi.
             </p>
-            <p className="text-ink-muted text-sm leading-relaxed">
+            <p className="text-ink-muted text-sm leading-relaxed max-w-[34em] text-pretty">
               Uloženo je dato u dinarima (839.000 RSD) i preračunato u evre po srednjem kursu
               NBS iz oktobra 2026 (oko 117,3 RSD za 1 €), da brojke budu uporedive sa ostatkom
               ovog prikaza.
             </p>
           </section>
 
+          {/* ── PRVI MESEC ── (P4-5: podaci iz `01_Klijent_Mobilni_Vulkanizer`, izveštaj o stanju
+              kampanje za maj 2026; poslovi i zarada usmeno od klijenta, uz ogradu; dozvola
+              vlasnika 2026-11-29) */}
+          <section className="mb-16 max-w-3xl">
+            <PotezRazdelnik className="mb-4" />
+            <h2 className="font-display font-medium text-2xl md:text-3xl mb-6 text-balance">
+              Prvi mesec, maj 2026
+            </h2>
+            <p className="text-ink-text leading-relaxed max-w-[34em] text-pretty">
+              Prvih 30 dana kampanja je bila Search. Planirani dnevni budžet bio je 5.000{' '}dinara, ali klikova je bilo oko 50 dnevno, pa smo dodali i rezervnu kampanju za večernje sate, kada su intervencije skuplje. Google Ads je u maju zabeležio 210 konverzija. Milan je prijavio 126 obavljenih poslova, oko 5.210{' '}evra čiste zarade i oko šest klijenata dnevno umesto jednog. Ove brojke su Milanove, mi ih nismo merili.
+            </p>
+          </section>
+
           {/* ── ŠTA MU VODIMO ── */}
           <section className="mb-16 max-w-3xl">
-            <h2 className="font-display font-medium text-2xl md:text-3xl mb-6">
+            <PotezRazdelnik className="mb-4" />
+            <h2 className="font-display font-medium text-2xl md:text-3xl mb-6 text-balance">
               Šta trenutno vodimo za Milana
             </h2>
-            <ul className="space-y-4">
+            {/* #59: ista desna ivica kao pasusi iznad (~66 znakova u redu). */}
+            <ul className="space-y-4 max-w-[34em]">
               <li className="flex gap-4 items-start">
                 <span className="mt-1 w-2 h-2 rounded-full bg-wine-bright flex-shrink-0" />
-                <p className="text-ink-text leading-relaxed">
-                  <Link href="/usluge/google-business-profil" className="font-medium text-wine-text hover:text-ink-text">Google Business profil</Link>, vodimo i optimizujemo profil, objave, fotografije i odgovaranje na recenzije, da ga klijenti pronađu prvo na Google mapi.
+                <p className="text-ink-text leading-relaxed text-pretty">
+                  <Link href="/usluge/google-business-profil" className="font-medium text-wine-text hover:text-ink-text">Google Business profil</Link>: objave, fotografije i odgovor na svaku recenziju.
                 </p>
               </li>
               <li className="flex gap-4 items-start">
                 <span className="mt-1 w-2 h-2 rounded-full bg-wine-bright flex-shrink-0" />
-                <p className="text-ink-text leading-relaxed">
+                <p className="text-ink-text leading-relaxed text-pretty">
                   <Link href="/usluge/google-ads" className="font-medium text-wine-text hover:text-ink-text">Google Ads kampanje</Link>, svakodnevno pratimo i optimizujemo kampanju, budžet i ključne reči.
                 </p>
               </li>
               <li className="flex gap-4 items-start">
                 <span className="mt-1 w-2 h-2 rounded-full bg-wine-bright flex-shrink-0" />
-                <p className="text-ink-text leading-relaxed">
+                <p className="text-ink-text leading-relaxed text-pretty">
                   <span className="font-medium">Održavanje sajta</span>, redovno ažuriranje sadržaja, cena i tehnička podrška.
                 </p>
               </li>
@@ -156,11 +173,11 @@ export default function MilanCaseStudyPage() {
                 <div className="font-mono text-xs uppercase tracking-widest text-wine-text mb-3">
                   Izrada sajta
                 </div>
-                <h2 className="font-display font-medium text-2xl md:text-3xl mb-4">
-                  Moderan, brz i SEO, AEO i GEO optimizovan sajt
+                <h2 className="font-display font-medium text-2xl md:text-3xl mb-4 text-balance">
+                  Nov sajt, napravljen za pozive sa telefona
                 </h2>
                 <p className="text-ink-text leading-relaxed mb-8">
-                  Pored kampanje i profila, izradili smo Milanu potpuno nov sajt: brzo učitavanje na mobilnom, čista struktura za Google pretragu (SEO), sadržaj pripremljen da ga citiraju AI asistenti poput Google AI Overviews i ChatGPT-a (AEO i GEO), i jasan poziv na akciju za svakog posetioca.
+                  Pored kampanje i profila, izradili smo Milanu nov sajt. Na telefonu su dugme za poziv, WhatsApp i Viber odmah na prvom ekranu, a naslov kaže šta radi i gde: mobilni vulkanizer u Beogradu, 24h non-stop. Sajt ima osnovni SEO: naslove, opise i strukturisane podatke. Posebnu optimizaciju za AI asistente ne prodajemo, jer Google piše da za AI pretragu važi isti SEO.
                 </p>
                 <a
                   href="https://www.mobilnivulkanizermilan.com"
@@ -179,7 +196,7 @@ export default function MilanCaseStudyPage() {
                 {/* Desktop/tablet: pun okvir pretraživača */}
                 <BrowserFrame
                   url="mobilnivulkanizermilan.com"
-                  caption="mobilnivulkanizermilan.com · sajt koji smo izradili · snimak septembar 2026."
+                  caption="mobilnivulkanizermilan.com · sajt koji smo izradili · snimak septembar 2026."
                   className="hidden sm:block"
                 >
                   <Image
@@ -209,7 +226,7 @@ export default function MilanCaseStudyPage() {
                     />
                   </div>
                   <figcaption className="font-mono text-[11px] text-ink-muted mt-3 uppercase tracking-widest text-center">
-                    mobilnivulkanizermilan.com · snimak septembar 2026.
+                    mobilnivulkanizermilan.com · snimak septembar 2026.
                   </figcaption>
                 </figure>
               </div>
