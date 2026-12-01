@@ -74,13 +74,13 @@ export default function KontaktPage() {
             <div className="space-y-6">
               <div>
                 <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Direktna linija</p>
-                <a href={`tel:${TELEFON}`} className="block font-display font-medium text-3xl hover:text-wine-text transition">
+                <a href={`tel:${TELEFON}`} className="flex items-center min-h-[44px] font-display font-medium text-3xl hover:text-wine-text transition">
                   {TELEFON_PRIKAZ}
                 </a>
               </div>
               <div>
                 <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Email</p>
-                <a href={`mailto:${MEJL}`} className="block text-xl font-medium hover:text-wine-text transition break-all">
+                <a href={`mailto:${MEJL}`} className="flex items-center min-h-[44px] text-xl font-medium hover:text-wine-text transition break-all">
                   {MEJL}
                 </a>
               </div>

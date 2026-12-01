@@ -5,20 +5,36 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import NewsletterForm from '@/components/NewsletterForm'
 import Potpis from '@/components/Potpis'
+import { adsStavke } from '@/lib/cenaPodaci'
+
+// P4-6 (2026-12-01): tekst po odobrenom nacrtu iz tekstovi.md (N-042). Konverzije u GA4
+// su sada „ključni događaji" (key events), pristanak na kolačiće ima svoj korak, a CTA
+// navodi stavku iz cenovnika umesto usluge koje nema u ponudi.
+const NASLOV = 'GA4 vodič za preduzetnike: šta da merite'
+const OPIS =
+  'GA4 vodič za firme u Srbiji: podešavanje, ključni događaji (key events), pristanak na kolačiće, merenje poziva i formi i veza sa Google Ads-om.'
+const ga4Cena = adsStavke.find((s) => s.id === 'ga4-konekcija')!.cena
+
+// Isto kao članci iz P4-1 do P4-3: red do ~66 znakova (em, ne ch), naslovi sa
+// text-balance, kratka reč ne ostaje sama u poslednjem redu.
+const H2 = 'font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance'
+const P = 'leading-relaxed max-w-[32em] text-pretty'
+const OKVIR_P = 'text-ink-text m-0 max-w-[32em] text-pretty'
+const ZNAK = 'text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center'
 
 export const metadata: Metadata = {
-  title: { absolute: 'GA4 vodič za preduzetnike: metrike i konverzije' },
-  description:
-    'Kompletni GA4 vodič za firme u Srbiji. Kako podesiti Google Analytics 4, pratiti konverzije, razumeti ključne metrike i povezati sa Google Ads kampanjama.',
+  title: { absolute: 'GA4 vodič za preduzetnike: šta da merite i gde' },
+  description: OPIS,
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/ga4-vodic',
   },
   openGraph: {
-    title: 'GA4 vodič: šta zapravo treba da gledate?',
-    description: 'Fokusirajte se na 3 metrike koje direktno pokazuju koliko zarađujete.',
+    title: NASLOV,
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/blog/ga4-vodic',
     type: 'article',
     publishedTime: '2026-02-28',
+    modifiedTime: '2026-12-01',
     authors: ['Duck Family Team'],
     images: [
       {
@@ -34,13 +50,12 @@ export const metadata: Metadata = {
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'GA4 Vodič za preduzetnike: Podešavanje, konverzije i ključne metrike',
-  description:
-    'Kompletni GA4 vodič, kako podesiti Google Analytics 4, pratiti konverzije i iskoristiti podatke za pametnije marketinške odluke.',
+  headline: NASLOV,
+  description: OPIS,
   image: 'https://www.duckfamilyteam.online/img/blog/ga4-vodic.png',
   datePublished: '2026-02-28',
-  dateModified: '2026-06-23',
-  wordCount: 1800,
+  dateModified: '2026-12-01',
+  wordCount: 950,
   author: {
     '@type': 'Organization',
     name: 'Duck Family Team',
@@ -66,8 +81,63 @@ const breadcrumbSchema = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Početna', item: 'https://www.duckfamilyteam.online' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.duckfamilyteam.online/blog' },
-    { '@type': 'ListItem', position: 3, name: 'GA4 Vodič', item: 'https://www.duckfamilyteam.online/blog/ga4-vodic' },
+    { '@type': 'ListItem', position: 3, name: 'GA4 vodič', item: 'https://www.duckfamilyteam.online/blog/ga4-vodic' },
   ],
+}
+
+const koraci = [
+  {
+    n: '1',
+    t: 'Napravite GA4 property',
+    d: 'Na analytics.google.com: Admin, Create, Property. Vremenska zona „Europe/Belgrade“ i valuta EUR ili RSD.',
+  },
+  {
+    n: '2',
+    t: 'Postavite Google Tag Manager',
+    d: 'Koristite GTM umesto direktnog GA4 koda na sajtu. Tako kasnije dodajete nove tagove bez menjanja koda sajta.',
+  },
+  {
+    n: '3',
+    t: 'Podesite pristanak na kolačiće',
+    d: 'Pre prvog taga ide baner za kolačiće i Consent Mode. U osnovnom režimu Google tagovi se ne učitavaju dok posetilac ne pristane; u naprednom se učitavaju odmah i šalju podatke bez kolačića. Na ovom sajtu koristimo osnovni režim.',
+  },
+  {
+    n: '4',
+    t: 'Povežite GA4 sa Google Ads-⁠om',
+    d: 'U GA4: Admin, Product links, Google Ads links. Tako u Google Ads-⁠u vidite koje kampanje donose ključne događaje.',
+  },
+  {
+    n: '5',
+    t: 'Označite ključne događaje',
+    d: 'GA4 neke događaje beleži sam, a vi birate koji su vam bitni. Od 2024. Google ih zove ključni događaji (key events), a naziv „konverzija“ ostao je za Google Ads. Događaj označite u Admin delu, kod liste događaja, opcijom Mark as key event.',
+  },
+  {
+    n: '6',
+    t: 'Povežite Search Console',
+    d: 'Admin, Product links, Search Console links. Tako u GA4 vidite organske upite i klikove.',
+  },
+]
+
+const dogadjaji = [
+  { e: 'click_telefon', d: 'Klik na broj telefona. Naziv birate sami; ovo nije Google-⁠ov standardni događaj.' },
+  { e: 'generate_lead', d: 'Poslata forma za upit. Ovaj naziv Google preporučuje za upite.' },
+  { e: 'purchase', d: 'Kupovina u online prodavnici.' },
+  { e: 'file_download', d: 'Preuzet cenovnik ili katalog. GA4 ga beleži sam, kroz poboljšano merenje.' },
+  { e: 'scroll', d: 'Posetilac je stigao do dna stranice. GA4 sam beleži samo 90% stranice.' },
+  { e: 'video_complete', d: 'Odgledan ugrađen YouTube snimak. GA4 ga beleži sam.' },
+]
+
+function Okvir({ naslov, akcent = false, children }: { naslov: string; akcent?: boolean; children: React.ReactNode }) {
+  return (
+    <div className={`bg-ink-bg p-5 md:p-8 border-l-4 rounded-r-xl shadow-sm ${akcent ? 'border-wine' : 'border-ink-border'}`}>
+      <p className={OKVIR_P}>
+        <strong className={`${akcent ? 'text-wine-text' : 'text-ink-muted'} uppercase text-xs md:text-sm tracking-widest block mb-2`}>
+          {naslov}
+        </strong>
+        {children}
+      </p>
+    </div>
+  )
 }
 
 export default function GA4VodicPage() {
@@ -90,25 +160,21 @@ export default function GA4VodicPage() {
             <span>/</span>
             <Link href="/blog" className="hover:text-ink-text transition">Blog</Link>
             <span>/</span>
-            <span className="text-ink-text">GA4 Vodič</span>
+            <span className="text-ink-text">GA4 vodič</span>
           </nav>
 
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
-              GA4 Analitika
+              GA4 · merenje
             </span>
-            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2">
-              GA4 vodič za preduzetnike: podešavanje, konverzije i metrike
+            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
+              {NASLOV}
             </h1>
             <Potpis className="mx-auto -mt-1 mb-8" />
-            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
-              Google Analytics 4 je lavirint brojeva. Mi vam pokazujemo kako ga podesiti i šta zapravo treba da pratite da biste donosili pametne marketinške odluke.
+            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed text-pretty">
+              Google Analytics 4 ima desetine izveštaja. Za firmu koja živi od poziva i upita bitno je nekoliko, i ovde je kako da ih podesite.
             </p>
-            {/* Razdelnik "·" grupisan UZ sledecu stavku (ne sopstveni flex
-                child): na uskom ekranu se lomi zajedno s njom, pa ne ostaje
-                da visi sam na kraju reda (vizuelna provera, krug 7,
-                ispravka 4b). */}
             {/* Autor u svom redu ispod 640 px, pa datum i vreme čitanja zajedno u jednom.
                 Ranije je razdelnik „·" završavao ili počinjao red na telefonu
                 (vizuelna provera, krugovi 10 i 12, ispravka 3d). */}
@@ -116,7 +182,11 @@ export default function GA4VodicPage() {
               <span className="block sm:inline">Duck Family Team</span>
               <span className="hidden sm:inline"> · </span>
               <span className="block sm:inline whitespace-nowrap">
-                <time dateTime="2026-02-28">28. februar 2026.</time> · 11 min čitanja
+                <time dateTime="2026-02-28">28. februar 2026.</time> · 5 min čitanja
+              </span>
+              {/* Datum izmene, isto kao u P4-1 do P4-3. Isti datum je dateModified. */}
+              <span className="block mt-1">
+                Ažurirano <time dateTime="2026-12-01">1. decembra 2026.</time>
               </span>
             </div>
           </div>
@@ -133,35 +203,31 @@ export default function GA4VodicPage() {
 
           {/* Content */}
           <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
-            <p className="leading-relaxed">
-              Otvorite Google Analytics 4. Šta vidite?{' '}
-              <strong className="text-ink-text font-medium">Haos.</strong> Grafovi, tabele, procentualni pomaci koji ne znače apsolutno ništa vašem budžetu. Većina preduzetnika u Srbiji se tu izgubi i odustane, ili što je gore, donosi pogrešne odluke na osnovu pogrešnih metrika.
-            </p>
-            <p className="leading-relaxed">
-              Ali vi niste tu da budete data scientist, vi ste tu da{' '}
-              <strong className="text-wine-text font-medium">zarađujete novac</strong>. U ovom vodiču ćemo pokriti sve: od inicijalnog podešavanja GA4 za firme u Srbiji, kroz praćenje konverzija sa Google Tag Manager-om, do konkretnih metrika koje treba da gledate svake nedelje.
-            </p>
+            <div className="space-y-4 md:space-y-6">
+              <p className={P}>
+                Ovaj GA4 vodič je za vlasnika male firme, ne za analitičara. Većina ljudi u GA4 ili odustane posle prvog pogleda ili gleda brojeve koji ništa ne govore o zaradi.
+              </p>
+              <p className={P}>
+                Ovde je samo ono što koristimo kod klijenata: podešavanje naloga, pristanak na kolačiće, merenje poziva i formi preko Google Tag Manager-⁠a i izveštaji koje gledamo svake nedelje.
+              </p>
+            </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Zašto GA4, a ne stari Universal Analytics?
-              </h2>
-              <p className="leading-relaxed">
-                Google je u julu 2023. ugasio Universal Analytics. GA4 je sada jedina opcija, i za razliku od prethodnika, <strong className="text-ink-text font-medium">zasnovan je na event-based modelu</strong>, a ne na session-based pristupu. To znači mnogo detaljnije praćenje ponašanja korisnika.
+              <h2 className={H2}>Zašto GA4, a ne stari Universal Analytics?</h2>
+              <p className={P}>
+                Google je 1. jula 2023. prestao da obrađuje podatke u standardnom Universal Analytics-⁠u. GA4 je sada jedina opcija i{' '}
+                <strong className="text-ink-text font-medium">zasnovan je na događajima</strong>: svaki pregled stranice, klik ili poslata forma je događaj.
               </p>
-              <p className="leading-relaxed">
-                Najvažnije prednosti GA4 za firme u Srbiji koje ulažu u digitalni marketing:
-              </p>
-              <ul className="space-y-3 pl-6 list-none">
+              <p className={P}>Šta GA4 donosi firmi koja ulaže u oglase i sajt:</p>
+              <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
                 {[
-                  'Direktna integracija sa Google Ads za uvid u konverzije po kampanji',
-                  'Cross-platform tracking, prati korisnika i na sajtu i u mobilnoj aplikaciji',
-                  'Machine learning uvidi koji automatski detektuju anomalije',
-                  'Bolji privacy model koji funkcioniše i bez kolačića (cookieless)',
-                  'Prediktivne metrike: verovatnoća kupovine, predviđeni prihod',
+                  'Veza sa Google Ads-⁠om: vidite koje kampanje donose pozive i upite.',
+                  'Isti nalog za sajt i aplikaciju, ako je imate.',
+                  'Ključni događaji (key events): sami birate šta se računa kao rezultat.',
+                  'Pristanak na kolačiće (Consent Mode): GA4 poštuje odluku posetioca.',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span className="text-wine-text font-bold text-xl leading-none">✓</span>
+                    <span className={ZNAK} aria-hidden="true">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -169,25 +235,20 @@ export default function GA4VodicPage() {
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Inicijalno podešavanje GA4 korak po korak
-              </h2>
-              <p className="leading-relaxed">
-                Pre nego što analizirate ikakve podatke, morate ispravno podesiti GA4. Mnoge firme u Srbiji imaju instaliran kod, ali prate pogrešne stvari ili nemaju podešene nikakve konverzije.
+              <h2 className={H2}>Podešavanje GA4 korak po korak</h2>
+              <p className={P}>
+                Pre nego što gledate bilo kakve brojeve, GA4 mora da bude dobro podešen. Mnoge firme imaju kod na sajtu, ali mere pogrešne stvari ili nemaju označen nijedan ključni događaj.
               </p>
-              <div className="space-y-4">
-                {[
-                  { n: '1', t: 'Kreirajte GA4 Property', d: 'Na analytics.google.com, Admin, Create Property. Izaberite timezone „Europe/Belgrade“ i valutu EUR ili RSD.' },
-                  { n: '2', t: 'Instalirajte Google Tag Manager', d: 'Koristite GTM (tagmanager.google.com) umesto direktnog GA4 koda na sajtu. GTM vam daje fleksibilnost za dodavanje svih budućih tagova bez menjanja koda.' },
-                  { n: '3', t: 'Povežite GA4 sa Google Ads', d: 'U GA4, Admin, Google Ads Links, Link Account. Ovo vam daje uvid u koje Google Ads kampanje donose konverzije direktno u Google Ads interfejsu.' },
-                  { n: '4', t: 'Podesite konverzije', d: 'GA4 automatski prati neke evente, ali morate označiti koje su vam konverzije. Idite na Admin, Conversions, Mark as conversion za svaki važan event.' },
-                  { n: '5', t: 'Povežite Google Search Console', d: 'GA4, Admin, Search Console Links. Dobijate uvid u organske ključne reči i klikove direktno u GA4.' },
-                ].map((item) => (
-                  <div key={item.n} className="flex gap-4 bg-ink-bg rounded-xl p-4">
-                    <div className="font-display text-3xl text-ink-border-strong select-none shrink-0 w-8 text-right">{item.n}</div>
-                    <div>
-                      <div className="font-medium text-ink-text mb-1">{item.t}</div>
-                      <p className="text-ink-muted text-sm leading-relaxed m-0">{item.d}</p>
+              <div className="relative">
+                <span aria-hidden="true" className="absolute left-[15px] top-2 bottom-2 w-px bg-ink-border" />
+                {koraci.map((item, i, niz) => (
+                  <div key={item.n} className={`relative grid grid-cols-[32px_1fr] gap-4 md:gap-6 ${i < niz.length - 1 ? 'pb-8' : ''}`}>
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-ink-border-strong bg-ink-surface font-mono text-xs text-wine-text">
+                      {item.n.padStart(2, '0')}
+                    </span>
+                    <div className="pt-0.5">
+                      <h3 className="font-display font-medium text-lg md:text-xl text-ink-text mb-1 text-balance">{item.t}</h3>
+                      <p className={`${P} m-0`}>{item.d}</p>
                     </div>
                   </div>
                 ))}
@@ -195,210 +256,142 @@ export default function GA4VodicPage() {
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Praćenje konverzija sa Google Tag Manager-om
-              </h2>
-              <p className="leading-relaxed">
-                Konverzija je svaka akcija korisnika koja ima vrednost za vaš biznis: klik na telefon, popunjen formular za kontakt, kupovina, preuzimanje cenovnika, prijavljivanje na newsletter. Bez praćenja konverzija, ne znate koji marketing kanal zaista radi.
+              <h2 className={H2}>Merenje poziva i formi sa Google Tag Manager-⁠om</h2>
+              <p className={P}>
+                Ključni događaj je akcija koja ima vrednost za vaš posao: poziv, poslata forma, kupovina, preuzet cenovnik. Bez njih ne znate koji kanal donosi posao.
               </p>
-              <p className="leading-relaxed">
-                Najvažniji eventi za praćenje za firme u Srbiji:
-              </p>
-              <ul className="space-y-3 pl-6 list-none">
-                {[
-                  { e: 'phone_click', d: 'Klik na „tel:“ link, kritično za servise, lekare, advokate' },
-                  { e: 'form_submit', d: 'Svaki popunjen kontakt formular ili prijava' },
-                  { e: 'purchase', d: 'Kupovina u e-commerce prodavnici' },
-                  { e: 'file_download', d: 'Preuzimanje cenovnika, kataloga ili brošure' },
-                  { e: 'scroll', d: 'Koliko daleko korisnici skroluju (25%, 50%, 75%, 90%)' },
-                  { e: 'video_complete', d: 'Kompletno odgledano video objašnjenje' },
-                ].map((item) => (
-                  <li key={item.e} className="flex items-start gap-3">
+              <p className={P}>Događaji koje najčešće podešavamo:</p>
+              <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
+                {dogadjaji.map((item) => (
+                  <li key={item.e} className="flex flex-wrap items-start gap-x-3 gap-y-1">
                     <span className="text-wine-text font-mono text-sm font-bold shrink-0 mt-1 bg-ink-bg px-2 py-0.5 rounded">{item.e}</span>
-                    <span>{item.d}</span>
+                    <span className="flex-1 min-w-[12em]">{item.d}</span>
                   </li>
                 ))}
               </ul>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">Pro tip</strong>
-                  U GTM-u, koristite „Click URL contains tel:“ trigger za automatsko praćenje klikova na telefone. Ovo radi na svim stranicama bez menjanja koda sajta.
-                </p>
-              </div>
+              <Okvir naslov="Pro tip" akcent>
+                U GTM-⁠u okidač „Click URL contains tel:“ beleži klikove na telefon na svim stranicama, bez menjanja koda sajta. Za formu je pouzdanije da sajt sam pošalje generate_lead posle uspešnog slanja nego da se oslanjate na automatski form_submit.
+              </Okvir>
+              <Okvir naslov="Kako merimo na ovom sajtu">
+                Klik na broj telefona šalje događaj click_telefon, a uspešno poslata forma generate_lead. Oba stižu u GA4 tek pošto posetilac prihvati kolačiće.
+              </Okvir>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                1. Conversion Rate (stopa konverzije)
-              </h2>
-              <p className="leading-relaxed">
-                Ovo je <strong className="text-ink-text font-medium">najvažnija metrika</strong>. Period. Zašto? Zato što vam kaže:{' '}
-                <span className="text-wine-text font-medium">„Koliko ljudi koji dođu na sajt zapravo nešto uradi?“</span>
+              <h2 className={H2}>1. Stopa ključnih događaja</h2>
+              <p className={P}>
+                Ovo je <strong className="text-ink-text font-medium">najvažniji broj u GA4</strong>: koliko ljudi koji dođu na sajt urade nešto što vam donosi posao.
               </p>
-              <p className="leading-relaxed">
-                Možete imati 10.000 posetilaca mesečno, ali ako nijedan ne popuni formular, ne nazove, ili ne kupi, vi trošite pare na vetar.
+              <p className={P}>
+                Možete imati 10.000 posetilaca mesečno, ali ako nijedan ne pozove ni ne pošalje upit, sajt vam ne donosi ništa.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
-                    Gde naći
-                  </strong>
-                  Reports, Engagement, Conversions. Podešavate šta je „konverzija“ za vas (klik na telefon, kupovina, prijava na newsletter).
-                </p>
-              </div>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">
-                    Šta je dobro?
-                  </strong>
-                  Zavisi od industrije, ali generalno: 2 do 5% je solidno za e-commerce, 5 do 10% za B2B usluge.
-                </p>
-              </div>
+              <Okvir naslov="Gde naći" akcent>
+                Reports, Acquisition, Traffic acquisition: kolone Key events i Session key event rate.
+              </Okvir>
+              <Okvir naslov="Šta je dobro?">
+                Uporedite se sa sobom iz prošlog meseca, ne sa „prosekom industrije“. Brojke koje kruže po internetu retko imaju izvor i skoro nikad nisu za Srbiju.
+              </Okvir>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                2. Traffic Source (odakle dolaze posetitelji)
-              </h2>
-              <p className="leading-relaxed">
-                Da li vaš profit dolazi iz Google Ads-a? Organskog SEO-a? Instagrama? Ako ne znate ovo,{' '}
-                <strong className="text-wine-text font-medium">gubite novac tamo gde ne treba</strong>.
+              <h2 className={H2}>2. Odakle dolaze posetioci</h2>
+              <p className={P}>
+                Da li vaš posao dolazi iz Google Ads-⁠a, organske pretrage ili Instagrama? GA4 pokazuje koji kanali dovode ljude koji urade ključni događaj, ne samo one koji kliknu.
               </p>
-              <p className="leading-relaxed">
-                GA4 vam pokazuje koje kanale dovode najviše korisnika koji se <strong className="text-ink-text font-medium">konvertuju</strong>, ne samo klikaju.
-              </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">
-                    Gde naći
-                  </strong>
-                  Reports, Acquisition, Traffic acquisition. Filtrirajte po konverzijama, ne po broju posetilaca.
-                </p>
-              </div>
-              <p className="leading-relaxed">
+              <Okvir naslov="Gde naći">
+                Reports, Acquisition, Traffic acquisition. Sortirajte po ključnim događajima, ne po broju posetilaca.
+              </Okvir>
+              <p className={P}>
                 Praktičan primer: otkrijete da Instagram donosi 1.000 klikova, ali 0 prodaja. Google Ads donosi 200 klikova, ali 15 prodaja. Gde ćete uložiti budžet sledeći mesec?
               </p>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                3. Event Tracking (praćenje akcija korisnika)
-              </h2>
-              <p className="leading-relaxed">
-                GA4 nije kao stari Universal Analytics. Sve je bazirano na <strong className="text-ink-text font-medium">„Events“</strong> (događajima).
-              </p>
-              <p className="leading-relaxed">
-                To znači da možete da pratite bukvalno svaki klik koji korisnik napravi:
-              </p>
-              <ul className="space-y-3 pl-6 list-none">
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-2xl leading-none">→</span>
-                  <span>Klik na telefon („Click to Call“)</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-2xl leading-none">→</span>
-                  <span>Preuzimanje PDF-a sa cenovnikom</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-2xl leading-none">→</span>
-                  <span>Koliko daleko su korisnici skrolovali stranicu</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-2xl leading-none">→</span>
-                  <span>Reprodukcija video snimka</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-2xl leading-none">→</span>
-                  <span>Klik na CTA dugme („Zakaži konsultaciju“)</span>
-                </li>
+              <h2 className={H2}>3. Događaji (Events)</h2>
+              <p className={P}>GA4 je zasnovan na događajima, pa možete da merite skoro svaki klik:</p>
+              <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
+                {[
+                  'Klik na telefon („Click to Call“)',
+                  'Preuzimanje PDF-⁠a sa cenovnikom',
+                  'Koliko daleko su korisnici skrolovali stranicu',
+                  'Reprodukcija video snimka',
+                  'Klik na CTA dugme („Zakaži konsultaciju“)',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className={ZNAK} aria-hidden="true">→</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
-              <p className="leading-relaxed">
-                Ovo vam daje jasnu sliku ponašanja korisnika. Vidite tačno gde oni gube interesovanje i odlaze sa sajta.
+              <p className={P}>
+                Ovo vam daje jasnu sliku ponašanja posetilaca. Vidite tačno gde gube interesovanje i odlaze sa sajta.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
-                    Gde naći
-                  </strong>
-                  Reports, Engagement, Events. Možete kreirati custom evente kroz Google Tag Manager.
-                </p>
-              </div>
+              <Okvir naslov="Gde naći" akcent>
+                Reports, Engagement, Events. Nove događaje pravite kroz Google Tag Manager.
+              </Okvir>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Bonus: ROI (Return on Investment)
-              </h2>
-              <p className="leading-relaxed">
-                Uložili ste 1.000 evra u marketing. Dobili ste 5.000 evra prodaje. <strong className="text-wine-text font-medium">Prihod je 5x uloženog (ROAS 5x).</strong> To je jedan od brojeva koje vaš direktor zaista želi da vidi.
+              <h2 className={H2}>Bonus: ROAS, prihod u odnosu na oglase</h2>
+              <p className={P}>
+                Uložili ste 1.000 evra u oglase i dobili 5.000 evra prihoda.{' '}
+                <strong className="text-wine-text font-medium">To je ROAS 5, odnosno 500%.</strong> ROI uračunava i ostale troškove, pa nije isti broj.
               </p>
-              <p className="leading-relaxed">
-                GA4 može automatski da prati koliko donosi svaki izvor saobraćaja ako ispravno podesite{' '}
-                <strong className="text-ink-text font-medium">Enhanced E-commerce</strong> ili{' '}
-                <strong className="text-ink-text font-medium">konverzije sa vrednošću</strong>.
+              <p className={P}>
+                GA4 prihod po izvoru vidi ako uz kupovinu šaljete događaj purchase sa vrednošću, ili ako ključnim događajima date vrednost.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">
-                    Gde naći
-                  </strong>
-                  Reports, Monetization, Purchase revenue (ako je e-commerce), ili kreirajte custom report sa vrednošću konverzije.
-                </p>
-              </div>
+              <Okvir naslov="Gde naći">
+                Reports, Monetization, Purchase revenue (ako je e-commerce), ili kreirajte izveštaj sa vrednošću ključnih događaja.
+              </Okvir>
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Šta ne treba da gledate (bar ne svaki dan)
-              </h2>
-              <p className="leading-relaxed text-ink-muted">
-                Izbegavajte opsesiju ovim metrikama, one ne donose direktan profit:
-              </p>
-              <ul className="space-y-3 pl-6 list-none">
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none">✗</span>
-                  <span className="text-ink-muted">Bounce Rate (napuštena metrika, GA4 je ne meri isto što i UA)</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none">✗</span>
-                  <span className="text-ink-muted">Session Duration (retko relevantno za prodaju)</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-xl leading-none">✗</span>
-                  <span className="text-ink-muted">Page Views (samo broj, ne znači ništa bez konteksta)</span>
-                </li>
+              <h2 className={H2}>Šta ne treba da gledate (bar ne svaki dan)</h2>
+              <p className={P}>Ovi brojevi nisu loši, ali sami ne kažu da li posao raste:</p>
+              <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
+                {[
+                  'Bounce rate: u GA4 je to procenat sesija bez angažovanja, obrnuto od stope angažovanja (engagement rate). Koristan je, ali sam ne kaže da li ste dobili posao.',
+                  'Session Duration (retko relevantno za prodaju)',
+                  'Page Views (samo broj, ne znači ništa bez konteksta)',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className={ZNAK} aria-hidden="true">✗</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
-              <p className="leading-relaxed">
-                <strong className="text-ink-text font-medium">Pravilo:</strong> ako metrika ne može da se pretvori u dinare ili evro, nije bitna.
+              <p className={P}>
+                <strong className="text-ink-text font-medium">Pravilo:</strong> ako broj ne može da se veže za poziv, upit ili prodaju, ne gledajte ga svaki dan.
               </p>
             </div>
 
             <hr className="border-ink-border my-8 md:my-12" />
 
-            {/* CTA */}
+            {/* CTA: stavka „ga4-konekcija" iz lib/cenaPodaci.ts, ne ručno prepisan broj. */}
             <div className="text-center py-4 md:py-6">
-              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight">
+              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
                 Ne znate kako da podesite GA4?
               </h3>
-              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl">
-                Mi podešavamo kompletno praćenje, od instalacije do custom dashboarda koji vam pokazuje samo ono što je bitno.
+              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl max-w-[28em] mx-auto text-pretty">
+                Povezivanje GA4 sa Google Ads nalogom je {ga4Cena} evra. Merenje poziva i formi podešavamo u svakoj izradi sajta i u svakoj kampanji koju vodimo.
               </p>
               <Link
                 href="/kontakt"
                 className="bg-wine hover:bg-wine-bright text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base"
               >
-                Podesi GA4 za mene
+                Zakažite besplatnu konsultaciju
               </Link>
             </div>
           </div>
 
           {/* Related links */}
-          <div className="mt-12 p-6 bg-ink-surface border border-ink-border rounded-2xl">
-            <h3 className="font-display font-medium text-ink-text mb-4">Povezani tekstovi</h3>
+          {/* Tekst u osi sa člankom (P4-1, #29). */}
+          <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
+            <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2">
-              <li><Link href="/usluge/google-ads" className="text-wine-text hover:text-ink-text font-medium">Google Ads kampanje, naša usluga →</Link></li>
+              <li><Link href="/usluge/google-ads" className="text-wine-text hover:text-ink-text font-medium">Google Ads agencija, naša usluga →</Link></li>
               <li><Link href="/blog/google-ads-trosak" className="text-wine-text hover:text-ink-text font-medium">Zašto Google Ads troše novac bez konverzija? →</Link></li>
-              <li><Link href="/blog/seo-2026" className="text-wine-text hover:text-ink-text font-medium">SEO u 2026, tematski autoritet i AI pretraga →</Link></li>
+              <li><Link href="/blog/seo-2026" className="text-wine-text hover:text-ink-text font-medium">SEO u 2026: šta Google kaže da radi, a šta ne →</Link></li>
             </ul>
           </div>
 
@@ -426,7 +419,7 @@ export default function GA4VodicPage() {
           <div className="mt-12 text-center">
             <Link
               href="/blog"
-              className="text-wine-text font-medium hover:text-ink-text transition text-sm md:text-base flex items-center justify-center gap-2"
+              className="text-wine-text font-medium hover:text-ink-text transition text-sm md:text-base flex items-center justify-center gap-2 min-h-[44px]"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />

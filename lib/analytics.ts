@@ -8,6 +8,21 @@
 
 export const GA_MEASUREMENT_ID = 'G-H7W2R3L49D'
 
+/**
+ * Hostovi na kojima se gtag.js uopšte učitava (i posle pristanka).
+ *
+ * Bez ove liste pristanak na `localhost`, na Vercel preview adresi ili u lokalnom
+ * production buildu slao bi posete i događaje u živi GA4 nalog i prljao stvarne
+ * podatke (nalaz provere interakcija 12c, 2026-12-01; odluka vlasnika). Novi
+ * domen sajta se mora dodati OVDE, inače merenje na njemu ne radi.
+ * Ista lista je ugrađena u inline skriptu u `app/layout.tsx`.
+ */
+export const GA_DOZVOLJENI_HOSTOVI = ['www.duckfamilyteam.online', 'duckfamilyteam.online'] as const
+
+export function jeProdukcijskiHost(host: string): boolean {
+  return (GA_DOZVOLJENI_HOSTOVI as readonly string[]).includes(host)
+}
+
 type GtagParams = Record<string, string | number | boolean | undefined>
 
 declare global {

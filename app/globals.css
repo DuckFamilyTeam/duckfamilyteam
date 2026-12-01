@@ -182,8 +182,8 @@ main, header, footer { position: relative; z-index: 2; }
   display: inline-block;
   transform: translateY(calc(0.45em * var(--amp))) rotate(calc(2deg * var(--amp)));
   filter: blur(calc(8px * var(--amp)));
-  animation: dft-word-in 560ms var(--ease-out) forwards;
-  animation-delay: var(--d, 0ms);
+  animation: dft-word-in 360ms var(--ease-out) forwards;
+  animation-delay: min(var(--d, 0ms), 160ms);
 }
 @keyframes dft-word-in {
   to { transform: none; filter: blur(0); }
@@ -200,15 +200,15 @@ main, header, footer { position: relative; z-index: 2; }
 .js .squiggle path {
   stroke-dasharray: 140;
   stroke-dashoffset: 140;
-  animation: dft-draw 720ms var(--ease-out) 480ms forwards;
+  animation: dft-draw 300ms var(--ease-out) 300ms forwards;
 }
 @keyframes dft-draw { to { stroke-dashoffset: 0; } }
 
 /* Ulaz ostatka hero sekcije, usklađen sa rečima naslova. */
 .js [data-hero-in] {
   opacity: 0;
-  animation: dft-fade-up 520ms var(--ease-out) forwards;
-  animation-delay: var(--d, 0ms);
+  animation: dft-fade-up 360ms var(--ease-out) forwards;
+  animation-delay: min(var(--d, 0ms), 200ms);
 }
 /* Varijanta bez providnosti, za LCP tekst: vidljiv je od prvog prikaza, samo se
    blago podigne na mesto. Element koji kreće sa opacity: 0 postaje LCP tek kad
@@ -229,10 +229,33 @@ main, header, footer { position: relative; z-index: 2; }
 /* Hero slika: otkriva se odozdo. */
 .js [data-hero-media] {
   clip-path: inset(0 0 100% 0);
-  animation: dft-media-in 800ms var(--ease-out) 120ms forwards;
+  animation: dft-media-in 440ms var(--ease-out) 60ms forwards;
   will-change: transform;
 }
 @keyframes dft-media-in { to { clip-path: inset(0 0 0 0); } }
+
+/* Intro hero sekcije je ukupno do ~600 ms na većim ekranima (najduža stavka:
+   kašnjenje 200 ms + 360 ms) i potpuno isključen na telefonu (provera
+   interakcija 12c, provera 23: ≤ 600 ms i isključen na 390). Tekst H1 je pun
+   kontrast od prvog frejma i na telefonu bez zamućenja i pomeranja. */
+@media (max-width: 767px) {
+  .js .word,
+  .js [data-hero-in],
+  .js [data-hero-rise] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .js [data-hero-media] {
+    animation: none;
+    clip-path: none;
+  }
+  .js .squiggle path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
 /* ══════════════════════════════════════════════════════════════════════
    ⑤ DUGMAD — odziv na pritisak i sjaj koji prelazi preko njih
    ══════════════════════════════════════════════════════════════════════ */
@@ -325,7 +348,9 @@ main, header, footer { position: relative; z-index: 2; }
   width: max-content;
   animation: dft-scroll-x 34s linear infinite;
 }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
 @keyframes dft-scroll-x { to { transform: translateX(-50%); } }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -435,6 +460,18 @@ main, header, footer { position: relative; z-index: 2; }
   }
   details[data-faq][open]::details-content { block-size: auto; }
 }
+/* `details` ima `overflow: hidden` (zaobljeni uglovi), pa spoljašnji okvir fokusa
+   na `summary` biva odsečen. Okvir ide unutra (provera interakcija 12c, provera 4). */
+details[data-faq] > summary:focus-visible {
+  outline-offset: -4px;
+  border-radius: 1rem;
+}
+/* Breadcrumb linkovi: meta za dodir 44 px bez promene rasporeda (padding se
+   poništava negativnom marginom), provera interakcija 12c, provera 25. */
+nav[aria-label="Breadcrumb"] a {
+  padding: 14px 8px;
+  margin: -14px -8px;
+}
 details[data-faq] svg { transition: transform 320ms var(--ease-spring); }
 details[data-faq][open] svg { transform: rotate(180deg); }
 
@@ -480,6 +517,15 @@ details[data-faq][open] svg { transform: rotate(180deg); }
    ══════════════════════════════════════════════════════════════════════ */
 .cc-banner { display: none; }
 .cc-open .cc-banner { display: block; }
+/* Dok je baner otvoren, fokus se doskrolava iznad njega (WCAG 2.4.11): visinu
+   banera meri CookieConsent i upisuje u `--cc-h`. */
+.cc-open { scroll-padding-bottom: var(--cc-h, 16rem); }
+/* Na dnu stranice baner je prekrivao poslednje linkove futera: dok je otvoren,
+   stranica dobija prostor ispod sebe iste visine kao baner. */
+.cc-open body { padding-bottom: var(--cc-h, 16rem); }
+/* Lepljiva pilula (z-index 250) bila je preko banera (200) i prekrivala „Odbijam“.
+   Dok je baner otvoren, pilula se ne prikazuje. */
+.cc-open [data-sticky-cta] { visibility: hidden; opacity: 0; pointer-events: none; }
 
 /* ══════════════════════════════════════════════════════════════════════
    ⑭ POTPIS — ručno iscrtana vinska linija ispod H1 na podstranicama

@@ -39,7 +39,9 @@ export function Prekidac({
         <span className="font-mono text-wine-text whitespace-nowrap text-sm">
           +{cena.toLocaleString('sr-RS')} € {ucestalost === 'mesecno' && '/mes'}
         </span>
-        <span className="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-ink-border-strong bg-ink-bg transition-colors has-[:checked]:bg-wine has-[:checked]:border-wine">
+        {/* Fokus je na skrivenom (`sr-only`) inputu od 1x1 px, pa se okvir crta oko
+            staze preko `has-[:focus-visible]` (provera interakcija 12c, provera 4). */}
+        <span className="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-ink-border-strong bg-ink-bg transition-colors has-[:checked]:bg-wine has-[:checked]:border-wine has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine-text">
           <input
             id={id}
             type="checkbox"
@@ -92,7 +94,7 @@ export function Brojac({
           onClick={() => onChange(Math.max(min, vrednost - 1))}
           disabled={vrednost <= min}
           aria-label={`Smanji: ${naziv}`}
-          className="h-8 w-8 rounded-full border border-ink-border-strong text-ink-text hover:border-wine disabled:opacity-30 disabled:hover:border-ink-border-strong transition-colors"
+          className="h-11 w-11 rounded-full border border-ink-border-strong text-ink-text hover:border-wine disabled:opacity-30 disabled:hover:border-ink-border-strong transition-colors"
         >
           −
         </button>
@@ -104,7 +106,7 @@ export function Brojac({
           onClick={() => onChange(Math.min(max, vrednost + 1))}
           disabled={vrednost >= max}
           aria-label={`Povećaj: ${naziv}`}
-          className="h-8 w-8 rounded-full border border-ink-border-strong text-ink-text hover:border-wine disabled:opacity-30 disabled:hover:border-ink-border-strong transition-colors"
+          className="h-11 w-11 rounded-full border border-ink-border-strong text-ink-text hover:border-wine disabled:opacity-30 disabled:hover:border-ink-border-strong transition-colors"
         >
           +
         </button>
@@ -233,7 +235,7 @@ export function RadioPilule<T extends string>({
           aria-checked={vrednost === opcija.id}
           tabIndex={vrednost === opcija.id ? 0 : -1}
           onClick={() => onChange(opcija.id)}
-          className={`py-2.5 rounded-full border text-sm transition-colors ${
+          className={`min-h-11 py-2.5 rounded-full border text-sm transition-colors ${
             segmenti ? 'px-2 sm:px-4 leading-tight text-center sm:whitespace-nowrap' : 'px-4'
           } ${
             vrednost === opcija.id

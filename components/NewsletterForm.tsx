@@ -11,6 +11,9 @@ type Status = 'idle' | 'sending' | 'success' | 'error'
 export default function NewsletterForm() {
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
+  // Greške po polju: poruka je vezana (`aria-describedby`) za polje na koje se odnosi,
+  // pa se ne dešava da greška o saglasnosti označi ispravan email (12c, provera 13).
+  const [greske, setGreske] = useState<{ email?: string; consent?: string }>({})
   // Trenutak prikaza forme — ruta odbacuje slanje brže od ljudskog.
   const [prikazanaU] = useState(() => Date.now())
   // Turnstile token (prazan dok provera traje ili ako je isključena) i signal za nov token posle slanja.
@@ -31,10 +34,14 @@ export default function NewsletterForm() {
     // Brza provera u browseru; merodavna je Zod schema na serveru (vidi lib/validacijaKlijent.ts).
     const parsed = proveriNewsletter(data)
     if (!parsed.success) {
-      setError(Object.values(parsed.errors)[0] ?? 'Proverite unete podatke.')
+      const { email, consent } = parsed.errors
+      setGreske({ email, consent })
+      setError(email || consent ? '' : (Object.values(parsed.errors)[0] ?? 'Proverite unete podatke.'))
       setStatus('error')
       return
     }
+
+    setGreske({})
 
     if (turnstileUkljucen && !turnstileToken) {
       setError('Automatska provera još traje. Sačekajte sekundu i pošaljite ponovo.')
@@ -94,8 +101,8 @@ export default function NewsletterForm() {
             required
             autoComplete="email"
             placeholder="vasa@adresa.rs"
-            aria-invalid={status === 'error' ? true : undefined}
-            aria-describedby={status === 'error' ? 'newsletter-greska' : undefined}
+            aria-invalid={greske.email ? true : undefined}
+            aria-describedby={greske.email ? 'newsletter-greska-email' : undefined}
             // text-base (16px) na telefonu: iOS Safari uvećava stranu kad je font polja
             // manji od 16px pri fokusu. Na desktopu ostaje text-sm.
             className="w-full p-4 bg-ink-bg border border-ink-border-strong rounded-xl outline-none focus:ring-2 focus:ring-wine-text focus:border-wine-text aria-[invalid=true]:border-wine-text aria-[invalid=true]:border-2 text-ink-text placeholder:text-ink-muted text-base md:text-sm transition-colors"
@@ -119,6 +126,8 @@ export default function NewsletterForm() {
           type="checkbox"
           name="consent"
           required
+          aria-invalid={greske.consent ? true : undefined}
+          aria-describedby={greske.consent ? 'newsletter-greska-saglasnost' : undefined}
           className="mt-0.5 h-4 w-4 flex-shrink-0 accent-wine"
         />
         <span>
@@ -140,6 +149,16 @@ export default function NewsletterForm() {
         <input id="newsletter-company" type="text" name="company" tabIndex={-1} autoComplete="off" />
       </div>
 
+      {greske.email && (
+        <p id="newsletter-greska-email" role="alert" className="text-wine-text text-xs">
+          {greske.email}
+        </p>
+      )}
+      {greske.consent && (
+        <p id="newsletter-greska-saglasnost" role="alert" className="text-wine-text text-xs">
+          {greske.consent}
+        </p>
+      )}
       {error && (
         <p id="newsletter-greska" role="alert" className="text-wine-text text-xs">
           {error}

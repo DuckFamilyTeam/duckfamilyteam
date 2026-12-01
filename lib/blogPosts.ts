@@ -99,7 +99,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       'Island Architecture, nulti JavaScript i Lighthouse score 100. Za koje sajtove je Astro prava odluka, a za koje je Next.js bolji.',
     date: '2026-05-09',
-    readTime: '8 min',
+    readTime: '7 min',
   },
   {
     slug: 'google-ads-trosak',
@@ -129,6 +129,6 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       'Ne dozvolite da vas gomila brojeva zbuni. Fokusirajte se na ove 3 metrike koje direktno pokazuju koliko zarađujete.',
     date: '2026-02-28',
-    readTime: '11 min',
+    readTime: '5 min',
   },
 ]

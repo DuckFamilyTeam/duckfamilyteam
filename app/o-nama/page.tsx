@@ -178,7 +178,7 @@ export default function ONamaPage() {
                   href="/img/nikola-stankovic-slika-sertifikata.png"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-wine-text text-xs font-mono uppercase tracking-widest hover:text-ink-text transition"
+                  className="inline-flex items-center gap-1 min-h-[44px] text-wine-text text-xs font-mono uppercase tracking-widest hover:text-ink-text transition"
                 >
                   Pogledaj sertifikat →
                 </a>
@@ -193,7 +193,7 @@ export default function ONamaPage() {
                   href="/img/andjela-slika-sertifikata.png"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-wine-text text-xs font-mono uppercase tracking-widest hover:text-ink-text transition"
+                  className="inline-flex items-center gap-1 min-h-[44px] text-wine-text text-xs font-mono uppercase tracking-widest hover:text-ink-text transition"
                 >
                   Pogledaj sertifikat →
                 </a>

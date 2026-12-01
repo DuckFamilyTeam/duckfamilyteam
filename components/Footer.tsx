@@ -204,7 +204,7 @@ export default function Footer({
           <Link href="/" className="inline-flex items-center min-h-[44px] hover:text-ink-text transition">
             Početna
           </Link>
-          <Link href="/blog" className="inline-flex items-center min-h-[44px] hover:text-ink-text transition">
+          <Link href="/blog" className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-ink-text transition">
             Blog
           </Link>
           <Link

@@ -238,7 +238,7 @@ export default function IzradaSajtovaPage() {
             </BrowserFrame>
             <Link
               href="/rezultati/mobilni-vulkanizer-milan"
-              className="inline-flex items-center gap-2 text-wine-text hover:text-ink-text font-medium mt-4 text-sm"
+              className="inline-flex items-center gap-2 min-h-[44px] text-wine-text hover:text-ink-text font-medium mt-4 text-sm"
             >
               Pogledajte ceo slučaj, 306{' '}odsto povraćaja za{' '}pet{' '}meseci{' '}→
             </Link>

@@ -183,13 +183,16 @@ export default async function Home() {
                 >
                   {/* Isti tekst i isti cilj kao na stranicama usluga (P-7, opcija a):
                       forma u futeru ove stranice, posetilac ostaje na stranici. */}
-                  <Link
-                    href="#kontakt"
-                    data-magnetic
-                    className="btn-fx bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center shadow-lg shadow-wine/20"
-                  >
-                    <span>Zakažite besplatnu konsultaciju</span>
-                  </Link>
+                  {/* Magnetni pomeraj je na omotaču, ne na samom linku: okvir fokusa i
+                      `:active` odziv ostaju na linku (provera interakcija 12c, 35). */}
+                  <span data-magnetic className="block sm:inline-block">
+                    <Link
+                      href="#kontakt"
+                      className="btn-fx block bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center shadow-lg shadow-wine/20"
+                    >
+                      <span>Zakažite besplatnu konsultaciju</span>
+                    </Link>
+                  </span>
                   <PhoneCta location="pocetna_hero" className="press px-8 py-5 rounded-xl text-base" />
                 </div>
 
@@ -431,13 +434,14 @@ export default async function Home() {
               <p className="text-ink-muted text-lg max-w-2xl mx-auto mb-8">
                 Sve cene su na jednoj stranici, a cenu sajta računa kalkulator.
               </p>
-              <Link
-                href="/cene"
-                data-magnetic
-                className="btn-fx inline-block bg-wine hover:bg-wine-bright text-ink-text px-8 py-4 rounded-xl font-medium"
-              >
-                <span>Pogledaj cenovnik</span>
-              </Link>
+              <span data-magnetic className="inline-block">
+                <Link
+                  href="/cene"
+                  className="btn-fx block bg-wine hover:bg-wine-bright text-ink-text px-8 py-4 rounded-xl font-medium"
+                >
+                  <span>Pogledaj cenovnik</span>
+                </Link>
+              </span>
             </AnimatedSection>
           </div>
         </section>

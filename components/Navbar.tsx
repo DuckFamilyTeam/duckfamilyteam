@@ -12,11 +12,38 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false)
   const pathname = usePathname()
   const servicesRef = useRef<HTMLDivElement>(null)
+  const servicesButtonRef = useRef<HTMLButtonElement>(null)
+  const hamburgerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
+    }
+  }, [mobileOpen])
+
+  // Otvoren mobilni meni (provera interakcija 12c, provera 8 i 2.4.11):
+  // - Escape ga zatvara, a fokus se vraća na dugme koje ga je otvorilo;
+  // - ostatak stranice je `inert` dok je meni otvoren, pa Tab ne izlazi iza
+  //   panela menija (fokus na elementu koji je potpuno ispod menija).
+  useEffect(() => {
+    if (!mobileOpen) return
+
+    const pozadina = Array.from(
+      document.querySelectorAll<HTMLElement>('main, footer, [data-sticky-cta]'),
+    )
+    pozadina.forEach((el) => el.setAttribute('inert', ''))
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setMobileOpen(false)
+        hamburgerRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      pozadina.forEach((el) => el.removeAttribute('inert'))
+      document.removeEventListener('keydown', onKeyDown)
     }
   }, [mobileOpen])
 
@@ -26,7 +53,12 @@ export default function Navbar() {
     if (!servicesOpen) return
 
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') setServicesOpen(false)
+      if (e.key === 'Escape') {
+        // Fokus se vraća na okidač samo ako je bio u meniju; inače bi pao na body.
+        const bioUnutra = servicesRef.current?.contains(document.activeElement)
+        setServicesOpen(false)
+        if (bioUnutra) servicesButtonRef.current?.focus()
+      }
     }
     function onPointerDown(e: PointerEvent) {
       if (!servicesRef.current?.contains(e.target as Node)) setServicesOpen(false)
@@ -111,8 +143,13 @@ export default function Navbar() {
               data-dd={servicesOpen ? 'open' : 'closed'}
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
+              // Tab koji izađe iz menija ga zatvara (inače ostaje otvoren iza fokusa).
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setServicesOpen(false)
+              }}
             >
               <button
+                ref={servicesButtonRef}
                 type="button"
                 onClick={() => setServicesOpen((v) => !v)}
                 aria-expanded={servicesOpen}
@@ -181,6 +218,7 @@ export default function Navbar() {
 
           {/* Hamburger */}
           <button
+            ref={hamburgerRef}
             onClick={() => setMobileOpen((v) => !v)}
             // min-h/min-w 44px: izmereno 26px visine na 390px, ispod WCAG 2.2
             // mete za dodir. Trake ostaju iste, samo dobijaju okvir oko sebe.

@@ -5,7 +5,7 @@ import { Analytics } from '@vercel/analytics/next'
 import CookieConsent from '@/components/CookieConsent'
 import Aurora from '@/components/Aurora'
 import MotionRuntime from '@/components/MotionRuntime'
-import { GA_MEASUREMENT_ID } from '@/lib/analytics'
+import { GA_MEASUREMENT_ID, GA_DOZVOLJENI_HOSTOVI } from '@/lib/analytics'
 import {
   SITE_URL,
   ORGANIZACIJA_ID,
@@ -238,7 +238,9 @@ gtag('consent', 'default', {
 gtag('js', new Date());
 gtag('config', '${GA_MEASUREMENT_ID}');
 try {
-  if (localStorage.getItem('cookie_consent') === 'granted') {
+  // gtag.js samo na produkcijskom domenu (lib/analytics.ts, GA_DOZVOLJENI_HOSTOVI).
+  if (${JSON.stringify(GA_DOZVOLJENI_HOSTOVI)}.indexOf(location.hostname) !== -1 &&
+      localStorage.getItem('cookie_consent') === 'granted') {
     gtag('consent', 'update', { analytics_storage: 'granted' });
     var s = document.createElement('script');
     s.id = 'ga4-gtag';

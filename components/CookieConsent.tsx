@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { GA_MEASUREMENT_ID } from '@/lib/analytics'
+import { GA_MEASUREMENT_ID, jeProdukcijskiHost } from '@/lib/analytics'
 
 const STORAGE_KEY = 'cookie_consent'
 
@@ -38,6 +38,9 @@ export function openCookieSettings(): void {
  */
 export function loadGoogleAnalytics(): void {
   if (typeof document === 'undefined') return
+  // Samo na produkcijskom domenu: na localhostu i preview adresama pristanak ne
+  // sme da šalje u živi GA4 nalog (vidi GA_DOZVOLJENI_HOSTOVI u lib/analytics.ts).
+  if (!jeProdukcijskiHost(window.location.hostname)) return
   if (document.getElementById('ga4-gtag')) return
   const s = document.createElement('script')
   s.id = 'ga4-gtag'
@@ -88,6 +91,37 @@ export default function CookieConsent() {
     window.addEventListener(COOKIE_SETTINGS_EVENT, open)
     return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, open)
   }, [open])
+
+  // Baner je fiksan na dnu, pa je fokusirani element ispod njega bio potpuno
+  // skriven (provera interakcija 12c, WCAG 2.4.11). Dok je baner otvoren, njegova
+  // visina ide u `--cc-h`, a `scroll-padding-bottom` (globals.css) tera pregledač
+  // da fokusirani element doskroluje iznad banera. Escape baner samo sklanja za
+  // ovu posetu, bez upisa izbora: pristanak se nikad ne podrazumeva, a baner se
+  // vraća pri sledećoj poseti (ili iz futera).
+  useEffect(() => {
+    const panel = panelRef.current
+    const root = document.documentElement
+    if (!panel) return
+
+    const merenje = () => {
+      const h = panel.parentElement?.getBoundingClientRect().height ?? 0
+      root.style.setProperty('--cc-h', `${Math.ceil(h) + 8}px`)
+    }
+    merenje()
+    const ro = new ResizeObserver(merenje)
+    ro.observe(panel)
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key !== 'Escape') return
+      if (!root.classList.contains(COOKIE_OPEN_CLASS)) return
+      setOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      ro.disconnect()
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [])
 
   function handleChoice(granted: boolean) {
     applyConsent(granted)

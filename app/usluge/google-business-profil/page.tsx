@@ -269,7 +269,7 @@ export default function GoogleBusinessProfilPage() {
             </p>
             <Link
               href="/rezultati/mobilni-vulkanizer-milan"
-              className="inline-flex items-center gap-2 font-medium text-wine-text hover:underline"
+              className="inline-flex items-center gap-2 min-h-[44px] font-medium text-wine-text hover:underline"
             >
               Pogledaj studiju slučaja →
             </Link>

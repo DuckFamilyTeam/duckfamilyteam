@@ -1,5 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // `hover:` i `group-hover:` važe samo na uređajima koji stvarno imaju hover
+  // (`@media (hover: hover)`). Bez ovoga ostaju „zalepljeni“ posle dodira na
+  // telefonu (provera interakcija 12c, provera 2).
+  future: { hoverOnlyWhenSupported: true },
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',

@@ -257,15 +257,18 @@ export default function MotionRuntime() {
             const rect = el.getBoundingClientRect()
             const dx = (e.clientX - rect.left - rect.width / 2) * 0.09
             const dy = (e.clientY - rect.top - rect.height / 2) * 0.09
-            el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`
+            // `data-magnetic` je na omotaču dugmeta, ne na samom linku, pa okvir
+            // fokusa i `:active` odziv ostaju na linku (12c, provera 35). Pomeraj
+            // ide kroz `translate`, da ne dira `transform` ako ga omotač ikad dobije.
+            el.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`
           })
         }
         const onLeave = () => {
           if (raf !== undefined) cancelAnimationFrame(raf)
           raf = undefined
           // Povratak je opružan — dugme se „vraća na mesto“, ne teleportuje.
-          el.style.transition = 'transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1)'
-          el.style.transform = ''
+          el.style.transition = 'translate 420ms cubic-bezier(0.34, 1.56, 0.64, 1)'
+          el.style.translate = ''
           window.setTimeout(() => { el.style.transition = '' }, 440)
         }
         el.addEventListener('pointermove', onMove, { passive: true })

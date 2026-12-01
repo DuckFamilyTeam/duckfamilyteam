@@ -24,8 +24,10 @@ export default function HeroTitle({
       {reci.map((deo, i) => {
         // Ceo naslov je sklopljen za ~0,25 s. Ranije je poslednja reč kretala
         // posle 0,5 s, a podnaslov tek posle 0,62 s, pa je LCP na telefonu čekao
-        // animaciju (LCP element je podnaslov, izmereno 2026-09-27).
-        const delay = 40 + index * 35
+        // animaciju (LCP element je podnaslov, izmereno 2026-09-27). Od 2026-12-01
+        // kašnjenje je ograničeno na 160 ms u CSS-u (`min()` u globals.css), da
+        // ukupan intro ostane do 600 ms, a na telefonu se ne animira uopšte.
+        const delay = 40 + index * 20
         index += 1
         const style = { '--d': `${delay}ms` } as React.CSSProperties
         if (typeof deo === 'string') {
