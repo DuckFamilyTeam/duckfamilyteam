@@ -45,3 +45,6 @@ yarn-error.log*
 .claude/
 AGENTS.md
 CLAUDE.md
+
+# Playwright MCP (snimci i logovi iz provera, ne ulaze u repo)
+.playwright-mcp/
