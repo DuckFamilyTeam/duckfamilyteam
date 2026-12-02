@@ -43,7 +43,9 @@ export default function FaqAccordion({
           </summary>
           {/* `text-base` umesto `text-sm md:text-base`: na telefonu je odgovor bio
               14px, a `md:` je i ranije bio 16px — od md nadalje se nista ne menja. */}
-          <p className="px-5 md:px-6 pb-5 md:pb-6 text-ink-muted text-base leading-relaxed">
+          {/* #89 (P4-8): mera reda kao u ostalim pasusima. Uvlake (3rem) se dodaju na 34em, da
+              sam tekst ima 34em; kartica i strelica ostaju pune širine. */}
+          <p className="px-5 md:px-6 pb-5 md:pb-6 text-ink-muted text-base leading-relaxed max-w-[calc(34em+3rem)] text-pretty">
             {faq.answer}
           </p>
         </details>

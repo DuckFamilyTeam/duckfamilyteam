@@ -6,20 +6,32 @@ import Footer from '@/components/Footer'
 import NewsletterForm from '@/components/NewsletterForm'
 import Potpis from '@/components/Potpis'
 
+// P4-7 (2026-12-01): tekst po odobrenom nacrtu iz tekstovi.md (N-047). Brojke bez izvora
+// su uklonjene, Quality Score je opisan kako ga opisuje Google (alat za dijagnozu, ne ulaz
+// u aukciju), a primer iz prakse vodi na slučaj Specijaltehnik.
+const NASLOV = 'Zašto Google Ads troši novac bez konverzija'
+const OPIS =
+  'Google Ads troši novac bez konverzija? Sedam razloga koje najčešće nađemo u nalozima: pogrešne pretrage, stranica, merenje, kvalitet oglasa, lokacija i uređaji.'
+
+// Isto kao članci iz P4-1 do P4-6: red do ~66 znakova (em, ne ch), naslovi sa
+// text-balance, kratka reč ne ostaje sama u poslednjem redu.
+const H2 = 'font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance'
+const P = 'leading-relaxed max-w-[32em] text-pretty'
+const ZNAK = 'text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center'
+
 export const metadata: Metadata = {
-  title: { absolute: 'Zašto Google oglasi troše novac bez prodaje? 7 razloga' },
-  description:
-    'Sedam razloga zašto Google Ads kampanja troši budžet bez konverzija: negativne ključne reči, landing stranica, Quality Score i Smart Bidding.',
+  title: { absolute: 'Google Ads troši novac bez konverzija: 7 razloga' },
+  description: OPIS,
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/google-ads-trosak',
   },
   openGraph: {
-    title: 'Zašto Google oglasi troše novac bez prodaje?',
-    description: '7 razloga zašto vaši Google Ads kampanje ne konvertuju i kako to popraviti odmah.',
+    title: NASLOV,
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/blog/google-ads-trosak',
     type: 'article',
     publishedTime: '2026-04-01',
-    modifiedTime: '2026-06-23',
+    modifiedTime: '2026-12-01',
     authors: ['Duck Family Team'],
     images: [
       {
@@ -35,13 +47,12 @@ export const metadata: Metadata = {
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'Zašto vaši Google oglasi troše novac bez konverzija? 7 razloga i rešenja',
-  description:
-    '7 glavnih razloga zašto Google Ads kampanje troše budžet bez rezultata, i kako svaki od njih rešiti.',
+  headline: NASLOV,
+  description: OPIS,
   image: 'https://www.duckfamilyteam.online/img/blog/google-ads-trosak.png',
   datePublished: '2026-04-01',
-  dateModified: '2026-06-23',
-  wordCount: 1800,
+  dateModified: '2026-12-01',
+  wordCount: 1070,
   author: {
     '@type': 'Organization',
     name: 'Duck Family Team',
@@ -67,8 +78,21 @@ const breadcrumbSchema = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Početna', item: 'https://www.duckfamilyteam.online' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.duckfamilyteam.online/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Google Ads Trošak', item: 'https://www.duckfamilyteam.online/blog/google-ads-trosak' },
+    { '@type': 'ListItem', position: 3, name: 'Google Ads trošak', item: 'https://www.duckfamilyteam.online/blog/google-ads-trosak' },
   ],
+}
+
+// Jedna izvedba okvira „Rešenje" u celom članku (P4-6 #70: okviri iste vrste
+// ne treba da imaju dve boje).
+function Resenje({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
+      <p className="text-ink-text m-0 max-w-[32em] text-pretty">
+        <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">Rešenje</strong>
+        {children}
+      </p>
+    </div>
+  )
 }
 
 export default function GoogleAdsTrosakPage() {
@@ -85,25 +109,21 @@ export default function GoogleAdsTrosakPage() {
             <span>/</span>
             <Link href="/blog" className="hover:text-ink-text transition">Blog</Link>
             <span>/</span>
-            <span className="text-ink-text">Google Ads Trošak</span>
+            <span className="text-ink-text">Google Ads trošak</span>
           </nav>
 
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
-              Ekspertska Analiza
+              Google Ads · greške
             </span>
-            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2">
-              Zašto vaši Google oglasi troše novac bez konverzija? 7 razloga
+            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
+              {NASLOV}
             </h1>
             <Potpis className="mx-auto -mt-1 mb-8" />
-            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
-              Klikovi stižu, budžet nestaje, ali telefon ne zvoni? Evo surove istine o tome gde grešite, i kako to odmah popraviti.
+            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed text-pretty">
+              Klikovi stižu, budžet nestaje, a telefon ne zvoni. Ovo su razlozi koje najčešće nađemo kad pregledamo tuđi nalog.
             </p>
-            {/* Razdelnik "·" grupisan UZ sledecu stavku (ne sopstveni flex
-                child): na uskom ekranu se lomi zajedno s njom, pa ne ostaje
-                da visi sam na kraju reda (vizuelna provera, krug 7,
-                ispravka 4b). */}
             {/* Autor u svom redu ispod 640 px, pa datum i vreme čitanja zajedno u jednom.
                 Ranije je razdelnik „·" završavao ili počinjao red na telefonu
                 (vizuelna provera, krugovi 10 i 12, ispravka 3d). */}
@@ -111,7 +131,11 @@ export default function GoogleAdsTrosakPage() {
               <span className="block sm:inline">Duck Family Team</span>
               <span className="hidden sm:inline"> · </span>
               <span className="block sm:inline whitespace-nowrap">
-                <time dateTime="2026-04-01">1. april 2026.</time> · 10 min čitanja
+                <time dateTime="2026-04-01">1. april 2026.</time> · 6 min čitanja
+              </span>
+              {/* Datum izmene, isto kao u P4-1 do P4-6. Isti datum je dateModified. */}
+              <span className="block mt-1">
+                Ažurirano <time dateTime="2026-12-01">1. decembra 2026.</time>
               </span>
             </div>
           </div>
@@ -128,179 +152,160 @@ export default function GoogleAdsTrosakPage() {
 
           {/* Content */}
           <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
-            <p className="leading-relaxed">
-              Mnogi vlasnici biznisa uđu u svet Google Ads-a sa uverenjem:{' '}
-              <strong className="text-ink-text font-medium">„Ako platim klik, dobiću kupca.“</strong> Realnost je često brutalno drugačija. Google je mašina koja će vrlo rado potrošiti svaki vaš cent ako joj precizno ne kažete šta želite. U ovom tekstu ćemo proći kroz <strong>7 najčešćih razloga</strong> zašto Google Ads kampanje u Srbiji troše budžet bez rezultata, i šta konkretno možete da uradite.
-            </p>
+            <div className="space-y-4 md:space-y-6">
+              <p className={P}>
+                Kad Google Ads troši novac bez konverzija, problem je retko u samom Google-⁠u. Kampanja radi ono za šta je podešena, a podešena je da troši budžet na klikove. Ako joj niko ne kaže koji klik vredi, ona razliku ne zna.
+              </p>
+              <p className={P}>
+                Ovo je sedam razloga koje najčešće nađemo kad pregledamo nalog firme koja nam se javi. Uz svaki je i šta možete sami da proverite.
+              </p>
+            </div>
 
             {/* RAZLOG 1 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                1. Ne gađate nameru, već samo reč
-              </h2>
-              <p className="leading-relaxed">
-                Ovo je najčešća greška. Ako prodajete „luksuzne satove“, a vaš oglas se pojavljuje za pretragu „kako popraviti stari sat“, vi gubite novac. Platili ste klik osobi koja želi <strong className="text-ink-text font-medium">besplatan savet</strong>, a ne <strong className="text-ink-text font-medium">novi proizvod</strong>.
+              <h2 className={H2}>1. Oglas se prikazuje za pogrešne pretrage</h2>
+              <p className={P}>
+                Ako prodajete luksuzne satove, a oglas se prikaže za „kako popraviti stari sat“, platili ste klik nekome ko traži <strong className="text-ink-text font-medium">savet</strong>, ne <strong className="text-ink-text font-medium">proizvod</strong>.
               </p>
-              <p className="leading-relaxed">
-                U srpskom kontekstu ovo je posebno izraženo. Mnoge firme targetuju generičke reči poput „advokat“, „zubar“ ili „auto servis“, a da ne specificiraju lokaciju, tip usluge ili nameru kupca. Rezultat: platite klik studenta koji istražuje profesije, a ne klijenta koji traži vašu uslugu.
+              <p className={P}>
+                Isto se dešava sa opštim rečima kao što su „advokat“, „zubar“ ili „auto servis“, bez grada i bez vrste usluge. Kampanja tada plaća i klikove ljudi koji samo istražuju.
               </p>
-              <p className="leading-relaxed">
-                Postoje četiri tipa pretražnog namere: <strong>informational</strong> (žele da uče), <strong>navigational</strong> (traže specifičan sajt), <strong>commercial investigation</strong> (porede opcije) i <strong>transactional</strong> (spremni da kupe). Vi plaćate samo za poslednje dve.
+              <p className={P}>
+                Pomaže da pretrage podelite po nameri: neko želi da nauči, neko traži određen sajt, neko poredi ponude, a neko je spreman da kupi ili pozove. Oglas plaćate za poslednje dve grupe.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">Rešenje</strong>
-                  Koristite negativne ključne reči i fokusirajte se na „Buyer Intent“ termine: „prodaja satova cena Beograd“, „kupovina luksuznog sata“ umesto samo „satovi“. Revidirajte Search Terms izveštaj svake nedelje i dodajte irelevantne pretrage u negativnu listu.
+              <Resenje>
+                Svake nedelje pogledajte izveštaj o pretragama (Search terms) i nebitne pretrage dodajte u negativne ključne reči. Birajte reči koje kažu šta se kupuje i gde: „prodaja satova Beograd“ umesto samo „satovi“.
+              </Resenje>
+              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
+                <p className="text-ink-text m-0 max-w-[32em] text-pretty">
+                  <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">Primer iz prakse</strong>
+                  Kod servisa bele tehnike Specijaltehnik kampanja je posle šest meseci počela da troši budžet na pogrešne pozive. Šta smo našli i šta smo promenili opisali smo u{' '}
+                  <Link href="/blog/google-ads-servis-bele-tehnike-pogresne-pretrage" className="text-wine-text hover:text-ink-text underline decoration-wine-text underline-offset-4 transition-colors">
+                    posebnom tekstu
+                  </Link>
+                  .
                 </p>
               </div>
             </div>
 
             {/* RAZLOG 2 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                2. Landing stranica je hladan tuš
-              </h2>
-              <p className="leading-relaxed">
-                Zamislite da kliknete na oglas „dubinsko pranje tepiha Beograd“, a sajt vas odvede na početnu stranicu gde se priča o istoriji firme i čišćenju prozora. <span className="text-wine-text font-medium">Kupac odlazi u roku od 3 sekunde.</span>
+              <h2 className={H2}>2. Stranica ne odgovara oglasu</h2>
+              <p className={P}>
+                Neko klikne na oglas „dubinsko pranje tepiha Beograd“, a stigne na početnu stranicu koja priča o istoriji firme i čišćenju prozora. Takav posetilac ne traži dalje, nego se vrati na pretragu.
               </p>
-              <p className="leading-relaxed">
-                Oglas je obećanje, a vaša stranica mora biti <strong className="text-ink-text font-medium">ispunjenje tog obećanja</strong>. Mora postojati savršena koherentnost između naslova oglasa, ključnih reči i sadržaja stranice. Google to naziva „message match“, i direktno utiče na vaš Quality Score.
+              <p className={P}>
+                Oglas je obećanje, a stranica treba da ga ispuni: ista usluga, cena i način da se odmah pozove. Kad ocenjuje kvalitet oglasa, Google gleda i koliko je stranica korisna i da li odgovara onome što je oglas najavio.
               </p>
-              <p className="leading-relaxed">
-                Osim relevantnosti, problemi su i tehničke prirode. Ako stranica ne učitava za ispod 3 sekunde na mobilnom telefonu, gubi se prosečno 53% posetilaca. U Srbiji, gde se više od 65% pretrage odvija na mobilnim uređajima, ovo je kritično.
+              <p className={P}>
+                Bitna je i brzina na telefonu. Ko traži hitnu uslugu, ne čeka stranicu koja se sporo učitava.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">Rešenje</strong>
-                  Svaki oglas treba da vodi na posebnu landing stranicu koja odgovara tačno na ono što je korisnik tražio. Proverite brzinu učitavanja u Google PageSpeed Insights, cilj je ispod 2.5s. Dodajte jasnu CTA (call-to-action) u prvih 100px stranice.
-                </p>
-              </div>
+              <Resenje>
+                Neka svaki oglas vodi na stranicu baš o toj usluzi. Brzinu proverite u PageSpeed Insights; Google kao dobro računa da se glavni sadržaj pojavi za najviše 2,5 sekunde. Broj telefona i dugme za upit neka se vide bez pomeranja stranice.
+              </Resenje>
             </div>
 
             {/* RAZLOG 3 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                3. Algoritam ne zna šta je za vas uspeh
-              </h2>
-              <p className="leading-relaxed">
-                Ako niste ispravno podesili <strong className="text-ink-text font-medium">Conversion Tracking</strong> u GA4, Google-ov AI luta u mraku. On optimizuje kampanju za klikove, a ne za prodaje. Rezultat? Mnogo saobraćaja, ali nula profita.
+              <h2 className={H2}>3. Kampanja ne zna šta je za vas uspeh</h2>
+              <p className={P}>
+                Ako konverzije nisu podešene, automatsko licitiranje nema na čemu da uči. Kampanja onda juri klikove, a ne pozive i upite, pa dobijete mnogo poseta i malo posla.
               </p>
-              <p className="leading-relaxed">
-                Ovo je posebno osetljivo kada koristite <strong>Smart Bidding</strong> strategije kao što su Target CPA ili Maximize Conversions. Bez tačnih konverzionih signala, algoritam uči na pogrešnim podacima i vremenom postaje sve gori, čak i dok troši sve više novca.
+              <p className={P}>
+                Ovo je najosetljivije kod strategija Target CPA i Maximize conversions. One postavljaju ponudu prema tome koliko je verovatno da će klik doneti konverziju, pa pogrešan signal znači i pogrešne ponude.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">Rešenje</strong>
-                  Podesite GA4 konverzije putem Google Tag Manager-a. Pratite svaki klik na telefon (tel: link), svaki popunjen formular, svaku kupovinu. Importujte GA4 konverzije u Google Ads. Sačekajte minimum 30 do 50 konverzija pre nego što aktivirate Target CPA bidding.
-                </p>
-              </div>
+              <Resenje>
+                Merite klik na broj telefona i uspešno poslatu formu, kroz Google Ads konverzije ili kroz ključne događaje (key events) iz GA4 uvezene u Google Ads. Kako se to podešava, pisali smo u{' '}
+                <Link href="/blog/ga4-vodic" className="text-wine-text hover:text-ink-text underline decoration-wine-text underline-offset-4 transition-colors">
+                  GA4 vodiču
+                </Link>
+                . Automatsko licitiranje uključite tek kad kampanja ima dovoljno konverzija iz kojih može da uči.
+              </Resenje>
             </div>
 
             {/* RAZLOG 4 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                4. Nemate negativne ključne reči
-              </h2>
-              <p className="leading-relaxed">
-                Negativne ključne reči su možda <strong>najjači alat za smanjenje troškova</strong> u Google Ads-u, i najzanemareniji. Bez robusne liste negativnih reči, vaši oglasi se prikazuju za irelevantne pretrage i vi plaćate za klikove koji nikada neće konvertovati.
+              <h2 className={H2}>4. Nemate negativne ključne reči</h2>
+              <p className={P}>
+                Negativne ključne reči isključuju pretrage za koje ne želite da se oglas prikaže. Za malu firmu su često <strong className="text-ink-text font-medium">najbrži način da budžet prestane da curi</strong>.
               </p>
-              <p className="leading-relaxed">
-                Tipičan primer za srpsko tržište: firma koja nudi plaćene računovodstvene usluge prikazuje oglas za pretragu „besplatni računovodstveni program“. Ili agencija za nekretnine koja želi kupce prikazuje se za „iznajmljivanje stanova“. To su realni troškovi bez ikakvog potencijala za konverziju.
+              <p className={P}>
+                Primer: firma koja naplaćuje računovodstvene usluge prikazuje se za „besplatni računovodstveni program“. Agencija za nekretnine koja traži kupce prikazuje se za „iznajmljivanje stanova“. Svaki takav klik je plaćen, a posla iz njega nema.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">Rešenje</strong>
-                  Izgradite negativnu listu pre pokretanja kampanje: dodajte „besplatan“, „kako“, „sam“, „DIY“, „šta je“, „Wikipedia“ i slično. Svake nedelje pregledajte Search Terms izveštaj i dodajte nove negativne reči.
-                </p>
-              </div>
+              <Resenje>
+                Napravite listu pre pokretanja kampanje: „besplatno“, „kako“, „sam“, „šta je“, „posao“ i slične reči, po vašoj delatnosti. Posle je dopunjavajte iz izveštaja o pretragama.
+              </Resenje>
             </div>
 
             {/* RAZLOG 5 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                5. Loš Quality Score, plaćate više, dobijate manje
-              </h2>
-              <p className="leading-relaxed">
-                Quality Score je ocena od 1 do 10 koju Google daje svakoj ključnoj reči u vašoj kampanji. Ona se zasniva na: <strong>Expected CTR</strong> (koliko se očekuje da će korisnici kliknuti), <strong>Ad relevance</strong> (koliko je oglas relevantan za ključnu reč) i <strong>Landing page experience</strong> (kvalitet vaše stranice).
+              <h2 className={H2}>5. Oglas i stranica slabog kvaliteta</h2>
+              <p className={P}>
+                Za svaku ključnu reč Google prikazuje ocenu kvaliteta (Quality Score) od 1 do 10. Računa se iz tri dela: očekivani procenat klikova, koliko oglas odgovara nameri pretrage i koliko je stranica korisna onome ko klikne.
               </p>
-              <p className="leading-relaxed">
-                Zašto je ovo bitno? Jer Quality Score direktno utiče na cenu klika. Sa Quality Score 10, možete plaćati i do <strong>50% manje</strong> po kliku nego konkurent sa Quality Score 5, čak i za iste pozicije. Loš Quality Score znači da plaćate penale za irelevantnost.
+              <p className={P}>
+                Sama ocena ne ulazi u aukciju, Google je zove alatom za dijagnozu. Kvalitet oglasa i stranice ipak ulazi, i Google piše da kvalitetniji oglasi po pravilu plaćaju manje po kliku. Ocena vam zato pokazuje gde da tražite problem.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">Rešenje</strong>
-                  Grupišite ključne reči u uske ad grupe (1 do 3 bliske reči po grupi). Pišite naslove oglasa koji sadrže tačnu ključnu reč. Osigurajte da landing stranica ima sadržaj direktno vezan za ključnu reč. Ciljajte Quality Score 7 ili više za svaku reč.
-                </p>
-              </div>
+              <Resenje>
+                Ključne reči grupišite u uske grupe oglasa, po nekoliko bliskih reči. Neka naslov oglasa sadrži reč koju ljudi pretražuju, a stranica govori baš o toj usluzi. Pogledajte koji od tri dela je „ispod proseka“ i njega popravite prvo.
+              </Resenje>
             </div>
 
             {/* RAZLOG 6 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                6. Pogrešno vreme i lokacija prikazivanja
-              </h2>
-              <p className="leading-relaxed">
-                Da li znate u koje sate i koji dani vaša ciljna publika u Srbiji traži vaše usluge? Ako ne, verovatno trošite deo budžeta u trenutku kada niko ne kupuje, ili kada su konkurentski troškovi po kliku najviši, ali konverzije najniže.
+              <h2 className={H2}>6. Pogrešno vreme i mesto prikazivanja</h2>
+              <p className={P}>
+                Da li znate u koje dane i sate vaši kupci traže vašu uslugu? Ako ne znate, deo budžeta verovatno odlazi u vreme kad niko ne kupuje.
               </p>
-              <p className="leading-relaxed">
-                Na primer, B2B usluge se retko kupuju vikendom. Restoran verovatno nema potrebe da prikazuje oglase u 3h ujutru. Lokalna firma u Beogradu ne treba da prikazuje oglase korisnicima u Novom Sadu ako ne šalje tamo. Sve ovo su troškovi koji se mogu eliminisati.
+              <p className={P}>
+                Usluge za firme se retko kupuju vikendom. Restoranu ne trebaju oglasi u tri ujutru. Firma iz Beograda koja ne radi u Novom Sadu ne treba da se prikazuje ljudima u Novom Sadu.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">Rešenje</strong>
-                  Analizirajte GA4 i Google Ads izveštaje po danu i satu. Podesite bid adjustments (korekcije ponuda) za periode niže konverzije. Koristite location targeting na nivou grada ili radijusa. Isključite nerentabilne periode iz prikazivanja.
-                </p>
-              </div>
+              <Resenje>
+                U Google Ads-⁠u pogledajte rezultate po danu i satu i podesite raspored prikazivanja. Lokaciju ograničite na grad ili na krug oko vas. Uz ručne ponude, korekcijama ponuda smanjite ili povećajte ponudu za određene dane i sate.
+              </Resenje>
             </div>
 
             {/* RAZLOG 7 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                7. Ignorišete mobilne vs desktop performanse
-              </h2>
-              <p className="leading-relaxed">
-                U Srbiji, <strong>više od 60% pretrage</strong> se odvija na mobilnim uređajima. Ali za mnoge industrije, konverzije i dalje dolaze pretežno sa desktopa jer korisnici istražuju na telefonu, a kupuju ili kontaktiraju sa računara. Ako tretirate sve uređaje jednako, plaćate previše za mobilne klikove koji retko konvertuju.
+              <h2 className={H2}>7. Telefon i računar tretirate isto</h2>
+              <p className={P}>
+                Kod mnogih delatnosti ljudi istražuju na telefonu, a upit pošalju sa računara. Kod drugih je obrnuto: hitne usluge kao što su vodoinstalater, ključar ili auto servis dobijaju pozive direktno sa telefona, iz oglasa.
               </p>
-              <p className="leading-relaxed">
-                Obrnuto važi za određene industrije, na primer hitne usluge (vodoinstalater, ključar, auto servis) imaju visoke mobilne konverzije jer korisnici direktno klikaju na telefon iz oglasa. Zato je važno da znate kako se vaša publika ponaša.
+              <p className={P}>
+                Ako ne znate kako se ponaša vaša publika, plaćate isto za klikove koji ne vrede isto.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">Rešenje</strong>
-                  U Google Ads, proverite izveštaj „Devices“ i vidite CPA po uređaju. Podesite bid adjustments za mobilne, tablet i desktop posebno. Za mobilne oglasnike, koristite Call Extensions i Click-to-Call da iskoristite prirodnu prednost mobilnih uređaja.
-                </p>
-              </div>
+              <Resenje>
+                U izveštaju po uređajima uporedite cenu konverzije za telefon, računar i tablet. Uz ručne ponude koristite korekcije po uređaju. Uz automatsko licitiranje Google ponude postavlja sam. Uređaj i dalje možete da isključite korekcijom od -⁠100%, a kod strategije Target CPA korekcija po uređaju menja ciljnu cenu konverzije, ne ponudu. Za pozive sa telefona dodajte dugme za poziv (call asset).
+              </Resenje>
             </div>
 
             {/* BONUS */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Bonus: praćenje atribucije i multi-touch putanja
-              </h2>
-              <p className="leading-relaxed">
-                Čak i kada sve gore navedeno uradite ispravno, može doći do problema sa <strong>atribucijom</strong>. Korisnik može videti vaš oglas, otići bez konverzije, a potom se vratiti organskim putem ili direktno, i tada konvertovati. Ako koristite „Last Click“ atribucioni model, Google Ads nikada neće dobiti zasluge za tu konverziju, čak i ako je baš oglas pokrenuo kupovinu.
+              <h2 className={H2}>Bonus: kome oglas dobija zasluge</h2>
+              <p className={P}>
+                I kad je sve gore podešeno, ostaje pitanje <strong className="text-ink-text font-medium">atribucije</strong>. Neko vidi oglas, ode, pa se vrati preko pretrage ili direktno i tek tada pozove. Po modelu „poslednji klik“ cela zasluga ide poslednjem kliku, pa oglas koji je započeo put ne dobija ništa.
               </p>
-              <p className="leading-relaxed">
-                Moderni Google Ads preporučuje <strong>Data-driven attribution</strong> koji koristi mašinsko učenje za pravednu raspodelu zasluga kroz ceo put kupca. Ovo daje algoritmu tačniju sliku i dugoročno dovodi do boljih rezultata.
+              <p className={P}>
+                Google Ads za većinu konverzija sada podrazumevano koristi model zasnovan na podacima (data-driven), koji zasluge deli prema vašim ranijim podacima. Model „poslednji klik“ je i dalje dostupan, a ostali stari modeli su ukinuti.
               </p>
             </div>
 
             {/* Checklist */}
             <div className="bg-ink-bg border border-ink-border rounded-2xl p-6 md:p-8">
-              <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Brzi checklist za audit vašeg Google Ads naloga</h3>
-              <ul className="space-y-3 text-ink-muted">
+              <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4 text-balance">Brza provera vašeg naloga</h3>
+              <ul className="space-y-3 text-ink-muted list-none pl-0 leading-relaxed max-w-[32em] text-pretty">
                 {[
-                  'Imate negativne ključne reči za svaku kampanju?',
-                  'Svaki oglas vodi na specifičnu landing stranicu?',
-                  'GA4 konverzije su ispravno podešene i importovane?',
-                  'Quality Score svih ključnih reči je 7 ili više?',
-                  'Prikazujete se samo u relevantnim geografskim lokacijama?',
-                  'Analizirali ste performanse po satu i danu?',
-                  'Koristite Data-driven attribution model?',
-                  'Imate ad extensions: Sitelinks, Callout, Call?',
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="text-wine-text font-bold shrink-0">☐</span>
+                  'Svaka kampanja ima negativne ključne reči?',
+                  'Svaki oglas vodi na stranicu o toj usluzi?',
+                  'Pozivi i forme se mere kao konverzije?',
+                  'Znate koji deo ocene kvaliteta je „ispod proseka“?',
+                  'Oglas se prikazuje samo tamo gde radite?',
+                  'Pogledali ste rezultate po danu i satu?',
+                  'Znate koji model atribucije koristite?',
+                  'Imate dodatke oglasa: linkove ka stranicama, napomene i dugme za poziv?',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className={ZNAK} aria-hidden="true">☐</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -309,30 +314,31 @@ export default function GoogleAdsTrosakPage() {
 
             <hr className="border-ink-border my-8 md:my-12" />
 
-            {/* CTA */}
+            {/* CTA: besplatan pregled naloga postoji (vlasnik, 2026-12-01). */}
             <div className="text-center py-4 md:py-6">
-              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight">
-                Dosta vam je bacanja para u vetar?
+              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
+                Ne znate gde vam curi budžet?
               </h3>
-              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl">
-                Dozvolite nam da uradimo besplatan audit vašeg Google Ads naloga i pokažemo vam gde tačno curi budžet, i kako da to popravimo.
+              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl max-w-[28em] mx-auto text-pretty">
+                Pogledaćemo vaš Google Ads nalog besplatno i reći vam gde odlazi novac i šta bismo prvo promenili. Ako je nalog dobro podešen, reći ćemo vam i to.
               </p>
               <Link
                 href="/kontakt"
                 className="bg-wine hover:bg-wine-bright text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base"
               >
-                Zatražite besplatni Google Ads audit
+                Zatražite besplatan pregled naloga
               </Link>
             </div>
           </div>
 
           {/* Related links */}
-          <div className="mt-12 p-6 bg-ink-surface border border-ink-border rounded-2xl">
-            <h3 className="font-display font-medium text-ink-text mb-4">Povezani tekstovi</h3>
+          {/* Tekst u osi sa člankom (P4-1, #29). */}
+          <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
+            <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2">
-              <li><Link href="/usluge/google-ads" className="text-wine-text hover:text-ink-text font-medium">Google Ads kampanje, naša usluga →</Link></li>
-              <li><Link href="/blog/seo-2026" className="text-wine-text hover:text-ink-text font-medium">SEO u 2026: da li su ključne reči i dalje bitne? →</Link></li>
-              <li><Link href="/blog/ga4-vodic" className="text-wine-text hover:text-ink-text font-medium">GA4 vodič: kako podesiti Google Analytics 4 →</Link></li>
+              <li><Link href="/usluge/google-ads" className="text-wine-text hover:text-ink-text font-medium">Google Ads agencija, naša usluga →</Link></li>
+              <li><Link href="/blog/google-ads-servis-bele-tehnike-pogresne-pretrage" className="text-wine-text hover:text-ink-text font-medium">Kampanja koja je radila, pa počela da troši novac na pogrešne pozive →</Link></li>
+              <li><Link href="/blog/ga4-vodic" className="text-wine-text hover:text-ink-text font-medium">GA4 vodič za preduzetnike →</Link></li>
             </ul>
           </div>
 

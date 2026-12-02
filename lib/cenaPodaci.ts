@@ -120,8 +120,9 @@ export const sajtBrojTipovaBiznisa = bazneCeneSajta.length
 
 export const mesecnoOdrzavanje = 30
 
+/** Domen kupuje i plaća klijent (vlasnik, 2026-12-02). */
 export const napomenaODomenu =
-  'Domen kupujemo mi u vaše ime i registrujemo na vaš biznis, po ceni koja je aktuelna u tom trenutku. Osmišljavanje imena i povezivanje je besplatno.'
+  'Domen kupujete i plaćate vi, i registruje se na vaš biznis. Osmišljavanje imena i povezivanje je besplatno.'
 
 /**
  * Hosting nije naša stavka: plaća ga klijent direktno provajderu. `mesecnoOdrzavanje`
@@ -129,7 +130,7 @@ export const napomenaODomenu =
  * što je čitaocu govorilo da je hosting uračunat.
  */
 export const napomenaOHostingu =
-  'Hosting plaćate vi, direktno provajderu, isto kao i domen. Mi naplaćujemo samo održavanje sajta.'
+  'Hosting plaćate vi, direktno provajderu. Mi naplaćujemo samo održavanje sajta.'
 
 // ── Google Ads ──────────────────────────────────────────────────────────────
 

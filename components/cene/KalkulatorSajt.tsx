@@ -152,7 +152,7 @@ export default function KalkulatorSajt() {
         </div>
       )}
 
-      <div className="text-sm text-ink-muted space-y-2 border-t border-ink-border pt-6 [&>p]:max-w-[65ch]">
+      <div className="text-sm text-ink-muted space-y-2 border-t border-ink-border pt-6 [&>p]:max-w-[34em] [&>p]:text-pretty">
         <p>
           <span className="text-ink-text font-medium">Održavanje sajta: </span>
           {formatEvra(mesecnoOdrzavanje)} mesečno, posebno od jednokratne cene izrade.

@@ -23,16 +23,19 @@ const specijaltehnikBrojke = [
   { value: '100%', label: 'udeo u prikazima' },
 ]
 
+// H1, pasus i opis: izbor vlasnika 2026-12-02. Prosek 4.370 = 21.850 / 5 meseci.
+const OPIS =
+  'Mobilni Vulkanizer Milan: 7.150 evra uloženo, 21.850 evra neto zarade za pet meseci, po našem obračunu. Specijaltehnik: oglas prvi u 68% prikaza.'
+
 export const metadata: Metadata = {
   title: 'Rezultati klijenata',
-  description:
-    'Rezultati za pet klijenata iz Borče i Kaluđerice: 306% povraćaja kod Mobilnog Vulkanizera Milana i Specijaltehnik prvi u 68% prikaza oglasa.',
+  description: OPIS,
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/rezultati',
   },
   openGraph: {
     title: 'Rezultati klijenata | Duck Family Team',
-    description: 'Rezultati za pet klijenata iz Borče i Kaluđerice, sa brojkama tamo gde ih imamo.',
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/rezultati',
     type: 'website',
   },
@@ -68,10 +71,10 @@ export default function RezultatiPage() {
               Ono što možemo da dokažemo
             </div>
             <h1 className="font-display font-medium text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6 max-w-3xl text-balance">
-              <PodvucenaRec>Rezultati</PodvucenaRec> za pet klijenata iz Borče i Kaluđerice
+              7.150 evra uloženo, <PodvucenaRec>21.850 evra</PodvucenaRec> zarade
             </h1>
             <p className="text-lg text-ink-muted leading-relaxed max-w-[34em] text-pretty">
-              Brojke objavljujemo samo tamo gde ih imamo: Mobilni Vulkanizer Milan ima pun obračun, a Specijaltehnik podatke iz Google Ads naloga. Žive Google recenzije su na našoj početnoj strani.
+              To je Mobilni Vulkanizer Milan, za prvih pet meseci saradnje: u proseku 4.370 evra čiste zarade mesečno. Brojke je dao Milan, a obračun je naš. Za Specijaltehnik pokazujemo podatke iz Google Ads naloga. Žive Google recenzije su na našoj početnoj strani.
             </p>
           </section>
 
@@ -99,7 +102,7 @@ export default function RezultatiPage() {
                     Mobilni Vulkanizer Milan, 306 odsto povraćaja za pet meseci
                   </h2>
                   <p className="text-ink-muted leading-relaxed mb-6 text-pretty">
-                    7.150 evra uloženo, 21.850 evra neto zarade posle svih troškova, u pet meseci. Povraćaj je naš obračun na osnovu brojki koje je dao klijent. Kampanja se i dalje vodi.
+                    7.150 evra uloženo, 21.850 evra neto zarade posle svih troškova, u pet meseci. Povraćaj je naš obračun na osnovu brojki koje je dao klijent. Kampanja se i dalje vodi.
                   </p>
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
                     {brojke.map((item) => (
@@ -120,7 +123,7 @@ export default function RezultatiPage() {
                       alt="Naslovna strana sajta mobilnivulkanizermilan.com koji smo izradili za Milana"
                       width={1264}
                       height={800}
-                      sizes="(min-width: 768px) 35vw, 90vw"
+                      sizes="(min-width: 1024px) 35vw, 90vw"
                       className="w-full h-auto"
                     />
                   </BrowserFrame>

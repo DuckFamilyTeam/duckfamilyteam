@@ -4,19 +4,22 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ContactForm from '@/components/ContactForm'
 import PodvucenaRec from '@/components/PodvucenaRec'
-import { ORGANIZACIJA_ID, TELEFON, TELEFON_PRIKAZ, MEJL, ADRESA_PRIKAZ, RADNO_VREME_PRIKAZ } from '@/lib/firma'
+import { ORGANIZACIJA_ID, TELEFON, TELEFON_PRIKAZ, MEJL, ADRESA_PRIKAZ, RADNO_VREME, RADNO_VREME_PRIKAZ } from '@/lib/firma'
+
+// P4-8 (2026-12-02): tekst po odobrenom nacrtu iz tekstovi.md (N-054, N-024). Rok od 24 sata
+// i prijem bez najave: odgovori vlasnika (P-14, P-2).
+const OPIS = `Kontakt za Duck Family Team: telefon, mejl ili forma, odgovor u roku od 24 sata. Primamo vas u Sremčici svakog dana od ${RADNO_VREME.otvara} do ${RADNO_VREME.zatvara} ili dolazimo kod vas.`
 
 export const metadata: Metadata = {
-  title: 'Kontakt',
-  description:
-    'Zakažite besplatnu konsultaciju sa Duck Family Team. Telefon, email, adresa i kontakt forma za Google Ads, Google Business profil i izradu sajta.',
+  title: { absolute: 'Kontakt: Duck Family Team, Sremčica, Beograd' },
+  description: OPIS,
   keywords: ['Google Ads agencija kontakt', 'Duck Family Team kontakt', 'zakazivanje konsultacije'],
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/kontakt',
   },
   openGraph: {
-    title: 'Kontakt | Duck Family Team',
-    description: 'Zakažite besplatnu konsultaciju, telefon, email i kontakt forma.',
+    title: 'Kontakt: Duck Family Team, Sremčica, Beograd',
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/kontakt',
     type: 'website',
   },
@@ -64,9 +67,14 @@ export default function KontaktPage() {
             <h1 className="font-display font-medium text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6 max-w-2xl text-balance">
               Zakažite <PodvucenaRec>besplatnu</PodvucenaRec> konsultaciju
             </h1>
-            <p className="text-lg text-ink-muted leading-relaxed max-w-2xl">
-              Javite se telefonom, mejlom ili preko forme. Odgovaramo u najkraćem roku.
-            </p>
+            <div className="space-y-4">
+              <p className="text-lg text-ink-muted leading-relaxed max-w-[34em] text-pretty">
+                Pozovite, pišite na mejl ili pošaljite formu. Na poruku odgovaramo u roku od 24 sata.
+              </p>
+              <p className="text-lg text-ink-muted leading-relaxed max-w-[34em] text-pretty">
+                Razgovor traje 15 minuta. Da bude koristan, recite nam čime se bavite i u kom kraju tražite klijente.
+              </p>
+            </div>
           </section>
 
           {/* ── KONTAKT INFO + FORMA ── */}
@@ -87,6 +95,9 @@ export default function KontaktPage() {
               <div>
                 <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Adresa</p>
                 <p className="text-xl font-medium">{ADRESA_PRIKAZ}</p>
+                <p className="text-ink-muted leading-relaxed mt-2 max-w-[34em] text-pretty">
+                  Dođite u radnom vremenu, i bez najave. Ako vam je lakše, dolazimo mi kod vas. Firmama van Beograda sve završavamo telefonom i mejlom.
+                </p>
               </div>
               {/* Isto radno vreme kao na Google Business profilu i u futeru. */}
               <div>

@@ -108,10 +108,10 @@ export default function ContactForm() {
     return (
       <div className="py-16 text-center space-y-4" role="status" aria-live="polite">
         <p className="font-display font-medium text-3xl text-wine-text">Poruka poslata!</p>
-        <p className="text-ink-muted text-sm">Hvala na poverenju. Javljamo se u najkraćem roku.</p>
+        <p className="text-ink-muted text-sm">Hvala na poverenju. Javljamo se u roku od 24 sata.</p>
         <p className="text-ink-muted text-sm">
           Ako vam se žuri, pozovite{' '}
-          <a href={`tel:${TELEFON}`} className="text-wine-text hover:text-ink-text transition">
+          <a href={`tel:${TELEFON}`} className="whitespace-nowrap text-wine-text hover:text-ink-text transition">
             {TELEFON_PRIKAZ}
           </a>
           .

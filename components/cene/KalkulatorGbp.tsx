@@ -33,6 +33,7 @@ export default function KalkulatorGbp() {
           opis={gbpPostavkaOpis}
           cena={gbpPostavkaCena}
           ucestalost="jednokratno"
+          cenaIspod
           ukljucen={postavka}
           onChange={setPostavka}
         />
@@ -40,8 +41,12 @@ export default function KalkulatorGbp() {
           <span>
             <span className="block text-ink-text">Mesečno vođenje profila</span>
             <span className="block text-sm text-ink-muted mt-1">{gbpOsnovniOpis}</span>
+            <span className="block sm:hidden font-mono text-wine-text whitespace-nowrap text-sm mt-1">
+              {formatEvra(gbpOsnovnaCena)} /mes
+            </span>
           </span>
-          <span className="font-mono text-wine-text whitespace-nowrap shrink-0">
+          {/* #92: ista veličina i ista osa kao cene pored prekidača (48 px prekidač + 16 px razmak). */}
+          <span className="hidden sm:inline sm:mr-16 font-mono text-sm text-wine-text whitespace-nowrap shrink-0">
             {formatEvra(gbpOsnovnaCena)} /mes
           </span>
         </div>
@@ -50,6 +55,7 @@ export default function KalkulatorGbp() {
           naziv={gbpDodatak.naziv}
           cena={gbpDodatak.cena}
           ucestalost="mesecno"
+          cenaIspod
           ukljucen={pojacano}
           onChange={setPojacano}
         />
@@ -69,7 +75,7 @@ export default function KalkulatorGbp() {
           </div>
         </div>
       </div>
-      <p className="text-sm text-ink-muted mt-6 max-w-[65ch]">
+      <p className="text-sm text-ink-muted mt-6 max-w-[34em] text-pretty">
         Postavljanje i verifikacija se plaćaju jednom, na početku. Mesečno vođenje je po profilu,
         pa pet poslovnica znači pet profila.
       </p>

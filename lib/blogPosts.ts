@@ -109,7 +109,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       'Otkrijte 7 najčešćih grešaka koje prave početnici i kako da podesite Smart Bidding da radi za vaš profit.',
     date: '2026-04-01',
-    readTime: '10 min',
+    readTime: '6 min',
   },
   {
     slug: 'seo-2026',

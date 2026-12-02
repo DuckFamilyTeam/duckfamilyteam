@@ -4,21 +4,32 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import FaqAccordion from '@/components/FaqAccordion'
 import CenaKalkulator from '@/components/cene/CenaKalkulator'
-import { adsVodjenjeCena } from '@/lib/cenaPodaci'
+import { adsVodjenjeCena, gbpOsnovnaCena, paketSveNaJednomMestu, sajtCenaMax, sajtCenaMin } from '@/lib/cenaPodaci'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
 
+// P4-8 (2026-12-02): tekst po odobrenom nacrtu iz tekstovi.md (N-055). Iznosi se čitaju iz
+// lib/cenaPodaci.ts.
+const OPIS = `Cenovnik: vođenje Google Ads-a ${adsVodjenjeCena} evra mesečno, Google profila ${gbpOsnovnaCena} evra, izrada sajta od ${sajtCenaMin} do ${sajtCenaMax} evra. Izračunajte cenu za svoju firmu u kalkulatoru.`
+
+// Tri linka stoje zajedno, a ne po jedan u svakom tabu: u HTML-u je samo otvoreni tab,
+// pa bi pretraživač video samo jedan.
+const tekstoviOCenama = [
+  { href: '/blog/koliko-kosta-izrada-sajta', naziv: 'Izrada sajta: šta ulazi u cenu' },
+  { href: '/blog/koliko-kosta-google-ads', naziv: 'Google Ads: budžet za klikove i naša naknada' },
+  { href: '/blog/cena-vodjenja-google-business-profila', naziv: 'Google profil: postavka i mesečno vođenje' },
+]
+
 export const metadata: Metadata = {
-  title: 'Kalkulator cena',
-  description:
-    'Izračunajte cenu za izradu sajta, Google Ads vođenje i Google Business profil na osnovu vašeg tipa biznisa i potreba. Pun, transparentan cenovnik.',
+  title: 'Cenovnik i kalkulator cena',
+  description: OPIS,
   keywords: ['kalkulator cena sajta', 'cena izrade sajta', 'Google Ads kampanje cena', 'cena vođenja Google Business profila', 'Duck Family Team'],
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/cene',
   },
   openGraph: {
-    title: 'Kalkulator cena | Duck Family Team',
-    description: 'Izračunajte cenu za izradu sajta, Google Ads i Google Business profil, prilagođeno vašem biznisu.',
+    title: 'Cenovnik i kalkulator cena | Duck Family Team',
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/cene',
     type: 'website',
   },
@@ -30,10 +41,10 @@ const faqPitanja = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Šta je uključeno u mesečno vođenje Google Ads kampanja?',
+      name: 'Šta dobijam za mesečno vođenje Google Ads kampanja?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Vođenje Google Ads kampanja, ${adsVodjenjeCena} evra mesečno. U to spada svakodnevno praćenje, podešavanje ponuda i mesečni izveštaj sa konkretnim brojkama.`,
+        text: `Za ${adsVodjenjeCena} evra mesečno kampanju pratimo svakog dana, menjamo ključne i negativne reči i jednom mesečno šaljemo PDF sa potrošnjom, pozivima i cenom po klijentu.`,
       },
     },
     {
@@ -41,7 +52,7 @@ const faqPitanja = {
       name: 'Da li cena uključuje budžet za same Google oglase?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ne. Navedena cena je naša naknada za vođenje kampanje. Budžet koji ide direktno Google-u za prikazivanje oglasa je poseban i dogovara se prema vašim ciljevima.',
+        text: 'Ne. Klikove plaćate direktno Google-⁠u, a dnevni budžet određujete vi. Iznos u kalkulatoru je samo naš rad.',
       },
     },
     {
@@ -49,7 +60,7 @@ const faqPitanja = {
       name: 'Šta ako mi treba samo jedna usluga, ne sve zajedno?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Svaka usluga, Google Ads, Google Business profil i izrada sajta, naplaćuje se pojedinačno. Izaberite odgovarajući tab u kalkulatoru. Paket „Sve na jednom mestu“ je opcija za one koji žele kompletno vođenje na jednom mestu.',
+        text: `Uzmite samo nju. Svaka se naplaćuje posebno i ima svoj deo u kalkulatoru. Paket od ${paketSveNaJednomMestu.cena} evra mesečno ima smisla ako vam trebaju sve tri: vođenje oglasa, vođenje profila i održavanje sajta.`,
       },
     },
     {
@@ -57,7 +68,7 @@ const faqPitanja = {
       name: 'Da li su cene iz kalkulatora fiksne?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Cena za izradu sajta zavisi od tipa biznisa, izabranih dodataka i roka, i kalkulator je prikazuje kao jedan iznos. Google Ads i Google Business profil su fiksne, standardne cene.',
+        text: 'Za Google Ads i Google Business profil jesu. Cena sajta zavisi od tipa biznisa, dodataka i roka, a kalkulator ih sabere u jedan iznos. Ako vaš biznis nije na listi, cenu dogovaramo posebno.',
       },
     },
   ],
@@ -80,20 +91,43 @@ export default function CenePage() {
           {/* ── HERO ── */}
           <section className="mb-16">
             <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">
-              Kalkulator cena
+              Cene u evrima
             </div>
             <h1 className="font-display font-medium text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6 max-w-3xl text-balance">
-              Koliko <PodvucenaRec>košta</PodvucenaRec> Google Ads, GBP i izrada sajta
+              Cenovnik <span className="whitespace-nowrap">i <PodvucenaRec>kalkulator</PodvucenaRec></span> za vašu firmu
             </h1>
-            <p className="text-lg text-ink-muted leading-relaxed max-w-2xl">
-              Izaberite uslugu, tip biznisa i dodatke. Cena se računa odmah, bez skrivenih troškova.
+            <p className="text-lg text-ink-muted leading-relaxed max-w-[34em] text-pretty">
+              Izaberite uslugu i uključite ono što vam treba. Ukupan iznos se menja odmah, pre nego što nam se javite.
             </p>
           </section>
 
           {/* ── KALKULATOR ── */}
           <section className="mb-16">
             <CenaKalkulator />
-            <p className="text-sm text-ink-muted mt-6">Sve prikazane cene su konačne.</p>
+            <p className="text-sm text-ink-muted mt-6 max-w-[34em] text-pretty">
+              Cene su konačne za naš rad. Budžet za oglase, hosting i domen plaćate vi, odvojeno.
+            </p>
+          </section>
+
+          {/* ── TEKSTOVI O CENAMA ── */}
+          <section className="mb-16">
+            <PotezRazdelnik className="mb-4" />
+            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-4 text-balance">
+              Šta stoji iza ovih cena
+            </h2>
+            <p className="text-lg text-ink-muted leading-relaxed mb-6 max-w-[34em] text-pretty">
+              Za svaku uslugu smo posebno opisali šta plaćate i šta u cenu ne ulazi.
+            </p>
+            <ul className="border-t border-ink-border">
+              {tekstoviOCenama.map((t) => (
+                <li key={t.href} className="border-b border-ink-border">
+                  <Link href={t.href} className="flex items-center justify-between gap-4 min-h-[44px] py-4 text-wine-text hover:text-ink-text font-medium transition-colors">
+                    <span className="text-pretty">{t.naziv}</span>
+                    <span aria-hidden="true" className="shrink-0">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* ── FAQ ── */}

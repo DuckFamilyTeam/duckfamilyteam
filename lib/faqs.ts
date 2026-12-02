@@ -28,7 +28,7 @@ export const homeFaqs: Faq[] = [
   {
     question: 'Koliko košta vaša usluga?',
     answer:
-      `Vođenje Google Ads kampanja je ${adsVodjenjeCena} evra mesečno. Google Business profil je ${gbpPostavkaCena} evra jednokratno za postavljanje i verifikaciju, pa ${gbpOsnovnaCena} evra mesečno za vođenje. Izrada sajta ide od ${sajtCenaMin} do ${sajtCenaMax} evra osnovne cene po tipu biznisa, uz dodatke po potrebi (rezervacije, blog, dvojezičnost, SEO paket i slično). Tačan iznos za vaš slučaj daje kalkulator na stranici Cene, a besplatna konsultacija ne obavezuje ni na šta.`,
+      `Vođenje Google Ads kampanja je ${adsVodjenjeCena} evra mesečno. Google Business profil je ${gbpPostavkaCena} evra jednokratno za postavljanje i verifikaciju, pa ${gbpOsnovnaCena} evra mesečno za vođenje. Izrada sajta ide od ${sajtCenaMin} do ${sajtCenaMax} evra osnovne cene po tipu biznisa, uz dodatke po potrebi (rezervacije, blog, dvojezičnost, SEO paket i slično). Tačan iznos za vaš slučaj daje kalkulator na stranici Cene, a besplatna konsultacija ne obavezuje ni na šta.`,
   },
   {
     question: 'Radite li sa manjim biznisima?',

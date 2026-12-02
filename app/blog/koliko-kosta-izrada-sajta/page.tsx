@@ -9,8 +9,6 @@ import {
   dodaciSajt,
   formatEvra,
   mesecnoOdrzavanje,
-  napomenaODomenu,
-  napomenaOHostingu,
   rokovi,
   sajtCenaMax,
   sajtCenaMin,
@@ -118,15 +116,15 @@ const breadcrumbSchema = {
 const faqs: { q: string; a: string }[] = [
   {
     q: 'Koliko košta izrada sajta za malu firmu?',
-    a: `Kod nas osnovna cena zavisi od delatnosti i ide od ${sajtCenaMin} do ${sajtCenaMax} evra, jednokratno. Na to idu samo dodaci koje izaberete, na primer rezervacioni sistem ili tekstovi koje pišemo mi. Tačan iznos za vaš slučaj izračunava kalkulator na stranici Cene.`,
+    a: `Kod nas osnovna cena zavisi od delatnosti i ide od ${sajtCenaMin} do ${sajtCenaMax} evra, jednokratno. Na to idu samo dodaci koje izaberete, na primer rezervacioni sistem ili tekstovi koje pišemo mi. Tačan iznos za vaš slučaj izračunava kalkulator na stranici Cene.`,
   },
   {
     q: 'Koliko traje izrada sajta?',
-    a: `Uobičajen rok je 14 dana i uračunat je u osnovnu cenu. Izrada za 7 dana ide uz doplatu od ${doplataRoka('7dana')} odsto, a za 3 dana uz doplatu od ${doplataRoka('3dana')} odsto. Najčešće kašnjenje ne dolazi od izrade, nego od tekstova i fotografija koji kasne.`,
+    a: `Uobičajen rok je 14 dana i uračunat je u osnovnu cenu. Izrada za 7 dana ide uz doplatu od ${doplataRoka('7dana')} odsto, a za 3 dana uz doplatu od ${doplataRoka('3dana')} odsto. Najčešće kašnjenje ne dolazi od izrade, nego od tekstova i fotografija koji kasne.`,
   },
   {
     q: 'Da li je domen uključen u cenu sajta?',
-    a: 'Domen se plaća posebno, jer se plaća godišnje i registruje se na vas. Mi ga kupujemo u vaše ime, po ceni koja je aktuelna u tom trenutku, a osmišljavanje imena i povezivanje sa sajtom ne naplaćujemo.',
+    a: 'Nije. Domen se plaća godišnje, a kupujete ga i plaćate vi, na svoje ime. Osmišljavanje imena i povezivanje sa sajtom ne naplaćujemo.',
   },
   {
     q: 'Koliko košta održavanje sajta mesečno?',
@@ -163,12 +161,12 @@ export default function KolikoKostaIzradaSajtaPage() {
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
               Web Development
             </span>
-            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2">
-              Koliko košta izrada sajta u Srbiji, i šta ulazi u cenu
+            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
+              Koliko košta izrada sajta u Srbiji, i šta ulazi u cenu
             </h1>
             <Potpis className="mx-auto -mt-1 mb-8" />
-            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
-              Dve ponude za „isti sajt“ mogu da se razlikuju nekoliko puta, i obe mogu biti poštene. Razlika je u tome šta je ušlo u cenu, a šta stiže kasnije.
+            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed text-pretty">
+              Dve ponude za „isti sajt“ mogu da se razlikuju nekoliko puta, i obe mogu biti poštene. Razlika je u tome šta je ušlo u cenu, a šta stiže kasnije.
             </p>
             {/* Autor u svom redu ispod 640 px, pa datum i vreme čitanja zajedno u jednom.
                 Ranije je razdelnik „·" završavao ili počinjao red na telefonu
@@ -194,20 +192,23 @@ export default function KolikoKostaIzradaSajtaPage() {
 
           {/* Content */}
           <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
-            <p className="leading-relaxed">
+            {/* #97: uvod u jednoj grupi, razmak kao među ostalim pasusima. */}
+            <div className="space-y-4 md:space-y-6">
+            <p className="leading-relaxed max-w-[32em] text-pretty">
               Na pitanje{' '}
               <em className="text-ink-text not-italic font-medium">„Koliko košta sajt?“</em>{' '}
               svaka agencija može da odgovori jednim brojem. Problem je što taj broj ne znači isto kod dve agencije. Kod jedne su unutra tekstovi, fotografije i prva godina hostinga. Kod druge je to samo kod, a sve ostalo stiže kao poseban račun.
             </p>
-            <p className="leading-relaxed">
+            <p className="leading-relaxed max-w-[32em] text-pretty">
               Zato ovaj tekst ne daje „prosečnu cenu sajta u Srbiji“. Daje naše cene, bez zaokruživanja, i spisak stvari koje treba da pitate bilo koga od koga tražite ponudu, uključujući nas.
             </p>
+            </div>
 
             <div className="space-y-4 md:space-y-6">
               <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
                 Četiri troška koja se zovu istim imenom
               </h2>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed max-w-[32em] text-pretty">
                 Kad neko kaže „sajt me je koštao 500 evra“, to može da bude samo izrada, a može da bude i izrada sa prvom godinom svega ostalog. Pre poređenja ponuda, razdvojite ove četiri stavke.
               </p>
               <div className="space-y-4">
@@ -237,13 +238,13 @@ export default function KolikoKostaIzradaSajtaPage() {
                     <div className="font-display text-3xl text-ink-border-strong select-none shrink-0 w-8 text-right">{item.n}</div>
                     <div>
                       <div className="font-medium text-ink-text mb-1">{item.t}</div>
-                      <p className="text-ink-muted text-sm leading-relaxed m-0">{item.d}</p>
+                      <p className="text-ink-muted text-base md:text-lg leading-relaxed m-0 max-w-[34em] text-pretty">{item.d}</p>
                     </div>
                   </div>
                 ))}
               </div>
               <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
+                <p className="text-ink-text m-0 max-w-[32em] text-pretty">
                   <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
                     Praktično
                   </strong>
@@ -256,15 +257,15 @@ export default function KolikoKostaIzradaSajtaPage() {
               <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
                 Šta pomera cenu izrade
               </h2>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed max-w-[32em] text-pretty">
                 Sama izrada nije jedna cifra ni kod nas. Pomeraju je četiri stvari, ovim redom po težini.
               </p>
-              <ul className="space-y-3 pl-6 list-none">
+              <ul className="space-y-3 pl-6 list-none max-w-[32em] text-pretty">
                 {[
                   { e: 'Delatnost', d: 'Sajt za kafić i sajt za privatnu kliniku nisu isti posao. Klinika ima više usluga, više stranica, više pitanja koja pacijent postavlja pre nego što zakaže. Zato osnovnu cenu računamo po vrsti biznisa, a svaka stranica preko toga se naplaćuje posebno.' },
                   { e: 'Funkcije', d: 'Rezervacije, dva jezika, blog koji sami uređujete. Svaka od njih je dodatni posao koji ostaje na sajtu i posle predaje, pa se plaća posebno.' },
                   { e: 'Ko donosi sadržaj', d: 'Ako tekstove i fotografije imate, izrada ide brže i jeftinije. Ako ih pišemo i obezbeđujemo mi, to je posebna stavka, i iskreno, često najvrednija.' },
-                  { e: 'Rok', d: 'Uobičajen rok je 14 dana. Kraći rok znači da se vaš sajt radi pre drugih, i to se doplaćuje.' },
+                  { e: 'Rok', d: 'Uobičajen rok je 14 dana. Kraći rok znači da se vaš sajt radi pre drugih, i to se doplaćuje.' },
                 ].map((item) => (
                   <li key={item.e} className="flex items-start gap-3">
                     <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1">✓</span>
@@ -278,9 +279,9 @@ export default function KolikoKostaIzradaSajtaPage() {
               <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
                 Naše cene, bez zaokruživanja
               </h2>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed max-w-[32em] text-pretty">
                 Osnovna cena izrade kod nas ide od{' '}
-                <strong className="text-ink-text font-medium">{sajtCenaMin} do {sajtCenaMax} evra</strong>, jednokratno, zavisno od delatnosti. Nekoliko primera iz cenovnika:
+                <strong className="text-ink-text font-medium">{sajtCenaMin} do {sajtCenaMax} evra</strong>, jednokratno, zavisno od delatnosti. Nekoliko primera iz cenovnika:
               </p>
               <div className="border border-ink-border rounded-xl overflow-hidden">
                 {primeriTipova.map((t) => (
@@ -290,31 +291,34 @@ export default function KolikoKostaIzradaSajtaPage() {
                   </div>
                 ))}
               </div>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed max-w-[32em] text-pretty">
                 U osnovnu cenu ulaze dizajn, izrada, prilagođavanje telefonu, osnovna podešavanja za Google (naslovi, opisi, mapa sajta, strukturirani podaci), merenje posete i dve runde izmena. Dodaci se biraju po potrebi:
               </p>
-              <div className="grid sm:grid-cols-2 gap-3">
+              {/* #98: isti redovi kao „Naše cene" iznad; 11 stavki u dve kolone ostavljalo je rupu. */}
+              <div className="border border-ink-border rounded-xl overflow-hidden">
                 {dodaciSajt.map((d) => (
-                  <div key={d.id} className="flex justify-between gap-3 bg-ink-bg rounded-xl px-4 py-3 text-sm md:text-base">
-                    <span className="text-ink-text">{d.naziv}</span>
-                    <span className="font-mono text-ink-muted whitespace-nowrap">
-                      {formatEvra(d.cena)}{d.jedinica ? ' po ' + d.jedinica : ''}
+                  <div key={d.id} className="flex justify-between gap-4 px-4 py-3 md:px-6 odd:bg-ink-bg even:bg-ink-surface text-base">
+                    {/* #102: „po stranici" ide ispod naziva, da iznos ostane u osi i naziv ima mesta. */}
+                    <span>
+                      <span className="block text-ink-text">{d.naziv.replace(/\(.*\)/, (z) => z.replace(/ /g, ' '))}</span>
+                      {d.jedinica && <span className="block text-sm text-ink-muted">po {d.jedinica}</span>}
                     </span>
+                    <span className="font-mono text-ink-muted whitespace-nowrap">{formatEvra(d.cena)}</span>
                   </div>
                 ))}
               </div>
               <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-ink-border rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
+                <p className="text-ink-text m-0 max-w-[32em] text-pretty">
                   <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-2">
                     Računica u jednom redu
                   </strong>
-                  Frizerski salon sa rezervacijama i tekstovima koje pišemo mi: {primerBaza} + {primerRezervacije} + {primerTekstovi} ={' '}
-                  {formatEvra(primerUkupno)} jednokratno, u roku od 14 dana. Isti sajt za 7 dana: {formatEvra(primerUkupno7)}.
+                  Frizerski salon sa rezervacijama i tekstovima koje pišemo mi: {' '}
+                  <span className="whitespace-nowrap">{primerBaza} + {primerRezervacije} + {primerTekstovi} = {formatEvra(primerUkupno)}</span> jednokratno, u roku od 14 dana. Isti sajt za 7 dana: {formatEvra(primerUkupno7)}.
                 </p>
               </div>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed max-w-[32em] text-pretty">
                 Posle izrade ide{' '}
-                <strong className="text-ink-text font-medium">{mesecnoOdrzavanje} evra mesečno za održavanje</strong>, sa do tri izmene mesečno. Hosting i domen su odvojene stavke i plaćate ih vi. {napomenaOHostingu} {napomenaODomenu}
+                <strong className="text-ink-text font-medium">{mesecnoOdrzavanje} evra mesečno za održavanje</strong>, sa do tri izmene mesečno. Domen i hosting nisu u toj ceni, oba plaćate vi.
               </p>
             </div>
 
@@ -322,13 +326,13 @@ export default function KolikoKostaIzradaSajtaPage() {
               <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
                 Šablon, WordPress ili sajt pisan u kodu
               </h2>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed max-w-[32em] text-pretty">
                 Ovo je drugi veliki razlog zašto se ponude razlikuju. Sajt sklopljen iz gotovog šablona je najjeftiniji za izradu. WordPress je najrašireniji sistem za sajtove i ima smisla kad vi sami svakodnevno menjate mnogo sadržaja, ali dolazi sa dodacima koje neko mora redovno da ažurira, inače postaju sigurnosni rizik.
               </p>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed max-w-[32em] text-pretty">
                 Mi pravimo sajtove u Next.js-u i Astro-u. Stranice se generišu unapred, pa se učitavaju brzo i po pravilu nemaju bazu podataka ni dodatke koje treba stalno krpiti. Google navodi da njegovi sistemi rangiranja nagrađuju stranice sa dobrim iskustvom korišćenja, uključujući brzinu učitavanja, ali i da{' '}
                 <strong className="text-ink-text font-medium">relevantan sadržaj ostaje važniji od brzine</strong>. Brz sajt sa praznim tekstom neće rangirati. Detaljnije poređenje je u tekstu{' '}
-                <Link href="/blog/astro-sajtovi" className="text-wine-text hover:text-ink-text font-medium">Astro sajtovi: kada su najbolji izbor, a kada nisu</Link>.
+                <Link href="/blog/astro-sajtovi" className="text-wine-text hover:text-ink-text underline decoration-wine-text underline-offset-4 transition-colors">Astro sajtovi: kada su najbolji izbor, a kada nisu</Link>.
               </p>
             </div>
 
@@ -336,13 +340,13 @@ export default function KolikoKostaIzradaSajtaPage() {
               <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
                 Šest pitanja pre nego što potpišete ponudu
               </h2>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed max-w-[32em] text-pretty">
                 Ova pitanja važe za svaku agenciju i svakog frilensera. Ako na neko ne dobijete jasan odgovor, to je odgovor.
               </p>
               <div className="space-y-4">
                 {[
                   { n: '1', t: 'Na koga je registrovan domen?', d: 'Na vas, ne na agenciju. Domen registrovan na tuđe ime znači da bez njihove saglasnosti ne možete da promenite izvođača, a ponekad ni da zadržite adresu.' },
-                  { n: '2', t: 'Ko ima pristup hostingu i kodu?', d: 'Pitajte šta dobijate ako se rastanete: pristupe, fajlove, izvoz sadržaja. Odgovor „to ostaje kod nas“ treba znati pre potpisa, ne posle.' },
+                  { n: '2', t: 'Ko ima pristup hostingu i kodu?', d: 'Pitajte šta dobijate ako se rastanete: pristupe, fajlove, izvoz sadržaja. Odgovor „to ostaje kod nas“ treba znati pre potpisa, ne posle.' },
                   { n: '3', t: 'Koliko košta druga godina?', d: 'Prva godina hostinga je često uključena ili snižena. Pitajte koliko sajt košta godišnje kad popust istekne.' },
                   { n: '4', t: 'Koliko rundi izmena je uključeno?', d: 'Bez broja, izmene postaju predmet pregovora na kraju projekta, baš kad vam sajt najviše treba.' },
                   { n: '5', t: 'Ko piše tekstove i odakle su fotografije?', d: 'Ako ih donosite vi, pitajte do kada. Ako ih obezbeđuje agencija, pitajte da li su fotografije sa licencom za komercijalnu upotrebu.' },
@@ -352,7 +356,7 @@ export default function KolikoKostaIzradaSajtaPage() {
                     <div className="font-display text-3xl text-ink-border-strong select-none shrink-0 w-8 text-right">{item.n}</div>
                     <div>
                       <div className="font-medium text-ink-text mb-1">{item.t}</div>
-                      <p className="text-ink-muted text-sm leading-relaxed m-0">{item.d}</p>
+                      <p className="text-ink-muted text-base md:text-lg leading-relaxed m-0 max-w-[34em] text-pretty">{item.d}</p>
                     </div>
                   </div>
                 ))}
@@ -363,9 +367,9 @@ export default function KolikoKostaIzradaSajtaPage() {
               <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
                 Kad vam sajt još ne treba
               </h2>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed max-w-[32em] text-pretty">
                 Ovo pišemo iako pravimo sajtove. Lokalnu uslugu, frizera, majstora ili vulkanizera, kupac često prvi put vidi na Google mapi, pre nego što otvori ijedan sajt. Ako budžet stiže samo za jednu stvar, krenite od besplatnog{' '}
-                <Link href="/blog/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Google Business profila</Link>{' '}
+                <Link href="/blog/google-business-profil" className="text-wine-text hover:text-ink-text underline decoration-wine-text underline-offset-4 transition-colors">Google Business profila</Link>{' '}
                 i uredite ga kako treba. Sajt ima smisla kad imate šta da kažete više nego što staje u profil: cenovnik, usluge, primere rada, odgovore na pitanja koja vam stalno postavljaju.
               </p>
             </div>
@@ -374,12 +378,12 @@ export default function KolikoKostaIzradaSajtaPage() {
               <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
                 Kratak rezime
               </h2>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed max-w-[32em] text-pretty">
                 Cenu sajta razložite na izradu, domen, hosting, održavanje i sadržaj, i tražite iznos za prvu i za svaku sledeću godinu. Izradu najviše pomeraju delatnost, funkcije, sadržaj i rok.
               </p>
-              <p className="leading-relaxed">
-                Kod nas izrada košta od {sajtCenaMin} do {sajtCenaMax} evra plus izabrani dodaci, a održavanje {mesecnoOdrzavanje} evra mesečno. Hosting plaćate direktno provajderu, a domen je vaš i registruje se na vas. Tačan iznos za vaš slučaj izbacuje{' '}
-                <Link href="/cene" className="text-wine-text hover:text-ink-text font-medium">kalkulator cena</Link>, za minut.
+              <p className="leading-relaxed max-w-[32em] text-pretty">
+                Kod nas izrada košta od {sajtCenaMin} do {sajtCenaMax} evra plus izabrani dodaci, a održavanje {mesecnoOdrzavanje} evra mesečno. Hosting plaćate direktno provajderu, a domen je vaš i registruje se na vas. Tačan iznos za vaš slučaj izbacuje{' '}
+                <Link href="/cene" className="text-wine-text hover:text-ink-text underline decoration-wine-text underline-offset-4 transition-colors">kalkulator cena</Link>, za minut.
               </p>
             </div>
 
@@ -391,7 +395,7 @@ export default function KolikoKostaIzradaSajtaPage() {
                 {faqs.map((f) => (
                   <div key={f.q} className="bg-ink-bg rounded-xl p-5 md:p-6">
                     <h3 className="font-medium text-ink-text mb-2">{f.q}</h3>
-                    <p className="text-ink-muted text-base leading-relaxed m-0">{f.a}</p>
+                    <p className="text-ink-muted text-base leading-relaxed m-0 max-w-[34em] text-pretty">{f.a}</p>
                   </div>
                 ))}
               </div>
@@ -433,8 +437,8 @@ export default function KolikoKostaIzradaSajtaPage() {
               <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight">
                 Da izračunamo vaš sajt?
               </h3>
-              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl">
-                Recite nam čime se bavite i šta sajt treba da radi. Dobijate tačnu cenu razloženu na sve četiri stavke, sa iznosom za prvu i za svaku sledeću godinu.
+              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl max-w-[28em] mx-auto text-pretty">
+                Recite nam čime se bavite i šta sajt treba da radi. Dobijate tačnu cenu razloženu na sve četiri stavke, sa iznosom za prvu i za svaku sledeću godinu.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Link

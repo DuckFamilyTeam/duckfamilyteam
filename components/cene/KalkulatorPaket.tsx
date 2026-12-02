@@ -27,21 +27,21 @@ export default function KalkulatorPaket() {
       </div>
 
       <div className="border border-ink-border rounded-2xl overflow-hidden mb-8">
-        <div className="flex justify-between p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg">
+        <div className="flex justify-between gap-4 p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg">
           <span className="text-ink-text">Google Ads, mesečno vođenje</span>
-          <span className="font-mono text-ink-muted">{formatEvra(adsVodjenje)}</span>
+          <span className="font-mono text-ink-muted whitespace-nowrap shrink-0">{formatEvra(adsVodjenje)}</span>
         </div>
-        <div className="flex justify-between p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg">
+        <div className="flex justify-between gap-4 p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg">
           <span className="text-ink-text">Google Business profil, mesečno vođenje</span>
-          <span className="font-mono text-ink-muted">{formatEvra(gbpOsnovnaCena)}</span>
+          <span className="font-mono text-ink-muted whitespace-nowrap shrink-0">{formatEvra(gbpOsnovnaCena)}</span>
         </div>
-        <div className="flex justify-between p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg">
+        <div className="flex justify-between gap-4 p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg">
           <span className="text-ink-text">Održavanje sajta</span>
-          <span className="font-mono text-ink-muted">{formatEvra(mesecnoOdrzavanje)}</span>
+          <span className="font-mono text-ink-muted whitespace-nowrap shrink-0">{formatEvra(mesecnoOdrzavanje)}</span>
         </div>
-        <div className="flex justify-between p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg font-medium">
+        <div className="flex justify-between gap-4 p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg font-medium">
           <span className="text-ink-text">Pojedinačno ukupno</span>
-          <span className="font-mono text-ink-text">{formatEvra(pojedinacno)}</span>
+          <span className="font-mono text-ink-text whitespace-nowrap shrink-0">{formatEvra(pojedinacno)}</span>
         </div>
       </div>
 

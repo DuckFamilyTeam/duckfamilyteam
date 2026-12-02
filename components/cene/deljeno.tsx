@@ -17,12 +17,15 @@ export function Prekidac({
   ucestalost = 'jednokratno',
   ukljucen,
   onChange,
+  cenaIspod = false,
 }: {
   id: string
   naziv: string
   opis?: string
   cena: number
   ucestalost?: 'jednokratno' | 'mesecno'
+  /** Ispod `sm` cena stoji ispod naziva, da dug naziv ne ostane u uskoj koloni (#91). */
+  cenaIspod?: boolean
   ukljucen: boolean
   onChange: (vrednost: boolean) => void
 }) {
@@ -34,9 +37,14 @@ export function Prekidac({
       <span>
         <span className="block text-ink-text">{naziv}</span>
         {opis && <span className="block text-sm text-ink-muted mt-1">{opis}</span>}
+        {cenaIspod && (
+          <span className="block sm:hidden font-mono text-wine-text whitespace-nowrap text-sm mt-1">
+            +{cena.toLocaleString('sr-RS')} € {ucestalost === 'mesecno' && '/mes'}
+          </span>
+        )}
       </span>
       <span className="flex items-center gap-4 shrink-0">
-        <span className="font-mono text-wine-text whitespace-nowrap text-sm">
+        <span className={`font-mono text-wine-text whitespace-nowrap text-sm ${cenaIspod ? 'hidden sm:inline' : ''}`}>
           +{cena.toLocaleString('sr-RS')} € {ucestalost === 'mesecno' && '/mes'}
         </span>
         {/* Fokus je na skrivenom (`sr-only`) inputu od 1x1 px, pa se okvir crta oko

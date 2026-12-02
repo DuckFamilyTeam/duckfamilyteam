@@ -172,7 +172,7 @@ export default function Footer({
         </div>
 
         {/* Right: Contact form */}
-          <div className="bg-ink-surface border border-ink-border p-8 md:p-14 rounded-[2rem] relative mt-8 lg:mt-0">
+          <div className="bg-ink-surface border border-ink-border p-8 md:p-14 rounded-2xl relative mt-8 lg:mt-0">
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-wine text-ink-text px-6 py-2 rounded-full text-[10px] font-mono uppercase tracking-widest whitespace-nowrap">
               Ostavi poruku
             </div>
@@ -186,7 +186,7 @@ export default function Footer({
           leva ivica skakala u odnosu na sadržaj na nekim stranicama
           (vizuelna provera krug 7 ispravka 2, krug 8 regresija). */}
       <div
-        className={`${containerClassName} mx-auto rounded-[1.5rem] overflow-hidden border border-ink-border ${
+        className={`${containerClassName} mx-auto rounded-2xl overflow-hidden border border-ink-border ${
           prikaziFormu ? 'mt-16' : ''
         }`}
       >
