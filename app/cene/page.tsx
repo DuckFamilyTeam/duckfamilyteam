@@ -147,8 +147,8 @@ export default function CenePage() {
         </div>
       </main>
       <Footer
-        ctaHeading="Nije sigurno šta vam treba?"
-        ctaDescription="Besplatna konsultacija, pregledamo vaš biznis i predlažemo tačno ono što vam treba, ništa više."
+        ctaHeading="Niste sigurni šta vam treba?"
+        ctaDescription="Recite nam čime se bavite, pa ćemo reći koja vam usluga treba, a koju možete da preskočite."
       />
     </>
   )

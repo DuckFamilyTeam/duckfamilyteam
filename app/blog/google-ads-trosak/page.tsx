@@ -337,7 +337,7 @@ export default function GoogleAdsTrosakPage() {
             <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2">
               <li><Link href="/usluge/google-ads" className="text-wine-text hover:text-ink-text font-medium">Google Ads agencija, naša usluga →</Link></li>
-              <li><Link href="/blog/google-ads-servis-bele-tehnike-pogresne-pretrage" className="text-wine-text hover:text-ink-text font-medium">Kampanja koja je radila, pa počela da troši novac na pogrešne pozive →</Link></li>
+              <li><Link href="/blog/google-ads-servis-bele-tehnike-pogresne-pretrage" className="text-wine-text hover:text-ink-text font-medium">Google Ads za servis bele tehnike: pogrešni pozivi →</Link></li>
               <li><Link href="/blog/ga4-vodic" className="text-wine-text hover:text-ink-text font-medium">GA4 vodič za preduzetnike →</Link></li>
             </ul>
           </div>

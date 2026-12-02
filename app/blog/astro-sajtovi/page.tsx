@@ -507,7 +507,7 @@ export default function AstroSajtoviPage() {
             <ul className="space-y-2">
               <li><Link href="/usluge/izrada-sajtova" className="text-wine-text hover:text-ink-text font-medium">Izrada sajtova u Beogradu, naša usluga →</Link></li>
               <li><Link href="/blog/seo-2026" className="text-wine-text hover:text-ink-text font-medium">SEO u 2026: šta Google kaže da radi, a šta ne →</Link></li>
-              <li><Link href="/blog/google-ads-trosak" className="text-wine-text hover:text-ink-text font-medium">Zašto Google Ads troše novac bez konverzija? →</Link></li>
+              <li><Link href="/blog/google-ads-trosak" className="text-wine-text hover:text-ink-text font-medium">Zašto Google Ads troši novac bez konverzija →</Link></li>
             </ul>
           </div>
 

@@ -15,7 +15,8 @@ type Status = 'idle' | 'sending' | 'success' | 'error'
 const fieldClass =
   'w-full p-4 md:p-5 bg-ink-bg border border-ink-border-strong rounded-xl outline-none focus:ring-2 focus:ring-wine-text focus:border-wine-text aria-[invalid=true]:border-wine-text aria-[invalid=true]:border-2 text-ink-text placeholder:text-ink-muted text-base md:text-sm transition-colors'
 
-const labelClass = 'block font-mono text-[11px] uppercase tracking-widest text-ink-muted mb-2'
+// #117: oznaka bliža svom polju nego prethodnom (unutra najviše pola razmaka oko polja, mereno po slovima).
+const labelClass = 'block font-mono text-[11px] uppercase tracking-widest text-ink-muted mb-1'
 
 export default function ContactForm() {
   // Id-jevi su ranije bili hardkodovani (id('ime'), id('telefon')…).
@@ -121,8 +122,8 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="relative space-y-4 md:space-y-6">
-      <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+    <form onSubmit={handleSubmit} noValidate className="relative space-y-5 md:space-y-6">
+      <div className="grid md:grid-cols-2 gap-5 md:gap-6">
         <div>
           <label htmlFor={id('ime')} className={labelClass}>
             Ime i prezime
@@ -242,7 +243,8 @@ export default function ContactForm() {
         </Link>
         . Podatke koristimo isključivo da vam odgovorimo na upit.
       </p>
-      <p role="alert" aria-live="assertive" className="text-wine-text text-sm font-medium text-center">
+      {/* #104: prazan pasus ne sme da dodaje razmak na dnu kartice; element ostaje zbog čitača ekrana. */}
+      <p role="alert" aria-live="assertive" className="empty:!mt-0 text-wine-text text-sm font-medium text-center">
         {formError}
       </p>
     </form>

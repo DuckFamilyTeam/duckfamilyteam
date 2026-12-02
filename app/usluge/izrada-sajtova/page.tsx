@@ -321,7 +321,7 @@ export default function IzradaSajtovaPage() {
       </main>
       <Footer
         ctaHeading="Pokrenite novi sajt"
-        ctaDescription="Besplatna konsultacija, razgovaramo o vašim potrebama i predlažemo tačan obim posla."
+        ctaDescription="Recite nam čime se bavite i do kada vam sajt treba, pa dobijate obim posla i cenu."
       />
     </>
   )

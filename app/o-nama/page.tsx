@@ -227,7 +227,7 @@ export default function ONamaPage() {
       </main>
       <Footer
         ctaHeading="Upoznajmo se"
-        ctaDescription="Besplatna konsultacija, bez obaveze."
+        ctaDescription="Razgovor traje 15 minuta, telefonom ili kod nas u Sremčici."
       />
     </>
   )

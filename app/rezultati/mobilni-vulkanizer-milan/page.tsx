@@ -237,7 +237,7 @@ export default function MilanCaseStudyPage() {
       </main>
       <Footer
         ctaHeading="Želite sličan rezultat?"
-        ctaDescription="Besplatna konsultacija, pogledamo vaš biznis i kažemo iskreno šta je realno da očekujete."
+        ctaDescription="Rezultat ne obećavamo. Pogledamo vašu firmu i kažemo šta je realno da očekujete."
       />
     </>
   )

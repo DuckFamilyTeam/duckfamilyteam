@@ -342,7 +342,7 @@ export default function GoogleBusinessProfilPage() {
             <ul className="space-y-2">
               <li><Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text hover:text-ink-text font-medium">Google Business profili za firme sa više lokacija →</Link></li>
               <li><Link href="/blog/google-business-profil-za-apoteke" className="text-wine-text hover:text-ink-text font-medium">Google Business profil za apoteke →</Link></li>
-              <li><Link href="/blog/cena-vodjenja-google-business-profila" className="text-wine-text hover:text-ink-text font-medium">Cena vođenja Google Business profila u Srbiji →</Link></li>
+              <li><Link href="/blog/cena-vodjenja-google-business-profila" className="text-wine-text hover:text-ink-text font-medium">Google Business profile cena: šta plaćate mesečno →</Link></li>
               <li><Link href="/blog/seo-2026" className="text-wine-text hover:text-ink-text font-medium">SEO u 2026: šta Google kaže da radi, a šta ne →</Link></li>
             </ul>
           </div>

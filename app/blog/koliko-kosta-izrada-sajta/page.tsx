@@ -159,7 +159,7 @@ export default function KolikoKostaIzradaSajtaPage() {
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
-              Web Development
+              Izrada sajtova
             </span>
             <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
               Koliko košta izrada sajta u Srbiji, i šta ulazi u cenu
@@ -332,7 +332,7 @@ export default function KolikoKostaIzradaSajtaPage() {
               <p className="leading-relaxed max-w-[32em] text-pretty">
                 Mi pravimo sajtove u Next.js-u i Astro-u. Stranice se generišu unapred, pa se učitavaju brzo i po pravilu nemaju bazu podataka ni dodatke koje treba stalno krpiti. Google navodi da njegovi sistemi rangiranja nagrađuju stranice sa dobrim iskustvom korišćenja, uključujući brzinu učitavanja, ali i da{' '}
                 <strong className="text-ink-text font-medium">relevantan sadržaj ostaje važniji od brzine</strong>. Brz sajt sa praznim tekstom neće rangirati. Detaljnije poređenje je u tekstu{' '}
-                <Link href="/blog/astro-sajtovi" className="text-wine-text hover:text-ink-text underline decoration-wine-text underline-offset-4 transition-colors">Astro sajtovi: kada su najbolji izbor, a kada nisu</Link>.
+                <Link href="/blog/astro-sajtovi" className="text-wine-text hover:text-ink-text underline decoration-wine-text underline-offset-4 transition-colors">Astro sajt ili Next.js: kada šta izabrati?</Link>
               </p>
             </div>
 
@@ -462,8 +462,8 @@ export default function KolikoKostaIzradaSajtaPage() {
             <h3 className="font-display font-medium text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2">
               <li><Link href="/usluge/izrada-sajtova" className="text-wine-text hover:text-ink-text font-medium">Izrada sajtova, naša usluga →</Link></li>
-              <li><Link href="/blog/astro-sajtovi" className="text-wine-text hover:text-ink-text font-medium">Astro sajtovi: kada su najbolji izbor, a kada nisu →</Link></li>
-              <li><Link href="/blog/koliko-kosta-google-ads" className="text-wine-text hover:text-ink-text font-medium">Koliko košta Google Ads u Srbiji →</Link></li>
+              <li><Link href="/blog/astro-sajtovi" className="text-wine-text hover:text-ink-text font-medium">Astro sajt ili Next.js: kada šta izabrati? →</Link></li>
+              <li><Link href="/blog/koliko-kosta-google-ads" className="text-wine-text hover:text-ink-text font-medium">Google oglašavanje cena: kako se računa budžet →</Link></li>
             </ul>
           </div>
 

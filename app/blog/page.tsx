@@ -7,14 +7,18 @@ import NewsletterForm from '@/components/NewsletterForm'
 import { blogPosts } from '@/lib/blogPosts'
 import PodvucenaRec from '@/components/PodvucenaRec'
 
+// P4-9 (2026-12-02): N-048, tekst po odobrenom nacrtu iz tekstovi.md.
+const NASLOV = 'Blog o Google Ads-u, Google profilu i sajtovima'
+const OPIS =
+  'Tekstovi o Google Ads-u, Google Business profilu i izradi sajtova za male firme: cene iz našeg cenovnika, slučajevi naših klijenata i Google-ova pravila.'
+
 export const metadata: Metadata = {
-  title: 'Blog',
-  description:
-    'Ekspertski blog Duck Family Team agencije. Saveti za Google oglase, SEO optimizaciju, GA4 analitiku i Next.js sajtove koji donose pravi profit.',
+  title: { absolute: NASLOV },
+  description: OPIS,
   alternates: { canonical: 'https://www.duckfamilyteam.online/blog' },
   openGraph: {
-    title: 'Duck Family Team blog, marketing koji donosi profit',
-    description: 'Strategije iz prve ruke koje testiramo svakodnevno.',
+    title: NASLOV,
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/blog',
   },
 }
@@ -32,13 +36,13 @@ export default function BlogPage() {
           {/* ── HERO ── */}
           <section className="mb-16 max-w-2xl">
             <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">
-              Blog
+              Cene, slučajevi, pravila
             </div>
             <h1 className="font-display font-medium text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6 text-balance">
-              Marketing <PodvucenaRec>bez filtera</PodvucenaRec>
+              Blog o <PodvucenaRec>oglasima,</PodvucenaRec> Google profilu i sajtovima
             </h1>
-            <p className="text-lg text-ink-muted leading-relaxed">
-              Delimo strategije koje testiramo svakodnevno. Nema pametovanja, samo čisti podaci i saveti za veći profit.
+            <p className="text-lg text-ink-muted leading-relaxed max-w-[34em] text-pretty">
+              Pišemo o cenama, Google profilu, sajtovima i kampanjama koje troše novac bez poziva. Cene su iz našeg cenovnika, a slučajevi su naših klijenata.
             </p>
           </section>
 
@@ -76,13 +80,13 @@ export default function BlogPage() {
                     <span>{post.readTime} čitanja</span>
                   </div>
                   <h2
-                    className={`font-display font-medium mb-3 leading-snug ${
+                    className={`font-display font-medium mb-3 leading-snug text-balance ${
                       i === 0 ? 'text-2xl md:text-3xl' : 'text-xl'
                     }`}
                   >
                     {post.title}
                   </h2>
-                  <p className="text-ink-muted text-sm leading-relaxed mb-5 flex-1">{post.excerpt}</p>
+                  <p className="text-ink-muted text-sm leading-relaxed mb-5 flex-1 max-w-[34em] text-pretty">{post.excerpt}</p>
                   <span className="text-sm font-medium flex items-center gap-2">
                     Pročitaj više
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

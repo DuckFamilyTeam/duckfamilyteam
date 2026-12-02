@@ -60,17 +60,12 @@ export default function Footer({
                 (clamp, ne text-6xl): zatvaranje ne sme da nadjača otvaranje,
                 vizuelna provera krug 7, ispravka 1. Odnos prema najmanjem H1
                 na sajtu (md:text-5xl = 48px) ostaje ≥ 1,3:1 na svim širinama. */}
-            <h2 className="font-display font-medium text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.15] tracking-tight">
-              {ctaHeading ?? (
-                <>
-                  Vreme je da <br />
-                  <span className="text-wine-text">pobedite.</span>
-                </>
-              )}
+            <h2 className="font-display font-medium text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.15] tracking-tight text-balance">
+              {ctaHeading ?? 'Recite nam šta vam treba'}
             </h2>
-            {ctaDescription && (
-              <p className="text-ink-muted text-base md:text-lg max-w-md">{ctaDescription}</p>
-            )}
+            <p className="text-ink-muted text-base md:text-lg max-w-md text-pretty">
+              {ctaDescription ?? 'Pozovite ili pošaljite formu. Na poruku odgovaramo u roku od 24 sata.'}
+            </p>
           </div>
           {/* Oznaka uz svoju vrednost (4 px), stavke međusobno 28 px, isto kao na
               /kontakt (vizuelna provera P3, nalaz 6: oznake su lebdele između dve
@@ -84,7 +79,7 @@ export default function Footer({
               href={`tel:${TELEFON}`}
               onClick={() => trackPhoneClick('futer')}
               // flex + min-h 44px umesto `block`: izmereno 32px na 390px.
-              className="flex items-center min-h-[44px] font-display font-medium text-2xl md:text-4xl hover:text-wine-text transition tracking-tight"
+              className="flex items-center min-h-[44px] -my-1.5 md:-my-0.5 font-display font-medium text-2xl md:text-4xl hover:text-wine-text transition tracking-tight"
             >
               {TELEFON_PRIKAZ}
             </a>
@@ -95,7 +90,7 @@ export default function Footer({
               href={`mailto:${MEJL}`}
               onClick={() => trackEmailClick('futer')}
               // flex + min-h 44px umesto `block`: izmereno 28px na 390px.
-              className="flex items-center min-h-[44px] text-lg md:text-2xl font-medium hover:text-wine-text transition break-all"
+              className="flex items-center min-h-[44px] -my-2 md:-my-1.5 text-lg md:text-2xl font-medium hover:text-wine-text transition break-all"
             >
               {MEJL}
             </a>
@@ -107,14 +102,16 @@ export default function Footer({
             <p className="text-lg md:text-xl font-medium text-ink-text">
               {ADRESA_PRIKAZ}
             </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-1">
+            {/* #109: kraći tekst prvog linka, da oba stanu u red i na 360 px; -mt-1 ih
+                približava adresi (unutra najviše pola razmaka oko bloka). Meta ostaje 44 px. */}
+            <div className="flex flex-wrap gap-x-6 gap-y-0 -mt-1">
               <a
                 href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center min-h-[44px] gap-2 text-wine-text hover:text-ink-text transition font-medium text-sm"
               >
-                Pogledaj nas na Google mapi
+                Google mapa
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -174,7 +171,7 @@ export default function Footer({
         {/* Right: Contact form */}
           <div className="bg-ink-surface border border-ink-border p-8 md:p-14 rounded-2xl relative mt-8 lg:mt-0">
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-wine text-ink-text px-6 py-2 rounded-full text-[10px] font-mono uppercase tracking-widest whitespace-nowrap">
-              Ostavi poruku
+              Ostavite poruku
             </div>
             <ContactForm />
           </div>
@@ -204,7 +201,7 @@ export default function Footer({
           <Link href="/" className="inline-flex items-center min-h-[44px] hover:text-ink-text transition">
             Početna
           </Link>
-          <Link href="/blog" className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-ink-text transition">
+          <Link href="/blog" className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mx-[6.4px] hover:text-ink-text transition">
             Blog
           </Link>
           <Link

@@ -79,29 +79,30 @@ export default function KontaktPage() {
 
           {/* ── KONTAKT INFO + FORMA ── */}
           <section className="grid lg:grid-cols-2 gap-12 items-start">
-            <div className="space-y-6">
+            {/* #117: isti razmaci kao blok kontakta u futeru. */}
+            <div className="space-y-7">
               <div>
-                <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Direktna linija</p>
-                <a href={`tel:${TELEFON}`} className="flex items-center min-h-[44px] font-display font-medium text-3xl hover:text-wine-text transition">
+                <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-1">Direktna linija</p>
+                <a href={`tel:${TELEFON}`} className="flex items-center min-h-[44px] -my-1 font-display font-medium text-3xl hover:text-wine-text transition">
                   {TELEFON_PRIKAZ}
                 </a>
               </div>
               <div>
-                <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Email</p>
-                <a href={`mailto:${MEJL}`} className="flex items-center min-h-[44px] text-xl font-medium hover:text-wine-text transition break-all">
+                <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-1">Email</p>
+                <a href={`mailto:${MEJL}`} className="flex items-center min-h-[44px] -my-2 text-xl font-medium hover:text-wine-text transition break-all">
                   {MEJL}
                 </a>
               </div>
               <div>
-                <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Adresa</p>
+                <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-1">Adresa</p>
                 <p className="text-xl font-medium">{ADRESA_PRIKAZ}</p>
-                <p className="text-ink-muted leading-relaxed mt-2 max-w-[34em] text-pretty">
+                <p className="text-ink-muted leading-relaxed mt-1 max-w-[34em] text-pretty">
                   Dođite u radnom vremenu, i bez najave. Ako vam je lakše, dolazimo mi kod vas. Firmama van Beograda sve završavamo telefonom i mejlom.
                 </p>
               </div>
               {/* Isto radno vreme kao na Google Business profilu i u futeru. */}
               <div>
-                <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-2">Radno vreme</p>
+                <p className="font-mono text-ink-muted text-xs uppercase tracking-widest mb-1">Radno vreme</p>
                 <p className="text-xl font-medium">{RADNO_VREME_PRIKAZ}</p>
               </div>
             </div>

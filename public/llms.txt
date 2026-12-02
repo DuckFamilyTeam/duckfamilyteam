@@ -8,7 +8,7 @@
 - [O nama](https://www.duckfamilyteam.online/o-nama): Ko stoji iza agencije i kako radimo
 - [Cenovnik](https://www.duckfamilyteam.online/cene): Pun i transparentan cenovnik svih usluga
 - [Kontakt](https://www.duckfamilyteam.online/kontakt): Kontakt forma, telefon i email
-- [Blog](https://www.duckfamilyteam.online/blog): Svi stručni tekstovi o Google Ads, SEO i web developmentu
+- [Blog](https://www.duckfamilyteam.online/blog): Tekstovi o Google Ads-u, Google profilu i izradi sajtova
 
 ## Usluge
 
@@ -23,17 +23,17 @@
 
 ## Blog / Sadržaj
 
-- [Kampanja koja je radila, pa počela da troši novac na pogrešne pozive](https://www.duckfamilyteam.online/blog/google-ads-servis-bele-tehnike-pogresne-pretrage): Slučaj servisa bele tehnike Specijaltehnik: šta se desilo posle šest meseci, šta znači procenat uz Googleov predlog i šta smo popravili.
+- [Google Ads za servis bele tehnike: pogrešni pozivi](https://www.duckfamilyteam.online/blog/google-ads-servis-bele-tehnike-pogresne-pretrage): Slučaj Specijaltehnik: šta se desilo posle šest meseci, šta znači procenat uz Google-ov predlog i šta smo popravili.
 - [Koliko košta izrada sajta u Srbiji, i šta ulazi u cenu](https://www.duckfamilyteam.online/blog/koliko-kosta-izrada-sajta): Četiri troška koja se zovu istim imenom, naše cene bez zaokruživanja i šest pitanja koja treba postaviti pre nego što potpišete bilo čiju ponudu.
 - [Google Business Profile za apoteke: kako da vas pacijenti pronađu na Google mapi](https://www.duckfamilyteam.online/blog/google-business-profil-za-apoteke): Pretraga apoteke je skoro uvek hitna. Zato je radno vreme najvažnije polje profila, a Zakon o lekovima postavlja granicu koju druge delatnosti nemaju.
 - [Google Business profili za firme sa više lokacija (lanci i franšize)](https://www.duckfamilyteam.online/blog/google-business-profil-vise-lokacija): Lanac ne vodi jedan profil, nego jedan po poslovnici. Kako se ta struktura postavlja bez duplikata, bez doorway stranica i bez rizika od suspenzije.
-- [Cena vođenja Google Business Profila u Srbiji: od čega zavisi mesečna cena](https://www.duckfamilyteam.online/blog/cena-vodjenja-google-business-profila): Google Business Profile je besplatan alat, ali vođenje nije. Šta pomera mesečnu cenu, kada se isplati raditi sami, i koliko mi naplaćujemo.
-- [Koliko košta Google Ads u Srbiji, i kako se budžet stvarno računa](https://www.duckfamilyteam.online/blog/koliko-kosta-google-ads): Prosečna cena klika za Srbiju ne postoji. Kako da izvučete svoju iz Keyword Planner-a, i iz čega se sastoji mesečni trošak kampanje.
-- [Google Business Profil: vaš najjači, a najčešće zanemareni alat](https://www.duckfamilyteam.online/blog/google-business-profil): Besplatan je i gradi poverenje pre nego što neko klikne na vaš sajt. Saznajte kako da ga pametno napravite i optimizujete, za male, srednje i velike firme.
-- [Astro sajtovi: kada su najbolji izbor, a kada nisu](https://www.duckfamilyteam.online/blog/astro-sajtovi): Island Architecture, nulti JavaScript i Lighthouse score 100. Za koje sajtove je Astro prava odluka, a za koje je Next.js bolji.
-- [Zašto vaši Google oglasi troše novac bez konverzija?](https://www.duckfamilyteam.online/blog/google-ads-trosak): Otkrijte 7 najčešćih grešaka koje prave početnici i kako da podesite Smart Bidding da radi za vaš profit.
-- [SEO u 2026: da li su ključne reči i dalje bitne?](https://www.duckfamilyteam.online/blog/seo-2026): Google algoritam se menja. Fokus se pomera sa kucanja reči na nameru korisnika. Saznajte kako da dominirate.
-- [GA4 vodič za preduzetnike: šta zapravo treba da gledate?](https://www.duckfamilyteam.online/blog/ga4-vodic): Ne dozvolite da vas gomila brojeva zbuni. Fokusirajte se na ove 3 metrike koje direktno pokazuju koliko zarađujete.
+- [Google Business profile cena: šta plaćate mesečno](https://www.duckfamilyteam.online/blog/cena-vodjenja-google-business-profila): Google Business Profile je besplatan alat, ali vođenje nije. Šta pomera mesečnu cenu, kada se isplati raditi sami, i koliko mi naplaćujemo.
+- [Google oglašavanje cena: kako se računa budžet](https://www.duckfamilyteam.online/blog/koliko-kosta-google-ads): Prosečna cena klika za Srbiju ne postoji. Kako da izvučete svoju iz Keyword Planner-a, i iz čega se sastoji mesečni trošak kampanje.
+- [Google Business profil: vodič za lokalne firme](https://www.duckfamilyteam.online/blog/google-business-profil): Klijent ga vidi pre vašeg sajta, a besplatan je. Šta Google piše o profilu i kako vodimo svoj.
+- [Astro sajt ili Next.js: kada šta izabrati?](https://www.duckfamilyteam.online/blog/astro-sajtovi): Arhitektura ostrva i stranice bez JavaScript-a: za koje sajtove je Astro prava odluka, a za koje je Next.js bolji.
+- [Zašto Google Ads troši novac bez konverzija](https://www.duckfamilyteam.online/blog/google-ads-trosak): Sedam razloga koje najčešće nađemo u nalozima, od pogrešnih pretraga do merenja, i šta možete sami da proverite.
+- [SEO u 2026: šta Google zvanično kaže, a šta se samo prodaje](https://www.duckfamilyteam.online/blog/seo-2026): Šta ne utiče na rangiranje, kako se meri AI pretraga i šta smo proverili na svom sajtu. Izvori su na dnu teksta.
+- [GA4 vodič za preduzetnike: šta da merite](https://www.duckfamilyteam.online/blog/ga4-vodic): Podešavanje u šest koraka, pristanak na kolačiće, merenje poziva i formi i izveštaji koje gledamo svake nedelje.
 
 ## Kontakt i profili
 

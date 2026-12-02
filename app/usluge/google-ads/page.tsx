@@ -326,8 +326,8 @@ export default function GoogleAdsPage() {
         </div>
       </main>
       <Footer
-        ctaHeading="Pokrenite kampanju koja donosi pozive"
-        ctaDescription="Besplatna konsultacija, analiziramo vaš biznis i procenjujemo potencijal bez ikakve obaveze."
+        ctaHeading="Da vidimo da li vam se oglasi isplate"
+        ctaDescription="Pogledamo šta ljudi u vašem kraju traže i procenimo budžet pre nego što bilo šta platite."
       />
     </>
   )

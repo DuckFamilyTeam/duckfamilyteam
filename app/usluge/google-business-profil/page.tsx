@@ -287,8 +287,8 @@ export default function GoogleBusinessProfilPage() {
         </div>
       </main>
       <Footer
-        ctaHeading="Neka vas ljudi u okolini pronađu"
-        ctaDescription="Besplatna konsultacija, pogledamo vaš profil i kažemo tačno šta mu nedostaje."
+        ctaHeading="Neka vas ljudi u okolini pronađu"
+        ctaDescription="Pogledamo vaš profil na mapi i kažemo šta mu fali."
       />
     </>
   )
