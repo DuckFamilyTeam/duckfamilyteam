@@ -348,7 +348,7 @@ export default function CenaVodjenjaGbpPage() {
             <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2">
               <li><Link href="/blog/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Google Business profil: vodič za lokalne firme →</Link></li>
-              <li><Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text hover:text-ink-text font-medium">Google Business profili za firme sa više lokacija →</Link></li>
+              <li><Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text hover:text-ink-text font-medium">Google Business profile za više lokacija →</Link></li>
               <li><Link href="/usluge/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Agencija za Google Business profil, naša usluga →</Link></li>
             </ul>
           </div>

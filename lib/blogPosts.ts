@@ -45,21 +45,21 @@ export const blogPosts: BlogPost[] = [
     slug: 'google-business-profil-za-apoteke',
     img: '/img/blog/gbp-za-apoteke.svg',
     tag: 'GBP',
-    title: 'Google Business Profile za apoteke: kako da vas pacijenti pronađu na Google mapi',
+    title: 'Google Business profile za apoteke',
     excerpt:
-      'Pretraga apoteke je skoro uvek hitna. Zato je radno vreme najvažnije polje profila, a Zakon o lekovima postavlja granicu koju druge delatnosti nemaju.',
+      'Kako se na profil unose dežurstva i praznici, i šta Zakon o lekovima i Google zabranjuju u objavama apoteke.',
     date: '2026-10-05',
-    readTime: '7 min',
+    readTime: '5 min',
   },
   {
     slug: 'google-business-profil-vise-lokacija',
     img: '/img/blog/gbp-vise-lokacija.svg',
     tag: 'GBP',
-    title: 'Google Business profili za firme sa više lokacija (lanci i franšize)',
+    title: 'Google Business profile za više lokacija i lance',
     excerpt:
-      'Lanac ne vodi jedan profil, nego jedan po poslovnici. Kako se ta struktura postavlja bez duplikata, bez doorway stranica i bez rizika od suspenzije.',
+      'Jedan profil po poslovnici, isti naziv svuda i poređenje lokacija koje GA4 ne može da pokaže.',
     date: '2026-10-05',
-    readTime: '8 min',
+    readTime: '5 min',
   },
   {
     slug: 'cena-vodjenja-google-business-profila',

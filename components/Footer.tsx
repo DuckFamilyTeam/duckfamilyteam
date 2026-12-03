@@ -53,8 +53,9 @@ export default function Footer({
     >
       {prikaziFormu && (
       <div className={`${containerClassName} mx-auto grid gap-12 md:gap-16 lg:grid-cols-2`}>
-        {/* Left: Contact info */}
-        <div className="space-y-8 md:space-y-10">
+        {/* Left: Contact info. Razmak ispod naslova i opisa je dvostruko veći od razmaka
+            naslov → opis (prag znanje/14 § 8 br. 9, nalaz #119 (c), P4-10 krug 2). */}
+        <div className="space-y-12">
           <div className="space-y-3">
             {/* Naslov završnog bloka je namerno JEDAN korak ispod H1 stranice
                 (clamp, ne text-6xl): zatvaranje ne sme da nadjača otvaranje,

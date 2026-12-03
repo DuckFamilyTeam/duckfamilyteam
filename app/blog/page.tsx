@@ -73,7 +73,9 @@ export default function BlogPage() {
                     {post.tag}
                   </span>
                 </div>
-                <div className="p-6 flex-1 flex flex-col">
+                {/* Istaknuta kartica: tekst centriran po visini na lg, da ispod linka ne ostane
+                    prazna polovina (P4-10 krug 3, nalaz #126). */}
+                <div className={`p-6 flex-1 flex flex-col ${i === 0 ? 'lg:justify-center' : ''}`}>
                   <div className="flex items-center gap-3 font-mono text-ink-muted text-xs uppercase tracking-widest mb-3">
                     <span>{post.date}</span>
                     <span>·</span>
@@ -84,9 +86,10 @@ export default function BlogPage() {
                       i === 0 ? 'text-2xl md:text-3xl' : 'text-xl'
                     }`}
                   >
-                    {post.title}
+                    {/* Naziv usluge se ne lomi u kartici (P4-10 krug 3, nalaz #127). */}
+                    {post.title.replace('Google Business profile', 'Google\u00a0Business\u00a0profile')}
                   </h2>
-                  <p className="text-ink-muted text-sm leading-relaxed mb-5 flex-1 max-w-[34em] text-pretty">{post.excerpt}</p>
+                  <p className="text-ink-muted text-sm leading-relaxed mb-5 max-w-[34em] text-pretty">{post.excerpt}</p>
                   <span className="text-sm font-medium flex items-center gap-2">
                     Pročitaj više
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

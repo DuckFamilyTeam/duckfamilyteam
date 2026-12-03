@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
@@ -7,21 +8,28 @@ import NewsletterForm from '@/components/NewsletterForm'
 import Potpis from '@/components/Potpis'
 import { gbpOsnovnaCena, gbpPostavkaCena } from '@/lib/cenaPodaci'
 
+/**
+ * P4-10 (2026-12-03): tekst po odobrenom nacrtu iz tekstovi.md (N-038). Ranija verzija je
+ * navodila član 118 Zakona o lekovima; on govori o sertifikatima laboratorija. Oglašavanje
+ * uređuju članovi 164 do 169 (Pravno-informacioni sistem, pročitano 2026-12-02).
+ */
+const NASLOV = 'Google Business profile za apoteke'
+const OPIS =
+  'Google Business profile za apoteke: kako se unose dežurstva i praznici i šta Zakon o lekovima i Google-ova pravila zabranjuju u objavama na profilu.'
+
 export const metadata: Metadata = {
-  title: { absolute: 'Google Business Profile za apoteke' },
-  description:
-    'Pretraga apoteke je skoro uvek hitna. Zašto je radno vreme najvažnije polje profila, i šta Zakon o lekovima zabranjuje u objavama vaše apoteke.',
+  title: { absolute: 'Google Business profile za apoteke: radno vreme i objave' },
+  description: OPIS,
   alternates: {
     canonical: 'https://www.duckfamilyteam.online/blog/google-business-profil-za-apoteke',
   },
   openGraph: {
-    title: 'Google Business Profile za apoteke: kako da vas pacijenti pronađu na Google mapi',
-    description:
-      'Pretraga apoteke je hitna pretraga. Radno vreme, dežurstva i tačna lokacija odlučuju, a Zakon o lekovima postavlja granicu šta sme u objave.',
+    title: 'Google Business profile za apoteke: radno vreme i objave',
+    description: OPIS,
     url: 'https://www.duckfamilyteam.online/blog/google-business-profil-za-apoteke',
     type: 'article',
     publishedTime: '2026-10-05',
-    modifiedTime: '2026-10-05',
+    modifiedTime: '2026-12-03',
     authors: ['Duck Family Team'],
     images: [
       {
@@ -37,13 +45,12 @@ export const metadata: Metadata = {
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'Google Business Profile za apoteke: kako da vas pacijenti pronađu na Google mapi',
-  description:
-    'Kako se postavlja Google Business profil apoteke: tačna kategorija, radno vreme i dežurstva, Pharmacy markup, i granica koju postavlja Zakon o lekovima i medicinskim sredstvima.',
+  headline: NASLOV,
+  description: OPIS,
   image: 'https://www.duckfamilyteam.online/img/blog/gbp-za-apoteke.svg',
   datePublished: '2026-10-05',
-  dateModified: '2026-10-05',
-  wordCount: 1350,
+  dateModified: '2026-12-03',
+  wordCount: 1000,
   author: {
     '@type': 'Organization',
     name: 'Duck Family Team',
@@ -79,68 +86,120 @@ const breadcrumbSchema = {
  */
 const faqs: { q: string; a: string }[] = [
   {
-    q: 'Zašto je radno vreme najvažnije polje na profilu apoteke?',
-    a: 'Zato što je pretraga apoteke skoro uvek hitna. Čovek traži apoteku koja radi sada, u svojoj blizini. Netačno radno vreme kod apoteke ne znači propuštenu priliku nego pacijenta pred zatvorenim vratima, i to je greška koju odmah oseti.',
+    q: 'Sme li apoteka da objavi akciju na lekove bez recepta?',
+    a: 'Zakon reklamiranje takvih lekova dozvoljava pod uslovima, ali Google-⁠ova pravila ne dozvoljavaju cene i popuste na regulisane lekove. Zato akciju na lek ne stavljajte na profil. Pravilo govori o robi čija je prodaja uređena propisima, pa kozmetiku proverite posebno.',
   },
   {
-    q: 'Sme li apoteka da reklamira lekove u objavama na Google profilu?',
-    a: 'Lekove koji se izdaju na recept ne sme. Član 118. Zakona o lekovima i medicinskim sredstvima zabranjuje oglašavanje takvih lekova široj javnosti, a Google objava je oglašavanje široj javnosti. Objave mogu da govore o radnom vremenu, dežurstvima, uslugama i savetima, bez imena Rx preparata. Za konkretan slučaj pitajte svog pravnika.',
+    q: 'Da li objave podižu apoteku na mapi?',
+    a: 'Google ih ne navodi među faktorima. Navodi relevantnost, udaljenost i istaknutost, a težine ne objavljuje. Objava pomaže čoveku koji već gleda vaš profil.',
   },
   {
-    q: 'Koja kategorija je tačna za apoteku?',
-    a: 'Google traži da kategorija dopuni rečenicu „ova firma JESTE ___“, ne „ova firma IMA ___“. Za apoteku je to Apoteka kao primarna kategorija. Sekundarne se dodaju samo ako stvarno opisuju šta apoteka jeste, i to u najmanjem mogućem broju.',
+    q: 'Da li apoteka u sklopu marketa ili doma zdravlja može da ima svoj profil?',
+    a: 'Može, ako radi kao zasebna celina za kupce. Google kao znake navodi poseban ulaz i drugačiju kategoriju od glavne firme.',
   },
   {
-    q: 'Da li objave na profilu podižu poziciju apoteke u pretrazi?',
-    a: 'Google nigde ne navodi objave, fotografije ni Q&A kao faktore rangiranja, i tvrdnja da objavljivanje jednom nedeljno podiže poziciju nema Google izvor. Objave vrede jer pomažu pacijentu da se odluči i jer drže profil tačnim, ne kao poluga ranga.',
+    q: 'Ko po Google-⁠u odgovara za sadržaj objave?',
+    a: 'Google piše da za usklađenost sa zakonom odgovara onaj ko objavljuje. Zato tekst pre objave treba da pročita odgovorni farmaceut, i kad ga piše agencija.',
   },
 ]
 
-
-const greske = [
+const radnoVreme: { naslov: string; tekst: string }[] = [
   {
-    n: '1',
-    t: 'Radno vreme koje nije tačno za praznike',
-    d: 'Redovno radno vreme je obično uneto, posebno praznično skoro nikad. U Srbiji to su Nova godina, Božić 7. januara, Uskrs koji je pomerljiv, Prvi i Drugi maj, Dan primirja 11. novembra i Sretenje 15. i 16. februara. To su upravo dani kada pretraga „apoteka otvorena“ najviše raste, a profil tada pokazuje redovno vreme i šalje pacijenta na zatvorena vrata.',
+    naslov: 'Redovno radno vreme',
+    tekst: 'Ono što važi svake nedelje. Apoteka koja radi svaku noć unosi noćne sate ovde, kao deo redovnog vremena.',
   },
   {
-    n: '2',
-    t: 'Dežurstva nigde ne postoje',
-    d: 'Apoteka koja ima noćno ili nedeljno dežurstvo to često ne prikazuje nigde osim na papiru na vratima. Ako dežurstvo nije u radnom vremenu profila, za Google u tom trenutku ne radi, i ne pojavljuje se onome ko u dva po noći traži apoteku.',
+    naslov: 'Dežurstvo određenih dana',
+    tekst: 'Unosi se kao posebno radno vreme za taj datum. Za jedan dan možete da unesete više termina, i termin koji prelazi u sledeći dan.',
   },
   {
-    n: '3',
-    t: 'Ključne reči dopisane u naziv',
-    d: 'Naziv tipa „Apoteka Beograd Vračar 0 do 24“ izgleda korisno a nosi stvaran rizik. Google traži stvarni naziv firme i izričito kaže da nepotrebne informacije u nazivu mogu da dovedu do suspenzije profila. Radno vreme ide u polje za radno vreme, kraj se vidi iz adrese.',
+    naslov: 'Praznici',
+    tekst: 'Nova godina, Božić, Sretenje, Uskrs, Prvi maj i Dan primirja unose se po datumu. Google savetuje da vreme za državne praznike potvrdite i kad je isto kao svakog drugog dana.',
   },
   {
-    n: '4',
-    t: 'Imena lekova u objavama',
-    d: 'Ovo je greška koja kod apoteka može da ima posledicu van marketinga. Vidi odeljak o Zakonu o lekovima ispod.',
-  },
-  {
-    n: '5',
-    t: 'Fotografije iz kataloga',
-    d: 'Generične fotografije polica sa lekovima ne pomažu nikome. Pacijent koji prvi put dolazi traži da prepozna ulaz, izlog i gde se ulazi. Fotografija fasade sa table i ulice je korisnija od bilo kakve ilustracije.',
-  },
-  {
-    n: '6',
-    t: 'Recenzije bez odgovora',
-    d: 'Apoteke dobijaju recenzije koje se tiču ljubaznosti, čekanja i toga da li je nečega bilo na stanju. Odgovor na takvu recenziju je jedino mesto gde apoteka može da pokaže kako radi, pre nego što pacijent uđe.',
+    naslov: 'Duže zatvaranje',
+    tekst: 'Posebno vreme služi za izmene do šest dana zaredom. Za sedam dana ili više Google traži da profil označite kao privremeno zatvoren.',
   },
 ]
+
+const podesavanja: { naslov: string; tekst: string }[] = [
+  {
+    naslov: 'Naziv sa table',
+    tekst: 'Bez „0-⁠24“, naziva kraja i reči „dežurna“. Google upozorava da suvišne reči u nazivu mogu da dovedu do suspenzije.',
+  },
+  {
+    naslov: 'Kategorija',
+    tekst: 'Glavna kategorija je apoteka, i kad prodajete kozmetiku i opremu za bebe. Google savetuje što manje kategorija.',
+  },
+  {
+    naslov: 'Telefon apoteke',
+    tekst: 'Google traži lokalni broj te apoteke umesto centrale, kad god je to moguće.',
+  },
+  {
+    naslov: 'Fotografije ulaza',
+    tekst: 'Slikajte izlog, vrata i ulicu ispred. Po njima vas čovek koji dolazi prvi put lakše nađe.',
+  },
+  {
+    naslov: 'Stranica na sajtu',
+    tekst: 'Za podatke o firmi u kodu sajta postoji poseban tip, Pharmacy. Tačniji je od opšteg LocalBusiness. Google ne navodi da on pomera profil na mapi.',
+  },
+]
+
+const izvori: { naziv: string; url: string }[] = [
+  { naziv: 'Zakon o lekovima i medicinskim sredstvima, članovi 164 do 168', url: 'https://www.pravno-informacioni-sistem.rs/eli/rep/sgrs/skupstina/zakon/2010/30/7/reg' },
+  { naziv: 'Google, posebno radno vreme', url: 'https://support.google.com/business/answer/6303076' },
+  { naziv: 'Google, zabranjen i ograničen sadržaj', url: 'https://support.google.com/contributionpolicy/answer/7400114' },
+  { naziv: 'Google, pravila za objave i fotografije', url: 'https://support.google.com/business/answer/7213077' },
+  { naziv: 'Google, pravila za Business Profile', url: 'https://support.google.com/business/answer/3038177' },
+]
+
+// Isto kao članci iz P4-1 do P4-9: red do ~66 znakova (em, ne ch), naslovi sa
+// text-balance, kratka reč ne ostaje sama u poslednjem redu.
+const H2 = 'font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance'
+const P = 'leading-relaxed max-w-[32em] text-pretty'
+const LINK = 'text-wine-text hover:text-ink-text underline decoration-wine-text underline-offset-4 transition-colors'
+// Razmak unutar odeljka je manji od pola razmaka između odeljaka (64/80 px na kartici,
+// #119, `znanje/14` sekcija 8 br. 9). Ostali članci još nemaju ovaj razmak.
+const ODELJAK = 'space-y-4 md:space-y-5'
+
+function Lista({ stavke, znak = '→' }: { stavke: ReactNode[]; znak?: string }) {
+  return (
+    <ul className="space-y-3 pl-0 md:pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
+      {stavke.map((item, i) => (
+        <li key={i} className="flex items-start gap-4 md:gap-3">
+          <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-8 md:w-5 text-center" aria-hidden="true">{znak}</span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// Isti oblik koraka kao vodič za GBP i tekst o ceni (P4-1, nalazi #24 i #25).
+function Koraci({ stavke }: { stavke: { naslov: string; tekst: string }[] }) {
+  return (
+    <ol className="relative">
+      <span aria-hidden="true" className="absolute left-[15px] top-2 bottom-2 w-px bg-ink-border" />
+      {stavke.map((stavka, i) => (
+        <li key={stavka.naslov} className={`relative grid grid-cols-[32px_1fr] gap-4 md:gap-6 ${i < stavke.length - 1 ? 'pb-5 md:pb-6' : ''}`}>
+          <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-ink-border-strong bg-ink-surface font-mono text-xs text-wine-text">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <div className="pt-0.5">
+            <h3 className="font-display font-medium text-lg md:text-xl text-ink-text mb-0 md:mb-1">{stavka.naslov}</h3>
+            <p className={`${P} m-0`}>{stavka.tekst}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
 
 export default function GbpZaApotekePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Navbar />
       <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-4 md:px-6">
         <article className="max-w-4xl mx-auto">
@@ -154,25 +213,29 @@ export default function GbpZaApotekePage() {
           </nav>
 
           {/* Header */}
-          <div className="text-center mb-12 md:mb-16">
+          <div className="text-center mb-16 md:mb-20">
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
-              GBP
+              GBP · apoteke
             </span>
-            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2">
-              Google Business Profile za apoteke
+            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
+              {NASLOV}
             </h1>
-            <Potpis className="mx-auto -mt-1 mb-8" />
-            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
-              Pretraga apoteke je skoro uvek hitna. Zato je kod apoteke radno vreme važnije od svega ostalog na profilu, a zakon postavlja granicu koju druge delatnosti nemaju.
+            <Potpis className="mx-auto -mt-1 mb-6 md:mb-7" />
+            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed md:leading-relaxed text-pretty">
+              Ko traži apoteku, obično je traži za danas i u blizini. Zato prvo sredite radno vreme, a pre objava pročitajte šta zakon zabranjuje.
             </p>
             {/* Autor u svom redu ispod 640 px, pa datum i vreme čitanja zajedno u jednom.
                 Ranije je razdelnik „·" završavao ili počinjao red na telefonu
                 (vizuelna provera, krugovi 10 i 12, ispravka 3d). */}
-            <div className="mt-6 font-mono text-[11px] text-ink-muted uppercase tracking-widest text-center leading-relaxed">
+            <div className="mt-5 md:mt-6 font-mono text-[11px] text-ink-muted uppercase tracking-widest text-center leading-relaxed">
               <span className="block sm:inline">Duck Family Team</span>
               <span className="hidden sm:inline"> · </span>
               <span className="block sm:inline whitespace-nowrap">
-                <time dateTime="2026-10-05">5. oktobar 2026.</time> · 7 min čitanja
+                <time dateTime="2026-10-05">5. oktobar 2026.</time> · 5 min čitanja
+              </span>
+              {/* Datum izmene, isto kao u P4-1 do P4-9. Isti datum je dateModified. */}
+              <span className="block mt-1">
+                Ažurirano <time dateTime="2026-12-03">3. decembra 2026.</time>
               </span>
             </div>
           </div>
@@ -189,233 +252,179 @@ export default function GbpZaApotekePage() {
           />
 
           {/* Content */}
-          <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
-            <p className="leading-relaxed">
-              Niko ne pretražuje apoteku iz radoznalosti. Pretražuje je zato što mu nešto treba sada, a ne sutra, i zato što mu treba blizu, a ne u drugom delu grada. To jednu stvar čini važnijom od svega ostalog na profilu, i nije ono što bi se očekivalo.
-            </p>
-            <p className="leading-relaxed">
-              Nije opis, nisu fotografije, nisu objave. Najvažnije polje na profilu apoteke je <strong className="text-ink-text font-medium">radno vreme</strong>. Jer kod apoteke netačno radno vreme nije propuštena prilika nego pacijent pred zatvorenim vratima, i to je greška koju odmah oseti.
-            </p>
-            <p className="leading-relaxed">
-              Uz to, apoteke imaju i ograničenje koje druge delatnosti nemaju: zakon određuje šta sme da se pomene u objavi. O tome ispod, jer se tu greši lako i nesvesno.
-            </p>
-
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Zašto se kod apoteke sve svodi na blizinu i radno vreme
-              </h2>
-              <p className="leading-relaxed">
-                Google navodi tri faktora za lokalno rangiranje, doslovno: <strong className="text-ink-text font-medium">relevantnost</strong>, <strong className="text-ink-text font-medium">blizina</strong> i <strong className="text-ink-text font-medium">poznatost</strong>. Kod većine delatnosti sva tri igraju. Kod apoteke se pretraga po pravilu dešava u jednom konkretnom trenutku i na jednom konkretnom mestu, pa blizina nosi nesrazmerno mnogo.
+          <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-16 md:space-y-20 text-ink-muted text-base md:text-xl">
+            <div className={ODELJAK}>
+              <p className={P}>
+                Google Business profile za apoteke ima ista polja kao profil svake druge radnje. Razlika je u dve stvari: netačno radno vreme šalje čoveka pred zatvorena vrata, a u objavama ne sme da stoji sve što bi inače stajalo.
               </p>
-              <p className="leading-relaxed">
-                Blizinu ne možete da promenite, apoteka je gde je. Ali možete da budete tačni u onome što profil tvrdi o vama, a to je ono što odlučuje da li ćete se pojaviti onome ko traži apoteku koja <em className="text-ink-text not-italic font-medium">radi sada</em>.
+              <p className={P}>
+                U tekstu prvo objašnjavamo radno vreme i dežurstva, pa šta kažu Zakon o lekovima i medicinskim sredstvima i Google. Na kraju su podešavanja profila, recenzije i naša cena.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
-                    Jedna ograda, da ne prodajemo ništa izmišljeno
-                  </strong>
-                  Google ne objavljuje težine ni formulu po kojoj se ta tri faktora kombinuju, i izričito piše da ne postoji način da se bolji lokalni rang zatraži ili plati. Svaki procenat koji vam neko navede po faktoru je izmišljen. Mi takav broj nemamo.
-                </p>
-              </div>
             </div>
 
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Šest grešaka koje viđamo na profilima apoteka
-              </h2>
-              <div className="space-y-4">
-                {greske.map((item) => (
-                  <div key={item.n} className="flex gap-4 bg-ink-bg rounded-xl p-4">
-                    <div className="font-display text-3xl text-ink-border-strong select-none shrink-0 w-8 text-right">{item.n}</div>
-                    <div>
-                      <div className="font-medium text-ink-text mb-1">{item.t}</div>
-                      <p className="text-ink-muted text-sm leading-relaxed m-0">{item.d}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <div className={ODELJAK}>
+              <h2 className={H2}>Dežurna apoteka na Google mapi: kako se unosi vreme</h2>
+              <p className={P}>
+                Google razlikuje redovno radno vreme, posebno radno vreme za određene datume i dodatne sate za pojedine usluge. Apoteci trebaju najmanje prva dva. Evo šta se gde unosi:
+              </p>
+              <Koraci stavke={radnoVreme} />
+              <p className={P}>
+                Najlakše je da raspored dežurstava unesete čim ga dobijete, za sve datume odjednom. Posle toga profil proverite samo kad se raspored promeni.
+              </p>
             </div>
 
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Granica koju postavlja Zakon o lekovima
-              </h2>
-              <p className="leading-relaxed">
-                Ovo je deo koji apoteku razlikuje od svake druge lokalne firme, i razlog zašto se savet tipa „objavljujte dva puta nedeljno o svojim proizvodima“ na apoteku ne primenjuje.
+            <div className={ODELJAK}>
+              <h2 className={H2}>Šta Zakon o lekovima zabranjuje u objavama</h2>
+              <p className={P}>
+                Zakon o lekovima i medicinskim sredstvima u oglašavanje ubraja i reklamiranje lekova na internetu. Objavu na javnom profilu zato pišite kao da je oglas. Dva člana su ovde najvažnija:
               </p>
-              <p className="leading-relaxed">
-                <strong className="text-ink-text font-medium">Član 118. Zakona o lekovima i medicinskim sredstvima zabranjuje oglašavanje široj javnosti lekova koji se izdaju isključivo na lekarski recept.</strong> Zabrana se odnosi i na lekove koji se izdaju na teret zdravstvenog osiguranja, kao i na lekove za pojedine bolesti. Način oglašavanja onoga što je dozvoljeno uređuje poseban pravilnik, koji traži da oglašavanje bude objektivno i da ne dovodi u zabludu.
+              <Lista znak="→" stavke={[
+                'Član 168. zabranjuje da se opštoj javnosti reklamiraju lekovi na recept i lekovi na teret zdravstvenog osiguranja. Na istom spisku su i lekovi sa opojnim drogama, za infektivne bolesti, za dijabetes i još nekoliko grupa.',
+                'Član 166. dozvoljava reklamiranje lekova bez recepta, ali objektivno i samo u skladu sa sažetkom karakteristika leka.',
+              ]} />
+              <p className={P}>
+                Promotivni materijal za lekove odobrava Agencija za lekove i medicinska sredstva (ALIMS). Samo ime leka, navedeno kao podsetnik, zakon ne smatra oglašavanjem. Gde je ta granica u konkretnoj objavi, pitajte pravnika, a ne agenciju za marketing.
               </p>
-              <p className="leading-relaxed">
-                Objava na Google Business profilu je javno dostupan oglasni sadržaj, dakle oglašavanje široj javnosti. Praktično to znači:
+              <p className={P}>
+                Google ima i svoje pravilo. U sadržaju na profilu nisu dozvoljeni ponuda, cena, popust ni poziv na kupovinu lekova i medicinskih sredstava čija je prodaja uređena propisima. Za objave dodatno piše da za poštovanje zakona odgovara onaj ko ih objavi.
               </p>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-ink-bg rounded-2xl p-6 border border-ink-border">
-                  <h3 className="font-display font-medium text-ink-text mb-3 uppercase text-sm tracking-widest">Ne ide u objavu</h3>
-                  <ul className="space-y-2 text-base text-ink-muted">
-                    <li>Ime leka koji se izdaje na recept</li>
-                    <li>Cena ili popust na takav lek</li>
-                    <li>Tvrdnja da nešto leči određenu bolest</li>
-                    <li>Poruka koja navodi pacijenta da sam odluči o terapiji</li>
+              <div className="grid md:grid-cols-2 gap-4 md:gap-5">
+                <div className="bg-ink-bg rounded-xl p-5 md:p-6 border border-ink-border">
+                  <h3 className="font-display font-medium text-lg md:text-xl text-ink-text mb-3 md:mb-4">Ne stavljajte u objavu</h3>
+                  <ul className="space-y-3 list-none pl-0 text-base md:text-lg leading-relaxed text-balance">
+                    {[
+                      'reklamu za lek koji se izdaje na recept',
+                      'cenu, popust ili kupon za lek',
+                      'opis bolesti i uspeha lečenja koji navodi na samolečenje',
+                      'besplatne uzorke lekova',
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center" aria-hidden="true">✗</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
-                <div className="bg-ink-bg rounded-2xl p-6 border border-wine">
-                  <h3 className="font-display font-medium text-wine-text mb-3 uppercase text-sm tracking-widest">Ide u objavu</h3>
-                  <ul className="space-y-2 text-base text-ink-muted">
-                    <li>Radno vreme, prazničko vreme, dežurstva</li>
-                    <li>Usluge: merenje pritiska, savet farmaceuta, naručivanje</li>
-                    <li>Pristupačnost: parking, ulaz bez stepenica, rad subotom</li>
-                    <li>Sezonski saveti bez imenovanja Rx preparata</li>
+                <div className="bg-ink-bg rounded-xl p-5 md:p-6 border border-ink-border">
+                  <h3 className="font-display font-medium text-lg md:text-xl text-ink-text mb-3 md:mb-4">Može u objavu</h3>
+                  <ul className="space-y-3 list-none pl-0 text-base md:text-lg leading-relaxed text-balance">
+                    {[
+                      'radno vreme, dežurstvo i izmene za praznik',
+                      'usluge, na primer merenje pritiska ili savet farmaceuta',
+                      'parking, ulaz bez stepenica, plaćanje karticom',
+                      'preseljenje ili nov ulaz',
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <span className="text-ink-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center" aria-hidden="true">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </div>
-              <p className="leading-relaxed">
-                Ovo je okvir, ne pravno mišljenje. Za konkretnu objavu i konkretan preparat pitajte svog pravnika ili odgovornog farmaceuta. Nama je ovde važno jedno: agencija koja vam za apoteku predloži kampanju objava sa imenima lekova ne zna šta radi, i rizik od toga ne nosi ona.
+              <p className={P}>
+                Ovo je pregled propisa, a ne pravni savet. Tekst zakona pročitali smo u Pravno-informacionom sistemu 2. decembra 2026.
               </p>
             </div>
 
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Šta se tačno postavlja na profilu
-              </h2>
-              <div className="space-y-4">
-                {[
-                  {
-                    t: 'Primarna kategorija: Apoteka',
-                    d: 'Google traži da kategorija dopuni rečenicu „ova firma JESTE ___“, ne „ova firma IMA ___“. Dakle Apoteka, a ne Prodavnica kozmetike zato što imate i kozmetiku. Sekundarnih kategorija što je moguće manje, i samo ako stvarno opisuju šta apoteka jeste.',
-                  },
-                  {
-                    t: 'Radno vreme, pa onda prazničko',
-                    d: 'Redovno radno vreme je polovina posla. Druga polovina su praznici i dežurstva, i to je mesto gde apoteke najčešće stoje nepopunjeno. Unosi se po danu, unapred, za celu godinu ako je raspored poznat.',
-                  },
-                  {
-                    t: 'Adresa u jednom obliku, telefon u formatu +381',
-                    d: 'Isti zapis adrese na profilu, u futeru sajta, na kontakt stranici i po direktorijumima. Bulevar kralja Aleksandra 73 i Bul. kralja Aleksandra 73 nisu isti zapis, i nedosledna transliteracija je u Srbiji najčešći način da se ovo pokvari.',
-                  },
-                  {
-                    t: 'Stalna tabla i osoblje u objavljenom vremenu',
-                    d: 'Google traži da prodajni objekat ima stalnu tablu sa nazivom firme na adresi i da u objavljenom radnom vremenu tu bude neko ko može da primi mušteriju. Apoteka to po prirodi ispunjava, ali vredi znati da je to uslov za profil, ne formalnost.',
-                  },
-                  {
-                    t: 'Fotografije ulaza i izloga, ne polica',
-                    d: 'Pacijent koji prvi put dolazi prepoznaje fasadu i vrata. To je posao koji fotografija treba da obavi.',
-                  },
-                ].map((item) => (
-                  <div key={item.t} className="flex items-start gap-3">
-                    <span className="text-wine-text font-bold mt-1 flex-shrink-0">✓</span>
-                    <div>
-                      <strong className="text-ink-text font-medium">{item.t}: </strong>
-                      <span className="text-ink-muted">{item.d}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Na sajtu: Pharmacy, ne obična LocalBusiness
-              </h2>
-              <p className="leading-relaxed">
-                Google traži da se koristi najodređeniji podtip koji postoji, a za apoteku on postoji. <code className="text-ink-text font-mono text-base">Pharmacy</code> je zvaničan schema.org tip, podtip <code className="text-ink-text font-mono text-base">MedicalBusiness</code>, koji je dalje podtip <code className="text-ink-text font-mono text-base">LocalBusiness</code>. Dakle umesto opšteg markupa ide određeniji, sa istim obaveznim poljima: naziv i adresa, uz preporučene geo koordinate, radno vreme, telefon i adresu sajta.
-              </p>
-              <p className="leading-relaxed">
-                I ovde jedna ograda koju retko ko kaže naglas: dokumentovana namena ovog markupa je podobnost za rich results u pretrazi. <strong className="text-ink-text font-medium">Ne postoji Google izjava da markup na sajtu utiče na rangiranje u mapi.</strong> Mapu pokreću podaci sa profila. Ako vam neko prodaje schema markup kao ulaznicu u Local Pack, to nije osnovano.
+            <div className={ODELJAK}>
+              <h2 className={H2}>Kako se podešava Google Business profile za apoteke</h2>
+              <Koraci stavke={podesavanja} />
+              <p className={P}>
+                Ostala podešavanja, koja važe za svaku delatnost, opisali smo u{' '}
+                <Link href="/blog/google-business-profil" className={LINK}>vodiču za Google Business profil</Link>.
               </p>
             </div>
 
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Recenzije kod apoteke
-              </h2>
-              <p className="leading-relaxed">
-                Poznatost kao faktor eksplicitno uključuje broj i ocenu recenzija, pa recenzije nisu kozmetika. Ali kod apoteke postoji dodatna osetljivost: pacijent u recenziji ume da napiše i šta je kupio i zašto. Odgovor ne treba da ponavlja te podatke.
+            <div className={ODELJAK}>
+              <h2 className={H2}>Recenzije: ne pominjite šta je čovek kupio</h2>
+              <p className={P}>
+                U recenziji apoteke ljudi ponekad napišu i koji su lek tražili i zbog čega. U odgovoru to ne ponavljajte, čak ni kad je recenzija dobra. Zahvalite se, odgovorite na ono što se tiče usluge, a za ostalo ponudite telefon.
               </p>
-              <p className="leading-relaxed">
-                Dve granice iz Google politike koje se ne prelaze: plaćene recenzije, u novcu ili naturi, su zabranjene, i selektivno traženje samo pozitivnih recenzija je zabranjeno. Levak u kom se prvo pita koliko je pacijent zadovoljan pa samo zadovoljni dobiju link, to je drugo. Ne gradimo ga, ni na izričit zahtev.
+              <p className={P}>
+                Recenziju tražite od svih, bez poklona i bez popusta. Slanje linka samo zadovoljnima Google zabranjuje.
               </p>
             </div>
 
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Šta mi radimo drugačije
-              </h2>
-              <p className="leading-relaxed">
-                Tri stvari, i sve tri su posledica toga što smo pročitali šta Google i zakon zaista pišu.
+            <div className={ODELJAK}>
+              <h2 className={H2}>Koliko košta i šta radimo mi</h2>
+              <p className={P}>
+                Postavljanje profila apoteke, sa verifikacijom, plaća se jednom, {gbpPostavkaCena} evra. Mesečno vođenje je {gbpOsnovnaCena} evra: dve objave i jedna fotografija nedeljno, odgovor na svaku recenziju i izveštaj u PDF-⁠u. Raspored dežurstava nam šaljete vi, a mi ga unosimo na profil.
               </p>
-              <ul className="space-y-3 pl-6 list-none">
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-2xl leading-none">→</span>
-                  <span><strong className="text-ink-text">Prazničko radno vreme unosimo unapred</strong>, za celu godinu, ne kad praznik dođe. To je najveći pojedinačni dobitak na profilu apoteke i najčešće neurađena stavka.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-2xl leading-none">→</span>
-                  <span><strong className="text-ink-text">Objave pišemo u okviru Zakona o lekovima</strong>, bez imena Rx preparata. Radije manje objava koje su u redu, nego kampanja koja apoteci donosi problem.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-wine-text font-bold text-2xl leading-none">→</span>
-                  <span><strong className="text-ink-text">Ne obećavamo poziciju.</strong> Kod apoteke blizina nosi previše, a nju ne menja nijedna agencija. Obećavamo da profil bude tačan, potpun i da se pojavi kad treba.</span>
-                </li>
-              </ul>
-              <p className="leading-relaxed">
-                Postavljanje i verifikacija profila su {gbpPostavkaCena} evra, jednom na početku, a vođenje {gbpOsnovnaCena} evra mesečno. Ako imate više apoteka, cena se računa po profilu, jer svaki nosi svoje radno vreme, svoje recenzije i svoje objave. O tome detaljnije u tekstu o{' '}
-                <Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text underline hover:no-underline">profilima za firme sa više lokacija</Link>.
+              <p className={P}>
+                Objave za apoteku pišemo o radnom vremenu i uslugama, a ne o lekovima. Pre objavljivanja ih čita vaš odgovorni farmaceut. Mesto na mapi ne obećavamo, jer ga Google ne prodaje.
+              </p>
+              <p className={P}>
+                Ako imate više apoteka, svaka ima svoj profil. Kako se to postavlja piše u tekstu o{' '}
+                <Link href="/blog/google-business-profil-vise-lokacija" className={LINK}>Google Business profilu za više lokacija</Link>.
               </p>
             </div>
 
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Česta pitanja
-              </h2>
+
+            <div className={ODELJAK}>
+              <h2 className={H2}>Česta pitanja</h2>
               <div className="space-y-4">
                 {faqs.map((f) => (
-                  <div key={f.q} className="bg-ink-bg rounded-xl p-5 md:p-6">
-                    <h3 className="font-medium text-ink-text mb-2">{f.q}</h3>
-                    <p className="text-ink-muted text-base leading-relaxed m-0">{f.a}</p>
+                  <div key={f.q} className="bg-ink-bg rounded-xl border border-ink-border p-4 sm:p-5 md:p-6">
+                    <h3 className="font-medium text-ink-text mb-2 text-balance">{f.q}</h3>
+                    <p className="text-ink-muted leading-relaxed m-0 max-w-[32em] text-pretty">{f.a}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <hr className="border-ink-border my-8 md:my-12" />
+            <hr className="border-ink-border" />
 
             {/* CTA */}
-            <div className="text-center py-4 md:py-6">
-              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight">
+            <div className="text-center">
+              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
                 Da pogledamo profil vaše apoteke?
               </h3>
-              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl">
-                Pošaljite nam link do profila. Proverićemo kategoriju, radno vreme i praznike, naziv i objave, i reći vam šta je pokvareno. Besplatno i bez obaveze.
+              <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl leading-relaxed md:leading-relaxed max-w-[28em] mx-auto text-pretty">
+                Pošaljite link do profila. Za 15 minuta kažemo da li su radno vreme, naziv, kategorija i objave u redu.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Link
                   href="/kontakt"
                   className="bg-wine hover:bg-wine-bright text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base"
                 >
-                  Besplatna provera GBP profila
+                  Zakažite besplatnu konsultaciju
                 </Link>
                 <Link
                   href="/usluge/google-business-profil"
                   className="border border-ink-border-strong hover:border-wine text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base"
                 >
-                  Pogledaj uslugu
+                  Pogledajte uslugu
                 </Link>
               </div>
             </div>
+
+            {/* Izvori, isti oblik kao u vodiču za GBP (P4-1). */}
+            <div className="bg-ink-bg p-4 md:p-8 rounded-xl border border-ink-border">
+              <h3 className="text-ink-muted uppercase text-xs md:text-sm tracking-widest font-bold mb-3">Izvori</h3>
+              <ul className="space-y-2 text-sm m-0 list-none pl-0 max-w-[32em]">
+                {izvori.map((izvor) => (
+                  <li key={izvor.url}>
+                    <a href={izvor.url} target="_blank" rel="noopener noreferrer" className="text-ink-muted hover:text-wine-text focus-visible:text-wine-text underline decoration-ink-border underline-offset-4 transition-colors">
+                      {`${izvor.naziv} →`}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* Related links */}
-          <div className="mt-12 p-6 bg-ink-surface border border-ink-border rounded-2xl">
-            <h3 className="font-display font-medium text-ink-text mb-4">Povezani tekstovi</h3>
+          {/* Related links: tekst u osi sa člankom (P4-1, #29). */}
+          <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
+            <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2">
-              <li><Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text hover:text-ink-text font-medium">Google Business profili za firme sa više lokacija →</Link></li>
-              <li><Link href="/blog/cena-vodjenja-google-business-profila" className="text-wine-text hover:text-ink-text font-medium">Cena vođenja Google Business Profila u Srbiji →</Link></li>
-              <li><Link href="/usluge/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Vođenje Google Business profila, naša usluga →</Link></li>
+<li><Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text hover:text-ink-text font-medium">Google Business profile za više lokacija →</Link></li>
+<li><Link href="/blog/cena-vodjenja-google-business-profila" className="text-wine-text hover:text-ink-text font-medium">Google Business profile cena: šta plaćate mesečno →</Link></li>
+<li><Link href="/usluge/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Agencija za Google Business profil, naša usluga →</Link></li>
             </ul>
           </div>
 
-          {/* Newsletter */}
+          {/* Newsletter: traka od jednog reda (vizuelna provera, krug 7, ispravka 3). */}
           <div className="mt-12 py-8 border-t border-b border-ink-border flex flex-col md:flex-row items-center md:items-start justify-between gap-6 text-center md:text-left">
             <div className="md:max-w-xs">
               <p className="font-mono text-xs uppercase tracking-widest text-wine-text mb-1">
@@ -436,7 +445,7 @@ export default function GbpZaApotekePage() {
               href="/blog"
               className="text-wine-text font-medium hover:text-ink-text transition text-sm md:text-base flex items-center justify-center gap-2 min-h-[44px]"
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
               </svg>
               Nazad na sve blogove
