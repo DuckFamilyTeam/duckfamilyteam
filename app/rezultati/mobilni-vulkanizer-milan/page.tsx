@@ -150,7 +150,8 @@ export default function MilanCaseStudyPage() {
               <li className="flex gap-4 items-start">
                 <span className="mt-1 w-2 h-2 rounded-full bg-wine-bright flex-shrink-0" />
                 <p className="text-ink-text leading-relaxed text-pretty">
-                  <Link href="/usluge/google-ads" className="font-medium text-wine-text hover:text-ink-text">Google Ads kampanje</Link>, svakodnevno pratimo i optimizujemo kampanju, budžet i ključne reči.
+                  <Link href="/usluge/google-ads" className="font-medium text-wine-text hover:text-ink-text">Google Ads kampanje</Link>, svakodnevno pratimo i optimizujemo kampanju, budžet i ključne reči. Šta se za servise na terenu podešava drugačije piše na stranici{' '}
+                  <Link href="/usluge/google-ads-za-servise" className="font-medium text-wine-text hover:text-ink-text">Google Ads za servise</Link>.
                 </p>
               </li>
               <li className="flex gap-4 items-start">

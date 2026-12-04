@@ -269,7 +269,8 @@ export default function GoogleAdsPage() {
             {/* N-034: drugi stvaran slučaj, ranije bez dolaznog linka sa usluge. */}
             <p className={P}>
               Kako smo Specijaltehniku popravili kampanju koja je počela da troši na pogrešne pozive opisali smo u tekstu{' '}
-              <Link href="/blog/google-ads-servis-bele-tehnike-pogresne-pretrage" className={LINK}>Google Ads za servis bele tehnike</Link>.
+              <Link href="/blog/google-ads-servis-bele-tehnike-pogresne-pretrage" className={LINK}>Google Ads za servis bele tehnike</Link>. Kako kampanju podešavamo za servise koji izlaze na teren piše na stranici{' '}
+              <Link href="/usluge/google-ads-za-servise" className={LINK}>Google Ads za servise</Link>.
             </p>
           </section>
 

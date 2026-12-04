@@ -24,7 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/usluge/google-ads`,
-      lastModified: new Date('2026-11-27'),
+      // 2026-12-03: link na /usluge/google-ads-za-servise (P5).
+      lastModified: new Date('2026-12-03'),
       changeFrequency: 'monthly',
       priority: 0.95,
     },
@@ -41,6 +42,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      // Nova stranica P5 (2026-12-03), podstranica usluge Google Ads.
+      url: `${baseUrl}/usluge/google-ads-za-servise`,
+      lastModified: new Date('2026-12-03'),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/rezultati`,
       lastModified: new Date('2026-10-09'),
       changeFrequency: 'monthly',
@@ -48,7 +56,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/rezultati/mobilni-vulkanizer-milan`,
-      lastModified: new Date('2026-11-27'),
+      // 2026-12-03: link na /usluge/google-ads-za-servise (P5).
+      lastModified: new Date('2026-12-03'),
       changeFrequency: 'monthly',
       priority: 0.85,
     },

@@ -13,6 +13,7 @@
 ## Usluge
 
 - [Google Ads](https://www.duckfamilyteam.online/usluge/google-ads): Kampanje fokusirane na pozive i konverzije. Mesečno vođenje 150 evra, jednokratna postavka kampanje 70 evra po kampanji.
+- [Google Ads za servise](https://www.duckfamilyteam.online/usluge/google-ads-za-servise): Za servise koji idu kod kupca: oglas samo u delovima grada gde servis radi, u njegovom radnom vremenu, sa dva primera iz Beograda (Mobilni Vulkanizer Milan i Specijaltehnik). Vođenje 150 evra mesečno.
 - [Google Business profil](https://www.duckfamilyteam.online/usluge/google-business-profil): Jednokratna postavka i verifikacija profila 100 evra. Mesečno vođenje 50 evra: 2 objave i 1 fotografija nedeljno, odgovaranje na recenzije i lokalni SEO.
 - [Izrada sajtova](https://www.duckfamilyteam.online/usluge/izrada-sajtova): Next.js i Astro sajtovi sa ugrađenom SEO optimizacijom. Cena zavisi od tipa firme, od 180 do 490 evra, a održavanje sajta je 30 evra mesečno.
 

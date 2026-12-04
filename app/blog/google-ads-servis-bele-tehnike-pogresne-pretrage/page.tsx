@@ -278,6 +278,7 @@ export default function SlucajSpecijaltehnikPage() {
               <li><Link href="/blog/koliko-kosta-google-ads" className="text-wine-text hover:text-ink-text font-medium">Google oglašavanje cena: kako se računa budžet →</Link></li>
               <li><Link href="/rezultati/mobilni-vulkanizer-milan" className="text-wine-text hover:text-ink-text font-medium">Slučaj Mobilni Vulkanizer Milan →</Link></li>
               <li><Link href="/usluge/google-ads" className="text-wine-text hover:text-ink-text font-medium">Vođenje Google Ads kampanja, naša usluga →</Link></li>
+              <li><Link href="/usluge/google-ads-za-servise" className="text-wine-text hover:text-ink-text font-medium">Google Ads za servise →</Link></li>
             </ul>
           </div>
 
