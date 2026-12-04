@@ -136,7 +136,7 @@ export default function ONamaPage() {
               (krug 8, 9, 10, preostala ispravka 2): o-nama nije imalo ništa
               osim heroja i sertifikata. Namerno DRUGAČIJA kompozicija od
               vertikalne linije sa tačkama „Naš proces“ na početnoj i od ravne
-              liste kartica „Kako vodimo kampanju“ na /usluge/google-ads:
+              liste kartica „Kako radimo kao Google Ads agencija“ na /usluge/google-ads:
               horizontalna traka od 4 koraka, veliki serifni broj i sitna
               ručno iscrtana wine linija (isti potez kao PodvucenaRec) kao
               razdelnik — signature element ovde prvi put služi kao razdelnik

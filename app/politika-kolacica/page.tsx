@@ -44,7 +44,7 @@ const kolacici = [
     naziv: 'cookie_consent',
     vrsta: 'Neophodan (localStorage)',
     svrha: 'Pamti da ste prihvatili ili odbili analitičke kolačiće, da vas baner ne pita ponovo.',
-    trajanje: 'Dok ga ne obrišete iz browsera',
+    trajanje: 'Dok ga ne obrišete iz browsera',
   },
   {
     naziv: `_ga, ${ga4SesijskiKolacic}`,

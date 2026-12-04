@@ -148,7 +148,7 @@ export default function SlucajSpecijaltehnikPage() {
           {/* Content */}
           <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
             <p className="leading-relaxed max-w-[32em] text-pretty">
-              Specijaltehnik popravlja Siemens i Bosch uređaje. Google oglašavanje je pokrenuo sam, preko preporuke na Google Business profilu, i dobio Performance Max kampanju. Nalog smo preuzeli u maju 2026.
+              Specijaltehnik je servis bele tehnike za Siemens i Bosch uređaje. Google Ads oglašavanje je pokrenuo sam, preko preporuke na Google Business profilu, i dobio Performance Max kampanju. Nalog smo preuzeli u maju 2026.
             </p>
 
             <div className="space-y-4 md:space-y-6">
@@ -230,7 +230,7 @@ export default function SlucajSpecijaltehnikPage() {
 
             <div className="space-y-4 md:space-y-6">
               <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance">
-                Šta iz toga sledi
+                Šta iz toga sledi za Google&nbsp;Ads servisa bele tehnike
               </h2>
               <ol className="list-decimal pl-6 space-y-3 leading-relaxed max-w-[32em] text-pretty">
                 <li>Procenat uz Google-⁠ov predlog govori o oceni naloga, a ne o zaradi.</li>

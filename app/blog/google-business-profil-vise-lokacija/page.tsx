@@ -7,6 +7,7 @@ import Footer from '@/components/Footer'
 import NewsletterForm from '@/components/NewsletterForm'
 import Potpis from '@/components/Potpis'
 import { gbpOsnovnaCena, gbpPostavkaCena } from '@/lib/cenaPodaci'
+import { OG_SLIKE } from '@/lib/og'
 
 /**
  * P4-10 (2026-12-03): tekst po odobrenom nacrtu iz tekstovi.md (N-038). Ranija verzija je
@@ -32,14 +33,8 @@ export const metadata: Metadata = {
     publishedTime: '2026-10-05',
     modifiedTime: '2026-12-03',
     authors: ['Duck Family Team'],
-    images: [
-      {
-        url: 'https://www.duckfamilyteam.online/img/blog/gbp-vise-lokacija.svg',
-        width: 1200,
-        height: 630,
-        alt: 'Jedan brend povezan sa četiri odvojena profila na mapi',
-      },
-    ],
+    // SVG se pri deljenju ne prikazuje (QA Q12), pa ide zajednička slika sajta.
+    images: OG_SLIKE,
   },
 }
 

@@ -309,7 +309,7 @@ export default function IzradaSajtovaPage() {
           <section className="mb-20">
             <PotezRazdelnik className="mb-4" />
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10 text-balance">
-              Pitanja o izradi sajtova
+              Pitanja o izradi sajtova u Beogradu
             </h2>
             <FaqAccordion
               pitanja={faqPitanja.mainEntity.map((item) => ({

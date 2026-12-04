@@ -166,7 +166,7 @@ export default function KolikoKostaIzradaSajtaPage() {
             </h1>
             <Potpis className="mx-auto -mt-1 mb-6 md:mb-7" />
             <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed text-pretty">
-              Dve ponude za „isti sajt“ mogu da se razlikuju nekoliko puta, i obe mogu biti poštene. Razlika je u tome šta je ušlo u cenu, a šta stiže kasnije.
+              Dve ponude za izradu „istog sajta“ mogu da se razlikuju nekoliko puta u ceni, i obe mogu biti poštene. Razlika je u tome šta je ušlo u cenu, a šta stiže kasnije.
             </p>
             {/* Autor u svom redu ispod 640 px, pa datum i vreme čitanja zajedno u jednom.
                 Ranije je razdelnik „·" završavao ili počinjao red na telefonu
@@ -254,8 +254,8 @@ export default function KolikoKostaIzradaSajtaPage() {
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
-                Šta pomera cenu izrade
+              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance">
+                Šta pomera cenu izrade sajta
               </h2>
               <p className="leading-relaxed max-w-[32em] text-pretty">
                 Sama izrada nije jedna cifra ni kod nas. Pomeraju je četiri stvari, ovim redom po težini.

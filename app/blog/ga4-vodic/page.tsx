@@ -235,7 +235,7 @@ export default function GA4VodicPage() {
             </div>
 
             <div className="space-y-4 md:space-y-6">
-              <h2 className={H2}>Podešavanje GA4 korak po korak</h2>
+              <h2 className={H2}>GA4 vodič za podešavanje, korak po korak</h2>
               <p className={P}>
                 Pre nego što gledate bilo kakve brojeve, GA4 mora da bude dobro podešen. Mnoge firme imaju kod na sajtu, ali mere pogrešne stvari ili nemaju označen nijedan ključni događaj.
               </p>

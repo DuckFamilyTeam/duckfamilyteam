@@ -207,7 +207,7 @@ export default function GoogleAdsTrosakPage() {
 
             {/* RAZLOG 3 */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className={H2}>3. Kampanja ne zna šta je za vas uspeh</h2>
+              <h2 className={H2}>3. Google Ads troši novac jer ne zna šta je za vas konverzija</h2>
               <p className={P}>
                 Ako konverzije nisu podešene, automatsko licitiranje nema na čemu da uči. Kampanja onda juri klikove, a ne pozive i upite, pa dobijete mnogo poseta i malo posla.
               </p>

@@ -99,7 +99,7 @@ export default function CenePage() {
               Cenovnik <span className="whitespace-nowrap">i <PodvucenaRec>kalkulator</PodvucenaRec></span> za vašu firmu
             </h1>
             <p className="text-lg text-ink-muted leading-relaxed max-w-[34em] text-pretty">
-              Izaberite uslugu i uključite ono što vam treba. Ukupan iznos se menja odmah, pre nego što nam se javite.
+              Cenovnik za sve tri usluge je ispod: izaberite uslugu i uključite ono što vam treba. Ukupan iznos se menja odmah, pre nego što nam se javite.
             </p>
           </section>
 
@@ -115,7 +115,7 @@ export default function CenePage() {
           <section className="mb-16">
             <PotezRazdelnik className="mb-4" />
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-4 text-balance">
-              Šta stoji iza ovih cena
+              Šta stoji iza ovog cenovnika
             </h2>
             <p className="text-lg text-ink-muted leading-relaxed mb-6 max-w-[34em] text-pretty">
               Za svaku uslugu smo posebno opisali šta plaćate i šta u cenu ne ulazi.

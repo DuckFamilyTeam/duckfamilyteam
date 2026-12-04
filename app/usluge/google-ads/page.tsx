@@ -280,7 +280,7 @@ export default function GoogleAdsPage() {
           <section className="mb-20">
             <PotezRazdelnik className="mb-4" />
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10 text-balance">
-              Kako vodimo kampanju
+              Kako radimo kao Google Ads agencija
             </h2>
             <ListaBezOkvira stavke={proces} oblik="koraci" />
           </section>
