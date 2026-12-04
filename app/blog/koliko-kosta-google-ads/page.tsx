@@ -138,14 +138,14 @@ export default function KolikoKostaGoogleAdsPage() {
           </nav>
 
           {/* Header */}
-          <div className="text-center mb-12 md:mb-16">
+          <div className="text-center mb-16 md:mb-20">
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
               Google Ads · cena
             </span>
             <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
               {NASLOV}
             </h1>
-            <Potpis className="mx-auto -mt-1 mb-8" />
+            <Potpis className="mx-auto -mt-1 mb-6 md:mb-7" />
             <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
               Prosečna cena klika za Srbiju ne postoji. Svaka cifra koju vidite kao „prosek za naše tržište“ je neko lepo zaokružio. Evo kako da izvučete svoju.
             </p>
@@ -492,7 +492,7 @@ export default function KolikoKostaGoogleAdsPage() {
               <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-3">
                 Izvori za tvrdnje o naplati i budžetu
               </strong>
-              <ul className="space-y-2 text-sm m-0 list-none pl-0 max-w-[32em]">
+              <ul className="space-y-2 text-sm m-0 list-none pl-0 max-w-[32em] lista-meta">
                 <li>
                   <a
                     href="https://support.google.com/google-ads/answer/1704443"
@@ -577,7 +577,7 @@ export default function KolikoKostaGoogleAdsPage() {
           {/* Tekst u osi sa člankom (P4-1, #29). */}
           <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
             <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2 lista-meta">
               <li><Link href="/blog/google-ads-trosak" className="text-wine-text hover:text-ink-text font-medium">Zašto Google Ads troši novac bez konverzija →</Link></li>
               <li><Link href="/blog/ga4-vodic" className="text-wine-text hover:text-ink-text font-medium">GA4 vodič za preduzetnike →</Link></li>
               <li><Link href="/usluge/google-ads" className="text-wine-text hover:text-ink-text font-medium">Vođenje Google Ads kampanja, naša usluga →</Link></li>

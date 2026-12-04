@@ -9,6 +9,7 @@ import { gbpOsnovnaCena, gbpPostavkaCena, gbpDodatak, formatEvra } from '@/lib/c
 import PodvucenaRec from '@/components/PodvucenaRec'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
 import ListaBezOkvira from '@/components/ListaBezOkvira'
+import { OG_SLIKE } from '@/lib/og'
 
 /**
  * Tekst prepisan 2026-11-28 (P4-2, nalazi N-015 do N-018, N-022, N-024, N-030, N-040).
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.duckfamilyteam.online/usluge/google-business-profil',
   },
   openGraph: {
+    images: OG_SLIKE,
     title: 'Agencija za Google Business profil u Beogradu',
     description: OPIS,
     url: 'https://www.duckfamilyteam.online/usluge/google-business-profil',

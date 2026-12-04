@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import CookieSettingsButton from '@/components/CookieSettingsButton'
 import { GA_MEASUREMENT_ID } from '@/lib/analytics'
+import { OG_SLIKE } from '@/lib/og'
 
 const url = 'https://www.duckfamilyteam.online/politika-kolacica'
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     'Koje kolačiće sajt Duck Family Team koristi, čemu služe, koliko traju i kako da u svakom trenutku promenite ili povučete svoj pristanak.',
   alternates: { canonical: url },
   openGraph: {
+    images: OG_SLIKE,
     title: 'Politika kolačića | Duck Family Team',
     description: 'Spisak kolačića, njihova svrha i trajanje, i kako da promenite izbor.',
     url,
@@ -49,7 +51,8 @@ const kolacici = [
     vrsta: 'Analitički (Google Analytics 4)',
     svrha:
       'Razlikuje posetioce i sesije, da bismo videli koje stranice se čitaju i odakle ljudi dolaze.',
-    trajanje: '2 godine (_ga), 2 godine (_ga_*)',
+    // Nelomljivi razmaci: red sme da se prelomi samo između dve vrednosti (QA R3).
+    trajanje: '2 godine (_ga), 2 godine (_ga_*)',
   },
 ]
 
@@ -65,7 +68,7 @@ export default function PolitikaKolacicaPage() {
         id="glavni-sadrzaj"
         className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-6 md:px-12"
       >
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto pravni-tekst">
           <nav
             className="mb-8 font-mono text-xs text-ink-muted flex items-center gap-2 uppercase tracking-widest"
             aria-label="Breadcrumb"
@@ -100,7 +103,27 @@ export default function PolitikaKolacicaPage() {
 
             <section className="space-y-4">
               <h2 className="font-display font-medium text-2xl text-ink-text">Spisak</h2>
-              <div className="overflow-x-auto">
+              {/* Ispod 600 px četiri kolone ne staju (12b, #138): isti podaci kao kartice. */}
+              <ul className="min-[600px]:hidden border-t border-ink-border-strong">
+                {kolacici.map((k) => (
+                  <li key={k.naziv} className="border-b border-ink-border py-4 text-sm">
+                    <h3 className="font-mono text-xs text-ink-text break-words">{k.naziv}</h3>
+                    <dl className="mt-3 space-y-2">
+                      {[
+                        ['Vrsta', k.vrsta],
+                        ['Svrha', k.svrha],
+                        ['Trajanje', k.trajanje],
+                      ].map(([oznaka, vrednost]) => (
+                        <div key={oznaka}>
+                          <dt className="font-medium text-ink-text">{oznaka}</dt>
+                          <dd>{vrednost}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+              <div className="hidden min-[600px]:block overflow-x-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead>
                     <tr className="border-b border-ink-border-strong text-ink-text text-left">
@@ -116,7 +139,7 @@ export default function PolitikaKolacicaPage() {
                         <td className="py-3 pr-4 font-mono text-xs text-ink-text">{k.naziv}</td>
                         <td className="py-3 pr-4">{k.vrsta}</td>
                         <td className="py-3 pr-4">{k.svrha}</td>
-                        <td className="py-3 whitespace-nowrap">{k.trajanje}</td>
+                        <td className="py-3">{k.trajanje}</td>
                       </tr>
                     ))}
                   </tbody>

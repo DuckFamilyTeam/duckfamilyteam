@@ -5,6 +5,7 @@ import Footer from '@/components/Footer'
 import ContactForm from '@/components/ContactForm'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import { ORGANIZACIJA_ID, TELEFON, TELEFON_PRIKAZ, MEJL, ADRESA_PRIKAZ, RADNO_VREME, RADNO_VREME_PRIKAZ } from '@/lib/firma'
+import { OG_SLIKE } from '@/lib/og'
 
 // P4-8 (2026-12-02): tekst po odobrenom nacrtu iz tekstovi.md (N-054, N-024). Rok od 24 sata
 // i prijem bez najave: odgovori vlasnika (P-14, P-2).
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.duckfamilyteam.online/kontakt',
   },
   openGraph: {
+    images: OG_SLIKE,
     title: 'Kontakt: Duck Family Team, Sremčica, Beograd',
     description: OPIS,
     url: 'https://www.duckfamilyteam.online/kontakt',

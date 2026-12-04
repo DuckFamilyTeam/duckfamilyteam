@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { TELEFON, TELEFON_PRIKAZ, MEJL } from '@/lib/firma'
+import { OG_SLIKE } from '@/lib/og'
 
 const url = 'https://www.duckfamilyteam.online/politika-privatnosti'
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     'Koje podatke Duck Family Team prikuplja preko sajta, zašto, koliko dugo ih čuva, kome ih prosleđuje i koja su vaša prava po Zakonu o zaštiti podataka.',
   alternates: { canonical: url },
   openGraph: {
+    images: OG_SLIKE,
     title: 'Politika privatnosti | Duck Family Team',
     description: 'Koje podatke prikupljamo, zašto, koliko dugo ih čuvamo i koja su vaša prava.',
     url,
@@ -42,7 +44,7 @@ export default function PolitikaPrivatnostiPage() {
         id="glavni-sadrzaj"
         className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-6 md:px-12"
       >
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto pravni-tekst">
           <nav
             className="mb-8 font-mono text-xs text-ink-muted flex items-center gap-2 uppercase tracking-widest"
             aria-label="Breadcrumb"

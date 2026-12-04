@@ -2,8 +2,8 @@
  * Cloudflare Turnstile, serverska provera tokena.
  *
  * Uključuje se SAMO kad su postavljene obe promenljive (Vercel → Settings →
- * Environment Variables): `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (javan, ide u browser)
- * i `TURNSTILE_SECRET_KEY` (samo server). Ako fali bilo koja, provera se
+ * Environment Variables): javni ključ sajta (ide u browser) i tajni ključ
+ * (samo server), imena su u `.env.example`. Ako fali bilo koja, provera se
  * preskače, jer bi sa samo tajnim ključem server tražio token koji browser
  * nikad ne šalje, pa bi svaka forma pala. Vidi `.env.example`.
  *

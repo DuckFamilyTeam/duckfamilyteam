@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import { ORGANIZACIJA_ID, RADNO_VREME } from '@/lib/firma'
+import { OG_SLIKE } from '@/lib/og'
 
 // P4-7 (2026-12-01): tekst po odobrenom nacrtu iz tekstovi.md (N-053), sa podacima vlasnika
 // (P-13): šest klijenata, bez godine početka rada, ime od porodičnog nadimka Pače.
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.duckfamilyteam.online/o-nama',
   },
   openGraph: {
+    images: OG_SLIKE,
     title: 'O nama: Nikola i Anđela Stanković, Duck Family Team',
     description: OPIS,
     url: 'https://www.duckfamilyteam.online/o-nama',

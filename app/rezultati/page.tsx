@@ -7,6 +7,7 @@ import PodvucenaRec from '@/components/PodvucenaRec'
 import BrowserFrame from '@/components/BrowserFrame'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
 import { slucajMilanBrojke } from '@/lib/slucajMilan'
+import { OG_SLIKE } from '@/lib/og'
 
 /**
  * Tekst prepisan 2026-11-29 (P4-4, nalazi N-051, N-034, N-027). Mesta klijenata: odgovor
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.duckfamilyteam.online/rezultati',
   },
   openGraph: {
+    images: OG_SLIKE,
     title: 'Rezultati klijenata | Duck Family Team',
     description: OPIS,
     url: 'https://www.duckfamilyteam.online/rezultati',

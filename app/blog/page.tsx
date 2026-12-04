@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import NewsletterForm from '@/components/NewsletterForm'
 import { blogPosts } from '@/lib/blogPosts'
 import PodvucenaRec from '@/components/PodvucenaRec'
+import { OG_SLIKE } from '@/lib/og'
 
 // P4-9 (2026-12-02): N-048, tekst po odobrenom nacrtu iz tekstovi.md.
 const NASLOV = 'Blog o Google Ads-u, Google profilu i sajtovima'
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   description: OPIS,
   alternates: { canonical: 'https://www.duckfamilyteam.online/blog' },
   openGraph: {
+    images: OG_SLIKE,
     title: NASLOV,
     description: OPIS,
     url: 'https://www.duckfamilyteam.online/blog',

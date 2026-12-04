@@ -402,7 +402,7 @@ export default function GbpZaApotekePage() {
             {/* Izvori, isti oblik kao u vodiču za GBP (P4-1). */}
             <div className="bg-ink-bg p-4 md:p-8 rounded-xl border border-ink-border">
               <h3 className="text-ink-muted uppercase text-xs md:text-sm tracking-widest font-bold mb-3">Izvori</h3>
-              <ul className="space-y-2 text-sm m-0 list-none pl-0 max-w-[32em]">
+              <ul className="space-y-2 text-sm m-0 list-none pl-0 max-w-[32em] lista-meta">
                 {izvori.map((izvor) => (
                   <li key={izvor.url}>
                     <a href={izvor.url} target="_blank" rel="noopener noreferrer" className="text-ink-muted hover:text-wine-text focus-visible:text-wine-text underline decoration-ink-border underline-offset-4 transition-colors">
@@ -417,7 +417,7 @@ export default function GbpZaApotekePage() {
           {/* Related links: tekst u osi sa člankom (P4-1, #29). */}
           <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
             <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2 lista-meta">
 <li><Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text hover:text-ink-text font-medium">Google Business profile za više lokacija →</Link></li>
 <li><Link href="/blog/cena-vodjenja-google-business-profila" className="text-wine-text hover:text-ink-text font-medium">Google Business profile cena: šta plaćate mesečno →</Link></li>
 <li><Link href="/usluge/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Agencija za Google Business profil, naša usluga →</Link></li>

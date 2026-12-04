@@ -9,6 +9,7 @@ import { adsVodjenjeCena, adsStavke, analizaOpcije, formatEvra } from '@/lib/cen
 import PodvucenaRec from '@/components/PodvucenaRec'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
 import ListaBezOkvira from '@/components/ListaBezOkvira'
+import { OG_SLIKE } from '@/lib/og'
 
 /**
  * Tekst prepisan 2026-11-29 (P4-3, nalazi N-022, N-024, N-028, N-034, N-043).
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.duckfamilyteam.online/usluge/google-ads',
   },
   openGraph: {
+    images: OG_SLIKE,
     title: NASLOV,
     description: OPIS,
     url: 'https://www.duckfamilyteam.online/usluge/google-ads',

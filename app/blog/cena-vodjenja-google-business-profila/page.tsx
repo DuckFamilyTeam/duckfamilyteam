@@ -166,14 +166,14 @@ export default function CenaVodjenjaGbpPage() {
           </nav>
 
           {/* Header */}
-          <div className="text-center mb-12 md:mb-16">
+          <div className="text-center mb-16 md:mb-20">
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
               GBP · cena
             </span>
             <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
               {NASLOV}
             </h1>
-            <Potpis className="mx-auto -mt-1 mb-8" />
+            <Potpis className="mx-auto -mt-1 mb-6 md:mb-7" />
             <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
               Profil je besplatan, rad na njemu nije. Ovde je od čega se sastoji mesečni iznos, kako da poredite ponude i koliko naplaćujemo mi.
             </p>
@@ -346,7 +346,7 @@ export default function CenaVodjenjaGbpPage() {
           {/* Related links: tekst u osi sa člankom (P4-1, #29). */}
           <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
             <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2 lista-meta">
               <li><Link href="/blog/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Google Business profil: vodič za lokalne firme →</Link></li>
               <li><Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text hover:text-ink-text font-medium">Google Business profile za više lokacija →</Link></li>
               <li><Link href="/usluge/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Agencija za Google Business profil, naša usluga →</Link></li>

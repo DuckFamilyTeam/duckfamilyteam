@@ -451,9 +451,11 @@ main, header, footer { position: relative; z-index: 2; }
    ══════════════════════════════════════════════════════════════════════ */
 [data-sticky-cta] {
   transform: translate(-50%, 150%);
-  transition: transform 520ms var(--ease-spring);
+  /* Sklonjena pilula nije u redosledu Tab-a (fokus ne sme na element van ekrana). */
+  visibility: hidden;
+  transition: transform 520ms var(--ease-spring), visibility 0s linear 520ms;
 }
-[data-sticky-cta].on { transform: translate(-50%, 0); }
+[data-sticky-cta].on { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
 
 /* ══════════════════════════════════════════════════════════════════════
    ⑪ FAQ — animirano otvaranje native <details> elementa
@@ -479,6 +481,15 @@ nav[aria-label="Breadcrumb"] a {
   padding: 14px 8px;
   margin: -14px -8px;
 }
+/* Liste linkova van rečenice („Povezani tekstovi“, „Izvori“): meta za dodir
+   najmanje 44 px na telefonu i dodirnim ekranima (12c, provera 25). */
+@media (max-width: 767px), (pointer: coarse) {
+  .lista-meta a { display: block; width: fit-content; padding-block: 0.75rem; }
+}
+/* Pravne stranice: pasusi i liste najviše oko 66 znakova u redu (12b, #132).
+   Tabele ostaju u široj koloni. */
+.pravni-tekst p,
+.pravni-tekst ul { max-width: 32em; }
 details[data-faq] svg { transition: transform 320ms var(--ease-spring); }
 details[data-faq][open] svg { transform: rotate(180deg); }
 
@@ -533,6 +544,14 @@ details[data-faq][open] svg { transform: rotate(180deg); }
 /* Lepljiva pilula (z-index 250) bila je preko banera (200) i prekrivala „Odbijam“.
    Dok je baner otvoren, pilula se ne prikazuje. */
 .cc-open [data-sticky-cta] { visibility: hidden; opacity: 0; pointer-events: none; }
+/* Vrlo nizak prozor (npr. 320x256, uvećanje 400%): fiksni baner i zaglavlje su
+   zajedno skrivali fokusirane elemente (WCAG 2.4.11). Baner je tu u toku stranice,
+   na vrhu, ispod zaglavlja, pa ništa ne prekriva. */
+@media (max-height: 319px) {
+  .cc-open .cc-banner { position: relative; z-index: 3; padding-top: 5rem; }
+  .cc-open { scroll-padding-bottom: 0; }
+  .cc-open body { padding-bottom: 0; }
+}
 
 /* ══════════════════════════════════════════════════════════════════════
    ⑭ POTPIS — ručno iscrtana vinska linija ispod H1 na podstranicama
@@ -542,9 +561,10 @@ details[data-faq][open] svg { transform: rotate(180deg); }
 .js .potpis path {
   stroke-dasharray: 140;
   stroke-dashoffset: 140;
-  animation: dft-draw 720ms var(--ease-out) 200ms forwards;
+  animation: dft-draw 400ms var(--ease-out) 100ms forwards;
 }
-@media (prefers-reduced-motion: reduce) {
+/* Kao i ostali uvod: najviše 600 ms, a na telefonu isključen (12c, provera 23). */
+@media (prefers-reduced-motion: reduce), (max-width: 767px) {
   .js .potpis path { animation: none; stroke-dashoffset: 0; }
 }
 

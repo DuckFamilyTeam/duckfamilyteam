@@ -146,6 +146,27 @@ export default function MotionRuntime() {
     const stepsFill = document.querySelector<HTMLElement>('[data-steps-fill]')
     const steps = document.querySelector<HTMLElement>('[data-steps]')
     const stickyCta = document.querySelector<HTMLElement>('[data-sticky-cta]')
+    const podnozje = document.querySelector<HTMLElement>('footer')
+
+    // Pilula se sklanja čim podnožje uđe u kadar (tu su forma i pravi CTA) i kad
+    // bi prekrila element koji ima vidljiv fokus (WCAG 2.4.11). Mere se uzimaju
+    // iz `offsetWidth/Height`, na koje pomeraj pilule van ekrana ne utiče.
+    const pilulaSmeta = (pilula: HTMLElement) => {
+      if (podnozje && podnozje.getBoundingClientRect().top < window.innerHeight) return true
+      const el = document.activeElement
+      if (!(el instanceof HTMLElement) || el === document.body || !el.matches(':focus-visible')) return false
+      const r = el.getBoundingClientRect()
+      const levo = (window.innerWidth - pilula.offsetWidth) / 2
+      const dole = window.innerHeight - 20 // `bottom-5`
+      const gore = dole - pilula.offsetHeight
+      const okvir = 8 // okvir fokusa
+      return (
+        r.bottom + okvir > gore &&
+        r.top - okvir < dole &&
+        r.right + okvir > levo &&
+        r.left - okvir < levo + pilula.offsetWidth
+      )
+    }
 
     let queued = false
 
@@ -181,7 +202,11 @@ export default function MotionRuntime() {
       if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`
       if (header) header.dataset.stuck = y > 40 ? 'true' : 'false'
       if (stickyCta) {
-        const show = y > window.innerHeight * 1.15 && y < max - 400
+        const el = document.activeElement
+        const fokusUPiluli = !!el && stickyCta.contains(el) && el.matches(':focus-visible')
+        // Dok je na piluli vidljiv fokus, ostaje i posle skrola na vrh (taster Home).
+        // Posle klika mišem ili dodira važe obična pravila, da ne stoji preko podnožja.
+        const show = fokusUPiluli || (y > window.innerHeight * 1.15 && !pilulaSmeta(stickyCta))
         stickyCta.classList.toggle('on', show)
       }
 
@@ -209,9 +234,14 @@ export default function MotionRuntime() {
 
     window.addEventListener('scroll', request, { passive: true })
     window.addEventListener('resize', request, { passive: true })
+    // Fokus može da se pomeri i bez skrola, pa se pilula proverava i tada.
+    document.addEventListener('focusin', request)
+    document.addEventListener('focusout', request)
     cleanups.push(() => {
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
+      document.removeEventListener('focusin', request)
+      document.removeEventListener('focusout', request)
     })
 
     request()

@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     url,
     type: 'article',
     publishedTime: '2026-10-08',
-    modifiedTime: '2026-10-08',
+    modifiedTime: '2026-12-02',
     authors: ['Duck Family Team'],
     images: [
       {
@@ -78,7 +78,7 @@ const articleSchema = {
     'Od čega zavisi cena izrade sajta, šta se plaća posebno (domen, hosting, održavanje, sadržaj) i kako da uporedite dve ponude.',
   image: 'https://www.duckfamilyteam.online/img/blog/koliko-kosta-izrada-sajta.jpg',
   datePublished: '2026-10-08',
-  dateModified: '2026-10-08',
+  dateModified: '2026-12-02',
   wordCount: 1400,
   author: {
     '@type': 'Organization',
@@ -157,14 +157,14 @@ export default function KolikoKostaIzradaSajtaPage() {
           </nav>
 
           {/* Header */}
-          <div className="text-center mb-12 md:mb-16">
+          <div className="text-center mb-16 md:mb-20">
             <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
               Izrada sajtova
             </span>
             <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
               Koliko košta izrada sajta u Srbiji, i šta ulazi u cenu
             </h1>
-            <Potpis className="mx-auto -mt-1 mb-8" />
+            <Potpis className="mx-auto -mt-1 mb-6 md:mb-7" />
             <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed text-pretty">
               Dve ponude za „isti sajt“ mogu da se razlikuju nekoliko puta, i obe mogu biti poštene. Razlika je u tome šta je ušlo u cenu, a šta stiže kasnije.
             </p>
@@ -406,7 +406,7 @@ export default function KolikoKostaIzradaSajtaPage() {
               <strong className="text-ink-muted uppercase text-xs md:text-sm tracking-widest block mb-3">
                 Izvori
               </strong>
-              <ul className="space-y-2 text-sm md:text-base m-0 list-none pl-0">
+              <ul className="space-y-2 text-sm md:text-base m-0 list-none pl-0 lista-meta">
                 <li>
                   <a
                     href="https://developers.google.com/search/docs/appearance/page-experience"
@@ -460,7 +460,7 @@ export default function KolikoKostaIzradaSajtaPage() {
           {/* Related links */}
           <div className="mt-12 p-6 bg-ink-surface border border-ink-border rounded-2xl">
             <h3 className="font-display font-medium text-ink-text mb-4">Povezani tekstovi</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2 lista-meta">
               <li><Link href="/usluge/izrada-sajtova" className="text-wine-text hover:text-ink-text font-medium">Izrada sajtova, naša usluga →</Link></li>
               <li><Link href="/blog/astro-sajtovi" className="text-wine-text hover:text-ink-text font-medium">Astro sajt ili Next.js: kada šta izabrati? →</Link></li>
               <li><Link href="/blog/koliko-kosta-google-ads" className="text-wine-text hover:text-ink-text font-medium">Google oglašavanje cena: kako se računa budžet →</Link></li>

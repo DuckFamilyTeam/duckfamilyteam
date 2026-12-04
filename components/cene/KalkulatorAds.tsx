@@ -61,7 +61,7 @@ export default function KalkulatorAds() {
               +{postavkaStavka.cena.toLocaleString('sr-RS')} € po kampanji
             </span>
           </span>
-          <span className="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-ink-border-strong bg-ink-bg transition-colors has-[:checked]:bg-wine has-[:checked]:border-wine">
+          <span className="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-ink-border-strong bg-ink-bg transition-colors has-[:checked]:bg-wine has-[:checked]:border-wine has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine-text">
             <input
               id="ads-postavka-prekidac"
               type="checkbox"

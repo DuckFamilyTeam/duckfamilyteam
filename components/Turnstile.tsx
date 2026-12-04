@@ -5,8 +5,8 @@ import { useEffect, useRef } from 'react'
 /**
  * Cloudflare Turnstile widget (provera da pošiljalac nije bot).
  *
- * Ne prikazuje se i ne učitava ništa dok `NEXT_PUBLIC_TURNSTILE_SITE_KEY` nije
- * postavljen (vrednost se upisuje u bundle pri build-u, pa posle dodavanja
+ * Ne prikazuje se i ne učitava ništa dok javni ključ sajta (vidi `.env.example`)
+ * nije postavljen (vrednost se upisuje u bundle pri build-u, pa posle dodavanja
  * ključa na Vercelu treba novi deploy). Serverska strana: `lib/turnstile.ts`.
  *
  * Skripta se učitava tek kad forma priđe ekranu ILI kad posetilac prvi put

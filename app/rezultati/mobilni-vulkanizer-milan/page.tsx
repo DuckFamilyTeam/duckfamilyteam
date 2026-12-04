@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import BrowserFrame from '@/components/BrowserFrame'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
+import { OG_SLIKE } from '@/lib/og'
 
 export const metadata: Metadata = {
   title: 'Slučaj: Mobilni Vulkanizer Milan',
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.duckfamilyteam.online/rezultati/mobilni-vulkanizer-milan',
   },
   openGraph: {
+    images: OG_SLIKE,
     title: 'Slučaj: Mobilni Vulkanizer Milan | Duck Family Team',
     description: '306 odsto povraćaja na uloženo za pet meseci, po našem obračunu na osnovu brojki klijenta.',
     url: 'https://www.duckfamilyteam.online/rezultati/mobilni-vulkanizer-milan',

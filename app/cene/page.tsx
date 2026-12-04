@@ -7,6 +7,7 @@ import CenaKalkulator from '@/components/cene/CenaKalkulator'
 import { adsVodjenjeCena, gbpOsnovnaCena, paketSveNaJednomMestu, sajtCenaMax, sajtCenaMin } from '@/lib/cenaPodaci'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
+import { OG_SLIKE } from '@/lib/og'
 
 // P4-8 (2026-12-02): tekst po odobrenom nacrtu iz tekstovi.md (N-055). Iznosi se čitaju iz
 // lib/cenaPodaci.ts.
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.duckfamilyteam.online/cene',
   },
   openGraph: {
+    images: OG_SLIKE,
     title: 'Cenovnik i kalkulator cena | Duck Family Team',
     description: OPIS,
     url: 'https://www.duckfamilyteam.online/cene',

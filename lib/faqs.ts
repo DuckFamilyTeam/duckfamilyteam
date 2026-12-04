@@ -33,7 +33,7 @@ export const homeFaqs: Faq[] = [
   {
     question: 'Radite li sa manjim biznisima?',
     answer:
-      'Da. Svi naši klijenti su male lokalne firme: mobilni vulkanizer, servis bele tehnike, kozmetički salon, salon za nokte i tepih servis.',
+      'Da. Među našim klijentima su male lokalne firme: mobilni vulkanizer, servis bele tehnike, kozmetički salon, salon za nokte i tepih servis.',
   },
   // „Koliko dugo traje izrada sajta?" i „Već imam sajt..." uklonjeni sa početne 2026-11-29
   // (P4-4, N-023): ista pitanja postoje na /usluge/izrada-sajtova.

@@ -8,6 +8,7 @@ import PhoneCta from '@/components/PhoneCta'
 import MapaServisa from '@/components/MapaServisa'
 import { ORGANIZACIJA_ID, SITE_URL } from '@/lib/firma'
 import { adsVodjenjeCena } from '@/lib/cenaPodaci'
+import { OG_SLIKE } from '@/lib/og'
 
 /**
  * Nova stranica P5 (run „SEO prepravka, fokus Beograd"). Tekst odobren 2026-12-03
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   title: { absolute: NASLOV },
   description: OPIS,
   alternates: { canonical: URL_STRANE },
-  openGraph: { title: NASLOV, description: OPIS, url: URL_STRANE, type: 'website' },
+  openGraph: { images: OG_SLIKE, title: NASLOV, description: OPIS, url: URL_STRANE, type: 'website' },
 }
 
 const serviceSchema = {

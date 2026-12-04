@@ -104,11 +104,10 @@ export const metadata: Metadata = {
     description:
       'Google Ads kampanje, Google Business profil i sajtovi za lokalne firme iz Beograda, sa mesečnim izveštajem u PDF-u.',
   },
+  // Naslov i opis za Twitter namerno nisu ovde: Next ih tada preuzima iz
+  // `openGraph` svake stranice, umesto da sve stranice nose naslov početne.
   twitter: {
     card: 'summary_large_image',
-    title: 'Duck Family Team | Marketing agencija Beograd',
-    description:
-      'Google Ads kampanje, Google Business profil i sajtovi za lokalne firme iz Beograda, sa mesečnim izveštajem u PDF-u.',
   },
   // Namerno bez `alternates.canonical` na nivou layouta: taj canonical nasleđuje
   // SVAKA stranica koja ne postavi sopstveni, pa je npr. 404 stranica tvrdila da

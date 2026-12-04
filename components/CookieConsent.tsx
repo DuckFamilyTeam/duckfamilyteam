@@ -71,8 +71,30 @@ function setOpen(open: boolean) {
 export default function CookieConsent() {
   const [current, setCurrent] = useState<'granted' | 'denied' | null>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const okidacRef = useRef<HTMLElement | null>(null)
+
+  // Zatvaranje skriva dugme sa fokusom, pa bi fokus pao na body i sledeći Tab
+  // krenuo od vrha strane (12c, WCAG 2.4.3). Vraća se na dugme koje je otvorilo
+  // baner. Ako je posetilac u međuvremenu otišao fokusom negde drugde, ne dira se.
+  const close = useCallback(() => {
+    const aktivan = document.activeElement
+    const izBanera =
+      !aktivan || aktivan === document.body || !!panelRef.current?.contains(aktivan)
+    const okidac = okidacRef.current
+    okidacRef.current = null
+    setOpen(false)
+    if (izBanera && okidac?.isConnected) okidac.focus()
+  }, [])
 
   const open = useCallback(() => {
+    const aktivan = document.activeElement
+    if (
+      aktivan instanceof HTMLElement &&
+      aktivan !== document.body &&
+      !panelRef.current?.contains(aktivan)
+    ) {
+      okidacRef.current = aktivan
+    }
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
       setCurrent(stored === 'granted' ? 'granted' : stored === 'denied' ? 'denied' : null)
@@ -114,19 +136,19 @@ export default function CookieConsent() {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key !== 'Escape') return
       if (!root.classList.contains(COOKIE_OPEN_CLASS)) return
-      setOpen(false)
+      close()
     }
     document.addEventListener('keydown', onKeyDown)
     return () => {
       ro.disconnect()
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [])
+  }, [close])
 
   function handleChoice(granted: boolean) {
     applyConsent(granted)
     setCurrent(granted ? 'granted' : 'denied')
-    setOpen(false)
+    close()
   }
 
   // Baner je uvek u DOM-u; vidljivost određuje klasa `cc-open` na <html>

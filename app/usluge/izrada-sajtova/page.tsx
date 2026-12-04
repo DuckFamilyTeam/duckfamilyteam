@@ -10,6 +10,7 @@ import BrowserFrame from '@/components/BrowserFrame'
 import { sajtCenaMin, sajtCenaMax, sajtBrojTipovaBiznisa, mesecnoOdrzavanje, formatEvra } from '@/lib/cenaPodaci'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
 import ListaBezOkvira from '@/components/ListaBezOkvira'
+import { OG_SLIKE } from '@/lib/og'
 
 /**
  * Tekst prepisan 2026-11-29 (P4-5, nalazi N-019, N-020, N-022, N-024, N-027). Primarna reč
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.duckfamilyteam.online/usluge/izrada-sajtova',
   },
   openGraph: {
+    images: OG_SLIKE,
     title: NASLOV,
     description: OPIS,
     url: 'https://www.duckfamilyteam.online/usluge/izrada-sajtova',
