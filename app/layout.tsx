@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Fraunces, IBM_Plex_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import CookieConsent from '@/components/CookieConsent'
@@ -32,12 +32,41 @@ import './globals.css'
 // `font-display font-semibold` je postojalo na tačno 2 mesta (broj „306%" na
 // početnoj, 30px, i brojevi u Metrics, 48px) naspram 219 mesta na `font-medium`.
 // Oba su prebačena na `font-medium`. Fraunces sada nosi jednu težinu.
-const fraunces = Fraunces({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['500'],
+//
+// Fontovi su od 2026-12-05 lokalni i isečeni (krug 29, prag fontova ≤ 100 KB).
+// Ranije je next/font/google za latin-ext slao ceo podskup (~43 KB u dva fajla),
+// a sajt iz njega koristi samo č ć š ž đ (velika i mala). Sada: latinični fajl
+// isti kao Google-ov, plus mali fajl samo sa srpskim slovima, sa istim imenom
+// porodice i odvojenim `unicode-range`, kao što je radio Google. Ukupno ~79 KB.
+// Licence i opis izmena: app/fonts/README.md. IBM Plex ima rezervisano ime
+// „Plex“ (OFL), pa isečena kopija nosi ime „Duck Sans“. Vrednosti moraju biti
+// napisane doslovno (next/font ne prima konstante).
+
+const fraunces = localFont({
+  src: './fonts/fraunces-500-latin.woff2',
+  weight: '500',
+  style: 'normal',
   variable: '--font-display',
   display: 'swap',
   preload: true,
+  adjustFontFallback: 'Times New Roman',
+  declarations: [
+    { prop: 'font-family', value: 'fraunces' },
+    { prop: 'unicode-range', value: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+  ],
+})
+const frauncesSr = localFont({
+  src: './fonts/fraunces-500-sr-latin.woff2',
+  weight: '500',
+  style: 'normal',
+  variable: '--font-display-sr',
+  display: 'swap',
+  preload: true,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: 'font-family', value: 'fraunces' },
+    { prop: 'unicode-range', value: 'U+0106-0107, U+010C-010D, U+0110-0111, U+0160-0161, U+017D-017E' },
+  ],
 })
 
 // 600 je dodat 2026-09-27: dugmad (`font-semibold`), `font-bold` i <strong> su
@@ -47,12 +76,46 @@ const fraunces = Fraunces({
 // dugmad na sajtu (`font-semibold`, ~25 mesta), 500 je najčešća težina teksta na
 // sajtu, a 400 je podrazumevana težina pasusa. Nijedna se nije mogla ukloniti bez
 // vidljive štete, za razliku od Fraunces 400 i cele porodice IBM Plex Mono iznad.
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600'],
+const duckSans = localFont({
+  src: './fonts/duck-sans-latin.woff2',
+  weight: '400 600',
+  style: 'normal',
   variable: '--font-sans',
   display: 'swap',
   preload: true,
+  adjustFontFallback: 'Arial',
+  declarations: [
+    { prop: 'font-family', value: 'duckSans' },
+    { prop: 'unicode-range', value: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+  ],
+})
+const duckSansSr = localFont({
+  src: './fonts/duck-sans-sr-latin.woff2',
+  weight: '400 600',
+  style: 'normal',
+  variable: '--font-sans-sr',
+  display: 'swap',
+  preload: true,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: 'font-family', value: 'duckSans' },
+    { prop: 'unicode-range', value: 'U+0106-0107, U+010C-010D, U+0110-0111, U+0160-0161, U+017D-017E' },
+  ],
+})
+// Ćirilica samo za retka mesta (npr. „.срб“ u članku o ceni sajta); ne učitava
+// se unapred, pregledač je preuzima tek kad na strani ima ćiriličnog teksta.
+const duckSansCir = localFont({
+  src: './fonts/duck-sans-sr-cirilica.woff2',
+  weight: '400 600',
+  style: 'normal',
+  variable: '--font-sans-cir',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: 'font-family', value: 'duckSans' },
+    { prop: 'unicode-range', value: 'U+0402, U+0408-040B, U+040F-0418, U+041A-0428, U+0430-0438, U+043A-0448, U+0452, U+0458-045B, U+045F' },
+  ],
 })
 
 // IBM Plex Mono je 2026-09-27 uklonjen u celini radi LCP-a (treća samohostovana
@@ -191,7 +254,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="sr-Latn-RS"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${plexSans.variable}`}
+      className={`${fraunces.variable} ${frauncesSr.variable} ${duckSans.variable} ${duckSansSr.variable} ${duckSansCir.variable}`}
     >
       <head>
         <script
