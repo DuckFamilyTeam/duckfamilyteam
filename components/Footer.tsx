@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import LinkPocetna from '@/components/LinkPocetna'
 import { usePathname } from 'next/navigation'
 import ContactForm from './ContactForm'
 import MapEmbed from './MapEmbed'
@@ -199,9 +200,9 @@ export default function Footer({
           {/* Svih šest stavki donjeg reda je na 390px merilo 16px visine.
               `inline-flex items-center min-h-[44px]` im daje metu za dodir po
               WCAG 2.2, bez promene tipografije i rasporeda. */}
-          <Link href="/" className="inline-flex items-center min-h-[44px] hover:text-ink-text transition">
+          <LinkPocetna className="inline-flex items-center min-h-[44px] hover:text-ink-text transition">
             Početna
-          </Link>
+          </LinkPocetna>
           <Link href="/blog" className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mx-[6.4px] hover:text-ink-text transition">
             Blog
           </Link>

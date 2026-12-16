@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
+import LinkPocetna from '@/components/LinkPocetna'
 import { trackPhoneClick } from '@/lib/analytics'
 import { TELEFON, TELEFON_PRIKAZ } from '@/lib/firma'
 
@@ -115,8 +116,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center">
           {/* min-h 44px: logo-link je merio 40px visine na 390px. Traka ne
               raste, jer je hamburger pored njega već 44px. */}
-          <Link
-            href="/"
+          <LinkPocetna
             className="flex items-center gap-3 flex-shrink-0 group min-h-[44px]"
             onClick={closeMobile}
           >
@@ -133,7 +133,7 @@ export default function Navbar() {
             <span className="font-display font-medium text-lg md:text-xl text-ink-text tracking-tight whitespace-nowrap">
               Duck<span className="text-wine-text">Family</span>Team
             </span>
-          </Link>
+          </LinkPocetna>
 
           {/* Desktop nav */}
           <div className="hidden lg:flex items-center gap-8">
