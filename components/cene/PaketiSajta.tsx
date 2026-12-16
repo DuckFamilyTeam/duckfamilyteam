@@ -32,7 +32,7 @@ export default function PaketiSajta() {
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 id={`paket-${p.id}`} className="font-display font-medium text-3xl md:text-4xl tracking-tight">
+              <h3 id={`paket-${p.id}`} className="font-display font-medium text-3xl md:text-4xl lg:text-3xl xl:text-4xl tracking-tight">
                 {p.naziv}
               </h3>
               {p.istaknut && (
