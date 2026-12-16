@@ -109,7 +109,8 @@ export default function KontaktPage() {
               </div>
             </div>
 
-            <div className="bg-ink-surface border border-ink-border rounded-2xl p-8">
+            {/* Cilj dugmadi iz cenovnika (`linkZaFormu`). */}
+            <div id="forma" className="bg-ink-surface border border-ink-border rounded-2xl p-6 sm:p-8">
               <ContactForm />
             </div>
           </section>

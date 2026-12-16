@@ -162,38 +162,6 @@ export function TabDugme({
   )
 }
 
-// ── Kartica rezultata ────────────────────────────────────────────────────────
-
-export function RezultatKartica({
-  naslov,
-  cena,
-  opis,
-  istaknuto = false,
-}: {
-  naslov: string
-  cena: string
-  opis: string
-  istaknuto?: boolean
-}) {
-  return (
-    <div
-      className={`rounded-2xl p-6 md:p-8 border ${
-        istaknuto
-          ? 'border-wine bg-ink-surface shadow-lg shadow-wine/10'
-          : 'border-ink-border bg-ink-bg'
-      }`}
-    >
-      <div className="font-mono text-xs uppercase tracking-widest text-wine-text mb-3">
-        {naslov}
-      </div>
-      <div className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-3">
-        {cena}
-      </div>
-      <p className="text-sm text-ink-muted leading-relaxed">{opis}</p>
-    </div>
-  )
-}
-
 // ── Radio pilule (npr. izbor roka) ──────────────────────────────────────────
 
 export function RadioPilule<T extends string>({

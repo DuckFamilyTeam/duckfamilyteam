@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date('2026-12-01'),
+      lastModified: new Date('2026-12-16'),
       changeFrequency: 'monthly',
       priority: 1,
     },
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/usluge/izrada-sajtova`,
-      lastModified: new Date('2026-12-02'),
+      lastModified: new Date('2026-12-16'),
       changeFrequency: 'monthly',
       priority: 0.95,
     },
@@ -63,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/cene`,
-      lastModified: new Date('2026-12-02'),
+      lastModified: new Date('2026-12-16'),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -95,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/koliko-kosta-izrada-sajta`,
-      lastModified: new Date('2026-12-02'),
+      lastModified: new Date('2026-12-16'),
       changeFrequency: 'monthly',
       priority: 0.85,
     },

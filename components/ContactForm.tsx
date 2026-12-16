@@ -1,11 +1,12 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { Suspense, useCallback, useEffect, useId, useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 import { TELEFON, TELEFON_PRIKAZ } from '@/lib/firma'
 import { proveriKontakt } from '@/lib/validacijaKlijent'
 import { trackLead } from '@/lib/analytics'
+import { jeIzborId, nazivIzbora, type IzborId } from '@/lib/cenaPodaci'
 import Turnstile, { turnstileUkljucen } from '@/components/Turnstile'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
@@ -17,6 +18,18 @@ const fieldClass =
 
 // #117: oznaka bliža svom polju nego prethodnom (unutra najviše pola razmaka oko polja, mereno po slovima).
 const labelClass = 'block font-mono text-[11px] uppercase tracking-widest text-ink-muted mb-1'
+
+/**
+ * Čita `?paket=` iz adrese (dugmad u cenovniku, `linkZaFormu`). Odvojena je i u
+ * `Suspense`, jer bi `useSearchParams` u samoj formi izbacio formu iz statičkog HTML-a.
+ */
+function IzborIzAdrese({ onIzbor }: { onIzbor: (izbor: IzborId | null) => void }) {
+  const vrednost = useSearchParams().get('paket')
+  useEffect(() => {
+    onIzbor(jeIzborId(vrednost) ? vrednost : null)
+  }, [vrednost, onIzbor])
+  return null
+}
 
 export default function ContactForm() {
   // Id-jevi su ranije bili hardkodovani (id('ime'), id('telefon')…).
@@ -31,6 +44,9 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState('')
   const pathname = usePathname()
+  // Šta je posetilac izabrao u cenovniku; `null` kad je došao bez izbora.
+  const [izbor, setIzbor] = useState<IzborId | null>(null)
+  const primiIzbor = useCallback((v: IzborId | null) => setIzbor(v), [])
   // Trenutak prikaza forme — ruta odbacuje slanje brže od ljudskog (vidi validation.ts).
   const [prikazanaU] = useState(() => Date.now())
   // Turnstile token (prazan dok provera traje ili ako je isključena) i signal za nov token posle slanja.
@@ -47,6 +63,7 @@ export default function ContactForm() {
       message: (form.elements.namedItem('message') as HTMLTextAreaElement)?.value ?? '',
       company: (form.elements.namedItem('company') as HTMLInputElement)?.value ?? '',
       source: pathname,
+      paket: izbor ?? '',
       elapsed: Date.now() - prikazanaU,
       turnstileToken,
     }
@@ -88,7 +105,7 @@ export default function ContactForm() {
       const json = await res.json()
 
       if (res.ok && json.ok) {
-        trackLead('kontakt_forma', { form_page: pathname })
+        trackLead('kontakt_forma', { form_page: pathname, paket: izbor ?? undefined })
         form.reset()
         setStatus('success')
       } else {
@@ -123,6 +140,27 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="relative space-y-5 md:space-y-6">
+      <Suspense fallback={null}>
+        <IzborIzAdrese onIzbor={primiIzbor} />
+      </Suspense>
+      {izbor && (
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-wine bg-wine/15 py-2 pl-4 pr-2">
+          <p role="status">
+            <span className="block font-mono text-[11px] uppercase tracking-widest text-wine-text">Izabrali ste</span>
+            <span className="font-medium">{nazivIzbora(izbor)}</span>
+          </p>
+          <button
+            type="button"
+            onClick={() => setIzbor(null)}
+            aria-label={`Ukloni izbor: ${nazivIzbora(izbor)}`}
+            className="press grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-muted transition-colors hover:text-ink-text"
+          >
+            <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" focusable="false">
+              <path d="M2 2l8 8M10 2l-8 8" />
+            </svg>
+          </button>
+        </div>
+      )}
       <div className="grid md:grid-cols-2 gap-5 md:gap-6">
         <div>
           <label htmlFor={id('ime')} className={labelClass}>

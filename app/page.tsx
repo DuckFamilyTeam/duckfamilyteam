@@ -7,6 +7,7 @@ import PotezRazdelnik from '@/components/PotezRazdelnik'
 import AnimatedSection from '@/components/AnimatedSection'
 import FaqAccordion from '@/components/FaqAccordion'
 import ClientLogos from '@/components/ClientLogos'
+import FascikleUsluga from '@/components/FascikleUsluga'
 import GoogleRating from '@/components/GoogleRating'
 import PhoneCta from '@/components/PhoneCta'
 import HeroTitle from '@/components/HeroTitle'
@@ -16,10 +17,8 @@ import StickyCta from '@/components/StickyCta'
 import { getGoogleReviewsSummary, getGoogleReviews } from '@/lib/googleReviews'
 import { blogPosts } from '@/lib/blogPosts'
 import { homeFaqs } from '@/lib/faqs'
-import { adsVodjenjeCena, adsStavke, formatEvra, gbpOsnovnaCena } from '@/lib/cenaPodaci'
+import { formatBroj, sajtCenaMax, sajtCenaMin, sajtRok } from '@/lib/cenaPodaci'
 import { RADNO_VREME } from '@/lib/firma'
-
-const pocetnaPostavkaCena = adsStavke.find((s) => s.id === 'postavka')!.cena
 
 // „od 9 do 22" iz jedinog izvora radnog vremena (lib/firma.ts).
 const SAT_OD = Number(RADNO_VREME.otvara.slice(0, 2))
@@ -51,33 +50,12 @@ const koraci = [
   {
     n: '03',
     t: 'Postavka',
-    d: 'Anđela prikupi podatke o vašoj firmi i konkurenciji, a Nikola postavlja kampanju ili profil. Sajt pravimo za 14 dana, ili za 7 i 3 dana uz doplatu.',
+    d: `Anđela prikupi podatke o vašoj firmi i konkurenciji, a Nikola postavlja kampanju ili profil. Sajt pravimo za ${sajtRok}.`,
   },
   {
     n: '04',
     t: 'Mesečni izveštaj',
     d: 'Jednom mesečno šaljemo PDF. Za kampanje u njemu su potrošnja, pozivi, konverzije i cena po klijentu, i po njemu menjamo ono što ne radi.',
-  },
-]
-
-const usluge = [
-  {
-    href: '/usluge/google-ads',
-    oznaka: 'Najtraženije',
-    naslov: 'Google Ads kampanje',
-    opis: 'Search kampanje za firme koje žive od poziva, uz mesečni izveštaj u PDF-u. Prvi mesec kod Milana: 126 poslova, po njegovim rečima.',
-  },
-  {
-    href: '/usluge/izrada-sajtova',
-    oznaka: 'Sajtovi',
-    naslov: 'Izrada brzih sajtova',
-    opis: 'Brz sajt sa osnovnim SEO-om, gotov za 14 dana, ili brže uz doplatu.',
-  },
-  {
-    href: '/usluge/google-business-profil',
-    oznaka: 'Google Maps',
-    naslov: 'Google Business profil',
-    opis: `Objave, fotografije i odgovor na svaku recenziju, ${gbpOsnovnaCena} evra mesečno.`,
   },
 ]
 
@@ -173,7 +151,7 @@ export default async function Home() {
                     uvek, nema šta da se „otkriva“, pa je animacija uklonjena u
                     celini umesto samo ublažena. */}
                 <p className="text-base md:text-lg text-ink-muted leading-relaxed max-w-xl mb-8">
-                  Marketing agencija iz Beograda za lokalne firme: vodimo Google Ads kampanje i Google Business profil, a sajt pravimo za 14 dana.
+                  Marketing agencija iz Beograda za lokalne firme: vodimo Google Ads kampanje i Google Business profil, a sajt pravimo za {sajtRok}.
                 </p>
 
                 <div
@@ -287,74 +265,12 @@ export default async function Home() {
               </div>
             </div>
 
-            {/* Ovo je h2, a sve kartice ispod su h3 — ranije je prva kartica
-                bila h2 a ostale h3, iako su na istom nivou. */}
-            <h2 className="font-mono text-xs uppercase tracking-widest text-ink-muted mb-4" data-rv="up">
+            <h2 className="font-mono text-xs uppercase tracking-widest text-ink-muted mb-6" data-rv="up">
               Usluge naše marketing agencije u Beogradu
             </h2>
-            {/* Asimetrični bento iz dizajn sistema (resursi_brenda.md, „Layout“):
-                Google Ads je najveća kartica (dve kolone, dva reda), a druge dve
-                usluge stoje jedna ispod druge desno od nje, svaka preko dve kolone.
-                Tri kartice od 2026-11-27, kad je usluga AI agenti uklonjena. */}
-            <div
-              className="grid sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3.5"
-              style={{ perspective: '1200px' }}
-            >
-              {usluge.map((u, i) => {
-                const glavna = i === 0
-                return (
-                  <Link
-                    key={u.href}
-                    href={u.href}
-                    data-tilt
-                    data-rv="up"
-                    data-rv-delay={i * 90}
-                    className={`group bg-ink-surface hover:bg-ink-surface-hover border hover:border-wine rounded-2xl flex flex-col justify-between ${
-                      glavna
-                        ? 'sm:col-span-2 lg:row-span-2 border-ink-border-strong p-8 md:p-10 min-h-[260px] lg:min-h-[420px]'
-                        : 'border-ink-border p-8 min-h-[200px] lg:col-span-2'
-                    }`}
-                  >
-                    <div>
-                      <div className="font-mono text-[11px] uppercase tracking-widest text-wine-text mb-3.5">
-                        {u.oznaka}
-                      </div>
-                      <h3
-                        className={`font-display font-medium mb-2 ${
-                          glavna ? 'text-3xl md:text-4xl tracking-tight mb-4' : 'text-xl'
-                        }`}
-                      >
-                        {u.naslov}
-                      </h3>
-                      <p
-                        // Na telefonu je telo teksta bilo 14px; `text-base md:text-sm`
-                        // diže mobilnu veličinu na 16px a od md nadalje ostavlja 14px
-                        // kakvo je i bilo.
-                        className={`text-ink-muted leading-relaxed ${
-                          glavna ? 'text-base md:text-lg max-w-md' : 'text-base md:text-sm'
-                        }`}
-                      >
-                        {u.opis}
-                      </p>
-                    </div>
-                    {glavna && (
-                      <p className="font-mono text-base md:text-sm text-ink-text mt-8">
-                        Mesečno vođenje <span className="text-wine-text">{formatEvra(adsVodjenjeCena)}</span>
-                        <span className="text-ink-muted"> · </span>
-                        postavka kampanje <span className="text-wine-text">{formatEvra(pocetnaPostavkaCena)}</span>
-                      </p>
-                    )}
-                    <div className="flex items-center gap-2 text-sm font-medium mt-3.5">
-                      Pogledaj uslugu <span className="arrow-fx">→</span>
-                    </div>
-                  </Link>
-                )
-              })}
-            </div>
+            <FascikleUsluga />
 
             <div className="mt-16 pt-12 border-t border-ink-border" data-rv="up">
-              {/* Statičan red umesto beskonačne trake: sa samo četiri logotipa traka
-                  je na širokom ekranu prikazivala iste logotipe dvaput jedan do drugog. */}
               <ClientLogos />
             </div>
           </div>
@@ -375,7 +291,7 @@ export default async function Home() {
                 Naš proces
               </h2>
               <p className="text-ink-muted text-lg leading-relaxed">
-                Isti redosled za sve tri usluge, od prvog poziva do prvog izveštaja.
+                Isti redosled za svaku uslugu, od prvog poziva do prvog izveštaja.
               </p>
             </AnimatedSection>
 
@@ -432,7 +348,7 @@ export default async function Home() {
                 Koliko košta Google Ads, Google profil i izrada sajta
               </h2>
               <p className="text-ink-muted text-lg max-w-2xl mx-auto mb-8">
-                Sve cene su na jednoj stranici, a cenu sajta računa kalkulator.
+                Svaka usluga ima svoju cenu i uzimate samo ono što vam treba. Sajt je od {sajtCenaMin} do {formatBroj(sajtCenaMax)} evra.
               </p>
               <span data-magnetic className="inline-block">
                 <Link

@@ -1,136 +1,167 @@
 /**
- * Podaci i tipovi za kalkulatore na stranici /cene.
+ * Podaci i tipovi za cenovnik (/cene) i za sve stranice koje navode cenu.
  *
  * Sve cene su u evrima, jednokratne osim gde je izričito naznačeno "mesečno".
- * Ovo je jedino mesto gde se brojevi menjaju — komponente samo čitaju odavde.
- *
- * Cene vezane za izradu sajta (tipoviBiznisa, dodaciSajt, mesecnoOdrzavanje)
- * su 2026-09-06 snižene za 39% u odnosu na prvobitni predlog.
+ * Ovo je jedino mesto gde se brojevi menjaju, komponente samo čitaju odavde.
  *
  * 2026-10-25: Google Ads vođenje 200 -> 150 evra. Google Business profil
  * razdvojen na jednokratnu postavku sa verifikacijom (100) i mesečno vođenje
- * (100 -> 50), uz manji obim: 2 objave i 1 fotografija nedeljno umesto
- * 8 objava i 8 fotografija mesečno. Paket 300 -> 180: morao je da padne ispod
- * zbira tri pojedinačne stavke (150 + 50 + 30 = 230), a 180 daje uštedu od
- * 50 evra mesečno, dovoljno vidljivu da paket ima razlog da postoji.
+ * (100 -> 50), uz manji obim.
+ *
+ * 2026-12-16 (odluka vlasnika): izrada sajta više nema cenu po tipu biznisa,
+ * dodatke i množilac roka, nego tri paketa (Basic, Medium, Pro). Redizajn je po
+ * dogovoru. Održavanje ima dva plana (30 i 60). Paket „Sve na jednom mestu“
+ * (180 evra) je ukinut, svaka usluga se prodaje posebno.
  */
 
-export type TipBiznisa = {
-  id: string
-  naziv: string
-  /** Bazna cena u evrima. `null` = "Drugo", cena po dogovoru. */
-  cena: number | null
-  kategorija: string
-}
+// ── Izrada sajta ────────────────────────────────────────────────────────────
 
-export const tipoviBiznisa: TipBiznisa[] = [
-  // Zdravlje
-  { id: 'stomatolog', naziv: 'Stomatolog', cena: 320, kategorija: 'Zdravlje' },
-  { id: 'privatna-klinika', naziv: 'Privatna klinika', cena: 490, kategorija: 'Zdravlje' },
-  { id: 'estetska-klinika', naziv: 'Estetska / kozmetička klinika', cena: 490, kategorija: 'Zdravlje' },
-  { id: 'veterinar', naziv: 'Veterinarska ambulanta', cena: 310, kategorija: 'Zdravlje' },
-  { id: 'apoteka', naziv: 'Apoteka', cena: 260, kategorija: 'Zdravlje' },
-  { id: 'optika', naziv: 'Optika', cena: 260, kategorija: 'Zdravlje' },
-  // Pravo i finansije
-  { id: 'advokat', naziv: 'Advokatska kancelarija', cena: 460, kategorija: 'Pravo i finansije' },
-  { id: 'racunovodja', naziv: 'Računovodstvena agencija', cena: 320, kategorija: 'Pravo i finansije' },
-  { id: 'arhitekta', naziv: 'Arhitektonski biro', cena: 460, kategorija: 'Pravo i finansije' },
-  // Turizam i smeštaj
-  { id: 'hotel', naziv: 'Hotel / hostel', cena: 490, kategorija: 'Turizam i smeštaj' },
-  { id: 'glamping', naziv: 'Glamping', cena: 460, kategorija: 'Turizam i smeštaj' },
-  { id: 'apartmani', naziv: 'Apartmani / smeštaj', cena: 310, kategorija: 'Turizam i smeštaj' },
-  { id: 'turisticka-agencija', naziv: 'Turistička agencija', cena: 290, kategorija: 'Turizam i smeštaj' },
-  // Ugostiteljstvo
-  { id: 'restoran', naziv: 'Restoran', cena: 260, kategorija: 'Ugostiteljstvo' },
-  { id: 'kafic', naziv: 'Kafić / bar', cena: 200, kategorija: 'Ugostiteljstvo' },
-  { id: 'pica', naziv: 'Picerija / fast food', cena: 230, kategorija: 'Ugostiteljstvo' },
-  { id: 'pekara', naziv: 'Pekara / poslastičarnica', cena: 180, kategorija: 'Ugostiteljstvo' },
-  // Lepota i wellness
-  { id: 'frizer', naziv: 'Frizerski salon', cena: 230, kategorija: 'Lepota i wellness' },
-  { id: 'kozmeticki-salon', naziv: 'Kozmetički salon', cena: 240, kategorija: 'Lepota i wellness' },
-  { id: 'spa', naziv: 'Spa / wellness', cena: 290, kategorija: 'Lepota i wellness' },
-  { id: 'teretana', naziv: 'Teretana / fitnes', cena: 260, kategorija: 'Lepota i wellness' },
-  { id: 'yoga', naziv: 'Yoga / pilates studio', cena: 240, kategorija: 'Lepota i wellness' },
-  // Edukacija i deca
-  { id: 'skola-jezika', naziv: 'Škola jezika / kurs', cena: 260, kategorija: 'Edukacija i deca' },
-  { id: 'vrtic', naziv: 'Privatni vrtić', cena: 290, kategorija: 'Edukacija i deca' },
-  { id: 'auto-skola', naziv: 'Auto škola', cena: 230, kategorija: 'Edukacija i deca' },
-  // Zanati i usluge
-  { id: 'auto-servis', naziv: 'Auto servis / mehaničar', cena: 240, kategorija: 'Zanati i usluge' },
-  { id: 'fotograf', naziv: 'Fotograf / studio', cena: 240, kategorija: 'Zanati i usluge' },
-  { id: 'zanatska-radnja', naziv: 'Zanatska radnja (stolar...)', cena: 240, kategorija: 'Zanati i usluge' },
-  { id: 'majstor', naziv: 'Majstor (vodoinstalater...)', cena: 200, kategorija: 'Zanati i usluge' },
-  { id: 'butik', naziv: 'Prodavnica / butik', cena: 200, kategorija: 'Zanati i usluge' },
-  // Ostalo
-  { id: 'drugo', naziv: 'Drugo: moj biznis nije na listi', cena: null, kategorija: 'Ostalo' },
-]
-
-export type DodatakSajt = {
-  id: string
+export type PaketSajta = {
+  /** Ide u adresu forme (`/kontakt?paket=<id>`) i u upit. */
+  id: 'basic' | 'medium' | 'pro'
   naziv: string
   cena: number
-  /** 'prekidac' = uključi/isključi, 'brojac' = količina (npr. broj dodatnih stranica) */
-  tip: 'prekidac' | 'brojac'
-  jedinica?: string
+  zaKoga: string
+  stavke: string[]
+  istaknut?: boolean
 }
 
-export const dodaciSajt: DodatakSajt[] = [
-  { id: 'rezervacije', naziv: 'Rezervacioni sistem', cena: 80, tip: 'prekidac' },
-  { id: 'dvojezicni', naziv: 'Dvojezičan sajt', cena: 60, tip: 'prekidac' },
-  { id: 'blog-cms', naziv: 'Blog / CMS modul', cena: 60, tip: 'prekidac' },
-  { id: 'kontakt-forma', naziv: 'Napredna kontakt forma', cena: 30, tip: 'prekidac' },
-  { id: 'seo', naziv: 'SEO paket (dublja optimizacija)', cena: 60, tip: 'prekidac' },
-  { id: 'logo', naziv: 'Logo (ako ga nemate)', cena: 50, tip: 'prekidac' },
-  { id: 'tekstovi', naziv: 'Copywriting (mi pišemo tekstove)', cena: 40, tip: 'prekidac' },
-  { id: 'fotografije', naziv: 'Fotografije (mi obezbeđujemo)', cena: 30, tip: 'prekidac' },
-  { id: 'animacije', naziv: 'Animacije', cena: 40, tip: 'prekidac' },
-  { id: 'dodatne-stranice', naziv: 'Dodatna stranica (preko bazne)', cena: 30, tip: 'brojac', jedinica: 'stranici' },
-  { id: 'revizije', naziv: 'Dodatna revizija (preko 2 uključene)', cena: 20, tip: 'brojac', jedinica: 'reviziji' },
+export const paketiSajta: PaketSajta[] = [
+  {
+    id: 'basic',
+    naziv: 'Basic',
+    cena: 300,
+    zaKoga: 'Za majstore, salone i male firme kojima treba jasna prezentacija.',
+    stavke: [
+      'Sajt na jednoj stranici, do 6 sekcija',
+      'Dizajn prilagođen telefonu',
+      'Kontakt forma i Google mapa',
+      'Osnovni SEO: naslovi, opisi i mapa sajta',
+      'Merenje poseta u GA4',
+    ],
+  },
+  {
+    id: 'medium',
+    naziv: 'Medium',
+    cena: 650,
+    zaKoga: 'Za firme sa više usluga, koje sadržaj žele da menjaju same.',
+    stavke: [
+      'Sve iz Basic paketa',
+      'Do 8 stranica',
+      'Dizajn koji odobrite pre izrade',
+      'Sami menjate tekstove i slike',
+      'Podešen Google Search Console',
+      'Obuka za korišćenje sajta',
+    ],
+    istaknut: true,
+  },
+  {
+    id: 'pro',
+    naziv: 'Pro',
+    cena: 1200,
+    zaKoga: 'Za veće projekte, više jezika i posebne funkcije.',
+    stavke: [
+      'Sve iz Medium paketa',
+      'Do 15 stranica',
+      'Klikabilan prototip pre izrade',
+      'Sajt na više jezika',
+      'Rezervacije, kalkulatori ili prikaz podataka',
+      'Napredni i lokalni SEO',
+      'Prioritetna podrška',
+    ],
+  },
 ]
 
-export type Rok = {
-  id: string
+/** Rok izrade za sva tri paketa (vlasnik, 2026-12-16; ranije 14 dana). */
+export const sajtRok = '7 do 10 dana'
+
+/** Izvedeno iz paketa, da metapodaci, schema i tekst ne mogu da odu u drugu cenu. */
+export const sajtCenaMin = Math.min(...paketiSajta.map((p) => p.cena))
+export const sajtCenaMax = Math.max(...paketiSajta.map((p) => p.cena))
+
+export const redizajn = {
+  id: 'redizajn',
+  naziv: 'Redizajn sajta',
+  cenaTekst: 'po dogovoru',
+  opis: 'Već imate sajt, a treba mu nov izgled ili nova struktura. Cena zavisi od vaših želja, veličine posla i hitnosti.',
+} as const
+
+// ── Održavanje sajta ────────────────────────────────────────────────────────
+
+export type PlanOdrzavanja = {
+  id: 'odrzavanje-30' | 'odrzavanje-60'
   naziv: string
-  mnozilac: number
+  /** Mesečno, u evrima. */
+  cena: number
+  sati: string
+  stavke: string[]
 }
 
-export const rokovi: Rok[] = [
-  { id: 'flex', naziv: 'Fleksibilan / 14 dana', mnozilac: 1 },
-  { id: '7dana', naziv: '7 dana', mnozilac: 1.15 },
-  { id: '3dana', naziv: '3 dana', mnozilac: 1.35 },
+export const planoviOdrzavanja: PlanOdrzavanja[] = [
+  {
+    id: 'odrzavanje-30',
+    naziv: 'Osnovno održavanje',
+    cena: 30,
+    sati: 'do 1 sat rada mesečno',
+    stavke: ['Bezbednost', 'Rezervne kopije sajta'],
+  },
+  {
+    id: 'odrzavanje-60',
+    naziv: 'Prošireno održavanje',
+    cena: 60,
+    sati: 'do 3 sata rada mesečno',
+    stavke: [
+      'Mesečni izveštaj o poseti sajta',
+      'Prioritetan rad',
+      'Rezervna kopija sajta',
+      'Bezbednost i redovna ažuriranja',
+    ],
+  },
 ]
 
-/**
- * Opseg baznih cena izrade sajta, IZVEDEN iz `tipoviBiznisa` gore.
- *
- * Namerno se računa, a ne piše kao broj. Metapodaci i `AggregateOffer` schema na
- * `/usluge/izrada-sajtova` su do 2026-10-05 nosili staru cenu (300/600 evra) i posle
- * sniženja od 2026-09-06, jer su brojevi bili prepisani na ruku i promakli pri usklađivanju.
- * Dok se čitaju odavde, ne mogu da se raziđu.
- *
- * `null` (tip biznisa „Drugo“, cena po dogovoru) se ne računa u opseg.
- */
-const bazneCeneSajta = tipoviBiznisa
-  .map((t) => t.cena)
-  .filter((cena): cena is number => cena !== null)
-
-export const sajtCenaMin = Math.min(...bazneCeneSajta)
-export const sajtCenaMax = Math.max(...bazneCeneSajta)
-export const sajtBrojTipovaBiznisa = bazneCeneSajta.length
-
-export const mesecnoOdrzavanje = 30
+export const odrzavanjeCenaMin = Math.min(...planoviOdrzavanja.map((p) => p.cena))
+export const odrzavanjeCenaMax = Math.max(...planoviOdrzavanja.map((p) => p.cena))
 
 /** Domen kupuje i plaća klijent (vlasnik, 2026-12-02). */
 export const napomenaODomenu =
   'Domen kupujete i plaćate vi, i registruje se na vaš biznis. Osmišljavanje imena i povezivanje je besplatno.'
 
 /**
- * Hosting nije naša stavka: plaća ga klijent direktno provajderu. `mesecnoOdrzavanje`
- * je samo održavanje. Do 2026-10-25 je na pet mesta pisalo „hosting i održavanje“,
- * što je čitaocu govorilo da je hosting uračunat.
+ * Hosting nije naša stavka: plaća ga klijent direktno provajderu. Do 2026-10-25 je na
+ * pet mesta pisalo „hosting i održavanje“, što je čitaocu govorilo da je hosting uračunat.
  */
 export const napomenaOHostingu =
   'Hosting plaćate vi, direktno provajderu. Mi naplaćujemo samo održavanje sajta.'
+
+// ── Izbor koji cenovnik prosleđuje formi ────────────────────────────────────
+
+/** Sve što dugme u cenovniku može da pošalje formi na /kontakt. */
+export const IZBOR_ID = [
+  'basic',
+  'medium',
+  'pro',
+  'redizajn',
+  'odrzavanje-30',
+  'odrzavanje-60',
+] as const
+export type IzborId = (typeof IZBOR_ID)[number]
+
+export function jeIzborId(v: string | null | undefined): v is IzborId {
+  return (IZBOR_ID as readonly string[]).includes(v ?? '')
+}
+
+export function linkZaFormu(id: IzborId): string {
+  return `/kontakt?paket=${id}#forma`
+}
+
+/** Čitljiv naziv izbora, za formu i za mejl sa upitom. */
+export function nazivIzbora(id: IzborId): string {
+  const paket = paketiSajta.find((p) => p.id === id)
+  if (paket) return `${paket.naziv} sajt, ${formatEvra(paket.cena)}`
+  const plan = planoviOdrzavanja.find((p) => p.id === id)
+  if (plan) return `${plan.naziv}, ${formatEvra(plan.cena)} mesečno`
+  return `${redizajn.naziv}, cena ${redizajn.cenaTekst}`
+}
 
 // ── Google Ads ──────────────────────────────────────────────────────────────
 
@@ -189,14 +220,13 @@ export const gbpDodatak = {
   cena: 50,
 }
 
-// ── Sve na jednom mestu ──────────────────────────────────────────────────────
+// ── Ispis ───────────────────────────────────────────────────────────────────
 
-export const paketSveNaJednomMestu = {
-  cena: 180,
-  opis: 'Kompletno vođenje: Google Ads, Google Business profil i sajt, sva odgovornost na nama.',
+/** 1200 -> „1.200“, za iznos unutar rečenice. */
+export function formatBroj(iznos: number): string {
+  return Math.round(iznos).toLocaleString('sr-RS')
 }
 
 export function formatEvra(iznos: number): string {
-  const zaokruzeno = Math.round(iznos)
-  return `${zaokruzeno.toLocaleString('sr-RS')} €`
+  return `${formatBroj(iznos)} €`
 }

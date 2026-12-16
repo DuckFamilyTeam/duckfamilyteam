@@ -7,15 +7,26 @@ import FaqAccordion from '@/components/FaqAccordion'
 import { ORGANIZACIJA_ID, RADNO_VREME } from '@/lib/firma'
 import PodvucenaRec from '@/components/PodvucenaRec'
 import BrowserFrame from '@/components/BrowserFrame'
-import { sajtCenaMin, sajtCenaMax, sajtBrojTipovaBiznisa, mesecnoOdrzavanje, formatEvra } from '@/lib/cenaPodaci'
+import PaketiSajta from '@/components/cene/PaketiSajta'
+import {
+  formatBroj,
+  formatEvra,
+  odrzavanjeCenaMax,
+  odrzavanjeCenaMin,
+  paketiSajta,
+  planoviOdrzavanja,
+  sajtCenaMax,
+  sajtCenaMin,
+  sajtRok,
+} from '@/lib/cenaPodaci'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
 import ListaBezOkvira from '@/components/ListaBezOkvira'
 import { OG_SLIKE } from '@/lib/og'
 
 /**
  * Tekst prepisan 2026-11-29 (P4-5, nalazi N-019, N-020, N-022, N-024, N-027). Primarna reč
- * „izrada sajtova Beograd" (`kljucne-reci.md`). Rok ostaje 14 dana (vlasnik, 2026-11-29).
- * Raspored stranice se ne menja (P-8).
+ * „izrada sajtova Beograd" (`kljucne-reci.md`). Rok je od 2026-12-16 7 do 10 dana,
+ * a cena su tri paketa umesto cene po tipu biznisa (vlasnik).
  */
 
 // „od 9 do 22" iz jedinog izvora radnog vremena (lib/firma.ts).
@@ -23,7 +34,7 @@ const SAT_OD = Number(RADNO_VREME.otvara.slice(0, 2))
 const SAT_DO = Number(RADNO_VREME.zatvara.slice(0, 2))
 
 const NASLOV = 'Izrada sajtova Beograd: brzi sajtovi za lokalne firme'
-const OPIS = `Izrada sajtova za firme iz Beograda: Next.js ili Astro sajt sa osnovnim SEO-om, od ${sajtCenaMin} do ${sajtCenaMax} evra po tipu biznisa, gotov za 14 dana. Besplatna konsultacija.`
+const OPIS = `Izrada sajtova za firme iz Beograda: Next.js ili Astro sajt sa osnovnim SEO-om, od ${sajtCenaMin} do ${formatBroj(sajtCenaMax)} evra, gotov za ${sajtRok}. Besplatna konsultacija.`
 
 export const metadata: Metadata = {
   title: { absolute: NASLOV },
@@ -45,7 +56,7 @@ const serviceSchema = {
   '@type': 'Service',
   name: 'Izrada sajtova',
   description:
-    'Izrada Next.js i Astro sajtova za firme iz Beograda i Srbije, sa osnovnim SEO-om i rokom od 14 dana.',
+    `Izrada Next.js i Astro sajtova za firme iz Beograda i Srbije, sa osnovnim SEO-om i rokom od ${sajtRok}.`,
   // Ista organizacija kao u app/layout.tsx, preko `@id`, ne nov entitet.
   provider: { '@id': ORGANIZACIJA_ID },
   areaServed: [
@@ -53,15 +64,15 @@ const serviceSchema = {
     { '@type': 'City', name: 'Beograd' },
   ],
   serviceType: 'Izrada web sajtova',
-  // AggregateOffer, ne Offer: cena nije jedna, nego opseg po tipu biznisa.
-  // Brojevi se izvode iz `lib/cenaPodaci.ts`, da ne mogu da se raziđu sa kalkulatorom.
+  // AggregateOffer, ne Offer: cena nije jedna, nego tri paketa.
+  // Brojevi se izvode iz `lib/cenaPodaci.ts`, da ne mogu da se raziđu sa cenovnikom.
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'EUR',
     lowPrice: String(sajtCenaMin),
     highPrice: String(sajtCenaMax),
-    offerCount: String(sajtBrojTipovaBiznisa),
-    description: `Osnovna cena izrade sajta zavisi od tipa biznisa i ide od ${sajtCenaMin} do ${sajtCenaMax} evra, uz dodatke po potrebi.`,
+    offerCount: String(paketiSajta.length),
+    description: `Tri paketa izrade sajta: ${paketiSajta.map((p) => `${p.naziv} ${p.cena} evra`).join(', ')}.`,
   },
 }
 
@@ -83,7 +94,7 @@ const faqPitanja = {
       name: 'Koliko košta izrada sajta?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Osnovna cena zavisi od tipa biznisa i ide od ${sajtCenaMin} do ${sajtCenaMax} evra, plus dodaci po potrebi (rezervacioni sistem, dvojezičnost, blog, napredna kontakt forma, SEO paket, logo, tekstovi, fotografije, animacije, dodatne stranice). Fleksibilan rok izrade je 14 dana, ubrzana izrada za 7 ili 3 dana ide uz doplatu. Mesečno održavanje sa do 3 izmene košta ${mesecnoOdrzavanje} evra mesečno. Cenu za vaš sajt daje kalkulator na stranici Cene.`,
+        text: `${paketiSajta.map((p) => `${p.naziv} je ${formatBroj(p.cena)} evra`).join(', ')}. Plaćate jednom, a šta ulazi u koji paket piše iznad. Održavanje je posebno, ${odrzavanjeCenaMin} ili ${odrzavanjeCenaMax} evra mesečno, i nije obavezno.`,
       },
     },
     {
@@ -91,7 +102,7 @@ const faqPitanja = {
       name: 'Koliko dugo traje izrada sajta?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Fleksibilan rok je 14 dana, u zavisnosti od dostupnosti sadržaja i broja izmena sa vaše strane. Ako vam treba brže, nudimo ubrzanu izradu za 7 ili za 3 dana, uz doplatu koju vidite u kalkulatoru na stranici Cene.',
+        text: `Od ${sajtRok}, od kad imamo vaše tekstove i fotografije. Ako kasni sadržaj ili ima više krugova izmena, za toliko se pomera i rok.`,
       },
     },
     {
@@ -99,7 +110,7 @@ const faqPitanja = {
       name: 'Da li će sajt biti optimizovan za Google?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Da. Svaki sajt dobija naslov i opis za svaku stranicu, strukturisane podatke (JSON-⁠LD), mapu sajta i brzo učitavanje, bez posebne naplate. Za dublju optimizaciju postoji SEO paket kao dodatak u kalkulatoru cena.',
+        text: 'Da. Svaki sajt dobija naslov i opis za svaku stranicu, strukturisane podatke (JSON-⁠LD), mapu sajta i brzo učitavanje, bez posebne naplate. Napredni i lokalni SEO ulazi u Pro paket.',
       },
     },
     {
@@ -107,7 +118,7 @@ const faqPitanja = {
       name: 'Već imam sajt, možete li ga samo poboljšati?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Da. Radimo audit i optimizaciju postojećih sajtova, brzinu učitavanja, SEO osnove i mobilnu prilagođenost, bez da morate da krenete ispočetka, osim ako je to zaista neophodno.',
+        text: 'Da. Sređujemo brzinu učitavanja, SEO osnove i prikaz na telefonu, a ako treba i ceo izgled. Cena redizajna je po dogovoru: zavisi od vaših želja, veličine posla i hitnosti.',
       },
     },
     {
@@ -120,29 +131,6 @@ const faqPitanja = {
     },
   ],
 }
-
-const tipovi = [
-  {
-    title: 'Osnovna cena po tipu biznisa',
-    price: `${sajtCenaMin} do ${formatEvra(sajtCenaMax)}`,
-    desc: 'Next.js ili Astro sajt, SEO optimizovan. Tačna osnovna cena zavisi od tipa biznisa (npr. frizerski salon, stomatolog, hotel), vidi kalkulator.',
-  },
-  {
-    title: 'Dodaci po potrebi',
-    price: 'od 20 €',
-    desc: 'Rezervacioni sistem, dvojezičnost, blog/CMS, napredna kontakt forma, SEO paket, logo, tekstovi, fotografije, animacije, dodatne stranice ili revizije.',
-  },
-  {
-    title: 'Rok izrade',
-    price: '14 / 7 / 3 dana',
-    desc: 'Fleksibilan rok od 14 dana je uračunat u osnovnu cenu. Ubrzana izrada za 7 ili 3 dana ide uz doplatu.',
-  },
-  {
-    title: 'Mesečno održavanje',
-    price: `${formatEvra(mesecnoOdrzavanje)} / mesečno`,
-    desc: 'Do 3 izmene mesečno i redovna kontrola stabilnosti sajta, za klijente koji već imaju sajt kod nas.',
-  },
-]
 
 const ukljuceno = [
   { title: 'SEO osnove', desc: 'Naslov i opis svake stranice, raspored naslova, strukturisani podaci (JSON-⁠LD) i mapa sajta.' },
@@ -176,10 +164,10 @@ export default function IzradaSajtovaPage() {
                 Next.js i Astro sajtovi
               </div>
               <h1 className="font-display font-medium text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6 text-balance">
-                Izrada sajtova u Beogradu, gotovih za <PodvucenaRec>14{' '}dana</PodvucenaRec>
+                Izrada sajtova u Beogradu, gotovih za <PodvucenaRec>{sajtRok}</PodvucenaRec>
               </h1>
               <p className="text-lg text-ink-muted leading-relaxed max-w-[28em] text-pretty mb-8">
-                Izrada sajtova za firme iz Beograda: Next.js ili Astro sajt sa osnovnim SEO-om, od {sajtCenaMin} do {sajtCenaMax}{' '}evra po tipu biznisa.
+                Izrada sajtova za firme iz Beograda: Next.js ili Astro sajt sa osnovnim SEO-om, od {sajtCenaMin} do {formatBroj(sajtCenaMax)}{' '}evra.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="#kontakt" className="bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center transition-colors shadow-lg shadow-wine/20">
@@ -272,28 +260,23 @@ export default function IzradaSajtovaPage() {
           <section id="cena" className="mb-20">
             <PotezRazdelnik className="mb-4" />
             <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-3 text-balance">
-              Kako se formira cena
+              Koliko košta izrada sajta
             </h2>
             <p className="text-ink-muted leading-relaxed mb-10 max-w-[34em] text-pretty">
-              Cena zavisi od tipa biznisa, dodataka i roka izrade. Tačnu cenu za vaš sajt{' '}
-              <Link href="/cene" className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
-                izračunajte u kalkulatoru
-              </Link>
-              , a šta sve ulazi u cenu sajta i kako da uporedite dve ponude piše u tekstu{' '}
+              Kad izaberete paket, otvara se forma za zakazivanje sa vašim izborom. Kako da uporedite dve ponude piše u tekstu{' '}
               <Link href="/blog/koliko-kosta-izrada-sajta" className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
                 koliko košta izrada sajta
               </Link>
               .
             </p>
-            <div className="grid md:grid-cols-2 gap-4">
-              {tipovi.map((item) => (
-                <div key={item.title} className="bg-ink-surface border border-ink-border rounded-2xl p-6">
-                  <h3 className="font-display font-medium text-xl mb-1">{item.title}</h3>
-                  <div className="font-mono text-wine-text text-sm mb-3">{item.price}</div>
-                  <p className="text-ink-muted text-sm leading-relaxed text-pretty">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            <PaketiSajta />
+            <p className="mt-6 text-ink-muted leading-relaxed max-w-[40em] text-pretty">
+              Održavanje je odvojeno od izrade:{' '}
+              {planoviOdrzavanja.map((o) => `${formatEvra(o.cena)} mesečno (${o.sati.replace(' mesečno', '')})`).join(' ili ')}.{' '}
+              <Link href="/cene#odrzavanje" className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
+                Šta ulazi u održavanje
+              </Link>
+            </p>
           </section>
 
           {/* ── ŠTA JE UKLJUČENO ── */}

@@ -5,7 +5,17 @@
  * ne prikazuje kao rich result (`znanje/08`). Pitanja ostaju vidljiva na stranici.
  */
 
-import { sajtCenaMin, sajtCenaMax, gbpOsnovnaCena, gbpPostavkaCena, adsVodjenjeCena } from '@/lib/cenaPodaci'
+import {
+  sajtCenaMin,
+  sajtCenaMax,
+  sajtRok,
+  odrzavanjeCenaMin,
+  odrzavanjeCenaMax,
+  formatBroj,
+  gbpOsnovnaCena,
+  gbpPostavkaCena,
+  adsVodjenjeCena,
+} from '@/lib/cenaPodaci'
 
 export type Faq = { question: string; answer: string }
 
@@ -18,7 +28,7 @@ export const homeFaqs: Faq[] = [
   {
     question: 'Da li se bavite i SEO-om?',
     answer:
-      'Osnovna SEO optimizacija (meta podaci, struktura stranica, brzina učitavanja) ugrađena je u svaku izradu sajta i u vođenje Google Business profila, bez posebne naplate. Za dublju optimizaciju, istraživanje ključnih reči i sadržajnu strategiju postoji SEO paket kao dodatak u kalkulatoru cena.',
+      'Osnovna SEO optimizacija (meta podaci, struktura stranica, brzina učitavanja) ugrađena je u svaku izradu sajta i u vođenje Google Business profila, bez posebne naplate. Napredni i lokalni SEO ulazi u Pro paket izrade sajta.',
   },
   {
     question: 'Da li AI pregledi (AI Overviews) menjaju način na koji se rangirate?',
@@ -28,7 +38,7 @@ export const homeFaqs: Faq[] = [
   {
     question: 'Koliko košta vaša usluga?',
     answer:
-      `Vođenje Google Ads kampanja je ${adsVodjenjeCena} evra mesečno. Google Business profil je ${gbpPostavkaCena} evra jednokratno za postavljanje i verifikaciju, pa ${gbpOsnovnaCena} evra mesečno za vođenje. Izrada sajta ide od ${sajtCenaMin} do ${sajtCenaMax} evra osnovne cene po tipu biznisa, uz dodatke po potrebi (rezervacije, blog, dvojezičnost, SEO paket i slično). Tačan iznos za vaš slučaj daje kalkulator na stranici Cene, a besplatna konsultacija ne obavezuje ni na šta.`,
+      `Vođenje Google Ads kampanja je ${adsVodjenjeCena} evra mesečno. Google Business profil je ${gbpPostavkaCena} evra jednokratno za postavljanje i verifikaciju, pa ${gbpOsnovnaCena} evra mesečno za vođenje. Izrada sajta je od ${sajtCenaMin} do ${formatBroj(sajtCenaMax)} evra, zavisno od paketa, sa rokom od ${sajtRok}. Održavanje sajta je ${odrzavanjeCenaMin} ili ${odrzavanjeCenaMax} evra mesečno. Svaku uslugu uzimate posebno, a besplatna konsultacija ne obavezuje ni na šta.`,
   },
   {
     question: 'Radite li sa manjim biznisima?',

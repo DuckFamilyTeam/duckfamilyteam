@@ -2,18 +2,14 @@
 
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { TabDugme } from './deljeno'
-import KalkulatorSajt from './KalkulatorSajt'
 import KalkulatorAds from './KalkulatorAds'
 import KalkulatorGbp from './KalkulatorGbp'
-import KalkulatorPaket from './KalkulatorPaket'
 
-type TabId = 'sajt' | 'ads' | 'gbp' | 'paket'
+type TabId = 'ads' | 'gbp'
 
 const tabovi: { id: TabId; naziv: string }[] = [
-  { id: 'sajt', naziv: 'Izrada sajta' },
   { id: 'ads', naziv: 'Google Ads' },
   { id: 'gbp', naziv: 'Google Business profil' },
-  { id: 'paket', naziv: 'Sve na jednom mestu' },
 ]
 
 /**
@@ -22,9 +18,12 @@ const tabovi: { id: TabId; naziv: string }[] = [
  * Ranije je `role="tablist"` sadržao obična dugmad sa `aria-pressed`, što je
  * nevalidan ARIA (Lighthouse `aria-required-children`, 2026-09-27): čitač ekrana
  * je najavljivao listu tabova bez ijednog taba.
+ *
+ * 2026-12-16: tabovi za izradu sajta i paket od 180 evra su uklonjeni (vlasnik). Cene
+ * sajta i održavanja su sada kartice na /cene, izvan kalkulatora.
  */
 export default function CenaKalkulator() {
-  const [aktivanTab, setAktivanTab] = useState<TabId>('sajt')
+  const [aktivanTab, setAktivanTab] = useState<TabId>('ads')
   const refs = useRef<Array<HTMLButtonElement | null>>([])
 
   function naTastaturu(e: KeyboardEvent<HTMLDivElement>) {
@@ -42,11 +41,6 @@ export default function CenaKalkulator() {
 
   return (
     <div>
-      {/* Mreža 2x2 na < 640px: sa flex-wrap su se četiri pilule različite
-          dužine lomile u tri neravna reda ("Izrada sajta" + "Google Ads",
-          pa "Google Business profil", pa "Sve na jednom mestu" sama), pa je
-          kalkulator padao ispod preloma na 390px (vizuelna provera, krug 7,
-          ispravka 4d). */}
       <div
         className="grid grid-cols-2 gap-2 mb-10 sm:flex sm:flex-wrap"
         role="tablist"
@@ -74,10 +68,8 @@ export default function CenaKalkulator() {
         id={`panel-${aktivanTab}`}
         aria-labelledby={`tab-${aktivanTab}`}
       >
-        {aktivanTab === 'sajt' && <KalkulatorSajt />}
         {aktivanTab === 'ads' && <KalkulatorAds />}
         {aktivanTab === 'gbp' && <KalkulatorGbp />}
-        {aktivanTab === 'paket' && <KalkulatorPaket />}
       </div>
     </div>
   )

@@ -23,6 +23,8 @@ export type KontaktPodaci = {
   message: string
   company: string
   source: string
+  /** Izbor iz cenovnika (`IzborId`), prazno kad ga nema. */
+  paket?: string
   elapsed: number
   turnstileToken?: string
 }

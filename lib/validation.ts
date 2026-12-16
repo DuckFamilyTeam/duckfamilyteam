@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { IZBOR_ID } from '@/lib/cenaPodaci'
 
 // Zod 4 pri prvoj validaciji proba `new Function` da bi ubrzao parsiranje. Naš CSP
 // ne dozvoljava eval, pa je ta proba na svakoj stranici sa formom ostavljala
@@ -45,6 +46,8 @@ export const contactSchema = z.object({
   company: z.string().max(200).optional(),
   /** Sa koje stranice je upit poslat — da se u inboxu zna odakle je stigao. */
   source: z.string().trim().max(200).optional().or(z.literal('')),
+  /** Paket ili plan izabran u cenovniku. Prima se samo poznat id, ne slobodan tekst. */
+  paket: z.enum(IZBOR_ID).optional().or(z.literal('')),
   /**
    * Koliko je milisekundi prošlo od prikaza forme do slanja. Čovek ne popuni
    * ime i telefon za manje od ~3 sekunde; skripta to radi odmah. Kao i kod

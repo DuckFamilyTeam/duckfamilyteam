@@ -1,88 +1,68 @@
-import { getImageProps } from 'next/image'
+'use client'
+
+import { useState } from 'react'
 
 /**
- * Traka sa logotipima klijenata.
+ * Pokretna traka sa imenima klijenata (vlasnik, 2026-12-16, po njegovom snimku).
  *
- * Od 2026-11-28 (vizuelna provera P3, nalaz 5) svi logotipi su jednobojni, u
- * boji teksta, iste optičke visine i bez pločica: ranije su tri bila mali crni
- * kvadrati, Jevtić široka plava traka, a Specijaltehnik na svetloj pločici, pa
- * traka nije delovala kao jedna celina.
+ * Ranije je traka stajala jer su se sa četiri mala logotipa isti videli dvaput jedan do
+ * drugog. Imena u krupnom slogu su šira od kontejnera stranice, pa se isto ime ne vidi
+ * dvaput na ekranu. Pokret je čist CSS (`.marquee` u globals.css, samo `transform`).
  *
- * Kako: slika se ne crta, nego služi kao CSS maska preko površine u boji teksta.
- * - `svetlina` (JPG i WebP sa crnom pozadinom): maska po svetlini, pa crna
- *   pozadina postaje providna, a svetao znak ostaje.
- * - `alfa` (Specijaltehnik, providan PNG/WebP): maska po providnosti.
- * `mix-blend-mode` ovde ne radi: `main` ima sopstveni sloj (`z-index`), pa
- * nema pozadine sa kojom bi se mešao.
- *
- * Slika i dalje ide kroz Next optimizaciju (`getImageProps`), u maloj veličini.
- * `visina` je optička visina: kvadratni logotipi imaju mnogo vazduha oko znaka
- * pa dobijaju više, široki natpisi manje.
+ * Dugme za pauzu je obavezno po WCAG 2.2.2 (pokret duži od 5 sekundi); pod smanjenim
+ * pokretom traka stoji, imena se prelome u redove, a dugme se ne prikazuje.
  */
-type Klijent = {
-  naziv: string
-  src: string
-  width: number
-  height: number
-  visina: string
-  maska: 'svetlina' | 'alfa'
-}
-
-const klijenti: Klijent[] = [
-  { naziv: 'Mobilni Vulkanizer Milan', src: '/img/milan-vulkanizer-logo.webp', width: 200, height: 200, visina: 'h-11', maska: 'svetlina' },
-  { naziv: 'Diviana Beauty Studio', src: '/img/diviana-beauty-studio-logo.jpg', width: 854, height: 854, visina: 'h-11', maska: 'svetlina' },
-  { naziv: 'Shara Mara Nails', src: '/img/shara-mara-nails-logo.jpg', width: 500, height: 500, visina: 'h-11', maska: 'svetlina' },
-  { naziv: 'Tepih Servis Jevtić', src: '/img/tepih-servis-jevtic-logo.jpg', width: 320, height: 107, visina: 'h-8', maska: 'svetlina' },
-  { naziv: 'Specijaltehnik', src: '/img/specijaltehnik-logo.webp', width: 1100, height: 227, visina: 'h-6', maska: 'alfa' },
+const klijenti = [
+  'Mobilni Vulkanizer Milan',
+  'Diviana Beauty Studio',
+  'Shara Mara Nails',
+  'Tepih Servis Jevtić',
+  'Specijaltehnik',
 ]
 
-// Širina prikaza u px (pri visini iz `visina`); Next iz nje pravi 1x i 2x.
-const SIRINA_PRIKAZA = 128
-
-function maskaUrl(k: Klijent): string {
-  const sirina = Math.min(SIRINA_PRIKAZA, k.width)
-  const { props } = getImageProps({
-    src: k.src,
-    alt: '',
-    width: sirina,
-    height: Math.round((sirina * k.height) / k.width),
-  })
-  return props.src
+function Red({ kopija = false }: { kopija?: boolean }) {
+  return (
+    <ul
+      aria-hidden={kopija || undefined}
+      className={`marquee-red flex shrink-0 items-center ${kopija ? 'marquee-kopija' : ''}`}
+    >
+      {klijenti.map((ime) => (
+        <li
+          key={ime}
+          className="flex shrink-0 items-center whitespace-nowrap font-display text-2xl font-medium tracking-tight text-ink-muted md:text-4xl"
+        >
+          {ime}
+          <span aria-hidden="true" className="marquee-tacka mx-8 h-1.5 w-1.5 rounded-full bg-wine-text md:mx-12" />
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 export default function ClientLogos({ naslov = 'Naši klijenti' }: { naslov?: string }) {
+  const [pauza, setPauza] = useState(false)
+
   return (
     <div>
-      <p className="font-mono text-xs uppercase tracking-widest text-ink-muted mb-6 text-center">
-        {naslov}
-      </p>
-      {/* Na telefonu 3 + 2 (centrirano), od sm jedan red. */}
-      <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 max-w-[20rem] mx-auto sm:max-w-none md:gap-x-14">
-        {klijenti.map((k) => {
-          const url = `url("${maskaUrl(k)}")`
-          return (
-            <li key={k.src} className="flex h-12 items-center">
-              <span
-                role="img"
-                aria-label={k.naziv}
-                className={`block ${k.visina} bg-ink-text opacity-70 hover:opacity-100 transition-opacity`}
-                style={{
-                  aspectRatio: `${k.width} / ${k.height}`,
-                  maskImage: url,
-                  WebkitMaskImage: url,
-                  maskMode: k.maska === 'svetlina' ? 'luminance' : 'alpha',
-                  maskSize: 'contain',
-                  WebkitMaskSize: 'contain',
-                  maskRepeat: 'no-repeat',
-                  WebkitMaskRepeat: 'no-repeat',
-                  maskPosition: 'center',
-                  WebkitMaskPosition: 'center',
-                }}
-              />
-            </li>
-          )
-        })}
-      </ul>
+      <div className="mb-5 flex items-center justify-center gap-1">
+        <p className="font-mono text-xs uppercase tracking-widest text-ink-muted">{naslov}</p>
+        <button
+          type="button"
+          onClick={() => setPauza((v) => !v)}
+          aria-label={pauza ? 'Pokreni traku sa klijentima' : 'Zaustavi traku sa klijentima'}
+          className="marquee-dugme press grid h-11 w-11 place-items-center rounded-full text-ink-muted transition-colors hover:text-ink-text"
+        >
+          <svg viewBox="0 0 12 12" className="h-3 w-3" fill="currentColor" aria-hidden="true" focusable="false">
+            {pauza ? <path d="M3 1.5v9l7-4.5z" /> : <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" />}
+          </svg>
+        </button>
+      </div>
+      <div className="marquee" data-pauza={pauza || undefined}>
+        <div className="marquee-track py-1">
+          <Red />
+          <Red kopija />
+        </div>
+      </div>
     </div>
   )
 }

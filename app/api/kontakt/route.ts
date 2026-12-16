@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { contactSchema } from '@/lib/validation'
 import { checkRateLimit, clientIp, isSameOrigin } from '@/lib/rateLimit'
 import { proveriTurnstile } from '@/lib/turnstile'
+import { nazivIzbora } from '@/lib/cenaPodaci'
 
 const FORMSPREE_ENDPOINT =
   process.env.FORMSPREE_CONTACT_ENDPOINT ?? 'https://formspree.io/f/mgoppzqp'
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true })
   }
 
-  const { company: _honeypot, elapsed: _elapsed, turnstileToken: _token, source, ...contact } = parsed.data
+  const { company: _honeypot, elapsed: _elapsed, turnstileToken: _token, source, paket, ...contact } = parsed.data
 
   // Cloudflare Turnstile (samo ako su oba ključa postavljena, vidi lib/turnstile.ts).
   // Za razliku od honeypot-a, ovde se vraća jasna greška: odbijen token češće
@@ -76,10 +77,11 @@ export async function POST(req: NextRequest) {
       },
       body: JSON.stringify({
         ...contact,
+        ...(paket ? { paket: nazivIzbora(paket) } : {}),
         // Razdvaja ozbiljne upite od newsletter prijava u istom inboxu.
         // CR/LF se izbacuju iz svega što ide u zaglavlje poruke (subject), da se
         // kroz polje ne bi ubacilo dodatno zaglavlje (email header injection).
-        _subject: `Upit sa sajta${source ? `: ${source.replace(/[\r\n]+/g, ' ')}` : ''}`,
+        _subject: `Upit sa sajta${paket ? `, ${nazivIzbora(paket)}` : ''}${source ? `: ${source.replace(/[\r\n]+/g, ' ')}` : ''}`,
         stranica: source || '/',
       }),
     })

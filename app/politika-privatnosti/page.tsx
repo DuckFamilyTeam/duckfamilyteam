@@ -106,7 +106,7 @@ export default function PolitikaPrivatnostiPage() {
                   </thead>
                   <tbody>
                     <tr className="border-b border-ink-border align-top">
-                      <td className="py-3 pr-4">Ime, telefon, adresa sajta, tekst poruke</td>
+                      <td className="py-3 pr-4">Ime, telefon, adresa sajta, tekst poruke i paket ako ste ga izabrali u cenovniku</td>
                       <td className="py-3 pr-4">Kada pošaljete kontakt formu</td>
                       <td className="py-3">Vaš zahtev, radi odgovora na upit</td>
                     </tr>

@@ -328,7 +328,7 @@ export default function SEO2026Page() {
                 Ne znate šta od ovoga vaš sajt već radi?
               </h3>
               <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl max-w-[28em] mx-auto text-pretty">
-                Na besplatnoj konsultaciji pogledamo vaš sajt i Google Business profil i kažemo šta prvo treba promeniti. Osnovni SEO je uračunat u izradu sajta i u vođenje profila, a dublji SEO paket je u kalkulatoru na stranici{' '}
+                Na besplatnoj konsultaciji pogledamo vaš sajt i Google Business profil i kažemo šta prvo treba promeniti. Osnovni SEO je uračunat u izradu sajta i u vođenje profila, a napredni i lokalni SEO ulazi u Pro paket sajta, sa cenom na stranici{' '}
                 <Link href="/cene" className="text-wine-text underline hover:no-underline">Cene</Link>.
               </p>
               <Link
