@@ -32,7 +32,7 @@ function Zvezdice({ className }: { className: string }) {
 export default function Testimonials() {
   return (
     <section id="recenzije" className="py-20 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-16 lg:items-start">
+      <div className="max-w-7xl mx-auto grid gap-12 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] xl:gap-16 lg:items-start">
         <div className="lg:sticky lg:top-28">
           <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">Recenzije</div>
           <PotezRazdelnik className="mb-4" />
@@ -55,7 +55,7 @@ export default function Testimonials() {
             href={MAPA_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="press mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink-border-strong px-6 font-medium transition-colors hover:border-wine-text"
+            className="press mt-6 inline-flex min-h-[48px] items-center whitespace-nowrap gap-2 rounded-full border border-ink-border-strong px-6 font-medium transition-colors hover:border-wine-text"
           >
             Sve recenzije na Google-⁠u <span aria-hidden="true">→</span>
           </a>
