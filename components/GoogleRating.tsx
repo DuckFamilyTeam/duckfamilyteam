@@ -1,4 +1,3 @@
-import type { GoogleReviewsSummary } from '@/lib/googleReviews'
 import { MAPA_URL } from '@/lib/firma'
 
 const googleReviewsUrl = MAPA_URL
@@ -21,11 +20,9 @@ function recenzijaOblik(broj: number): string {
  * da firma sama sebi dodeljuje zbirnu ocenu na sopstvenom sajtu), a broj je
  * umesto toga prikazan tamo gde ga posetilac zaista vidi.
  *
- * Ako podaci nisu dostupni, komponenta ne renderuje ništa.
+ * Brojevi dolaze iz lib/recenzije.ts (ručni unos od 2026-12-16).
  */
-export default function GoogleRating({ summary }: { summary: GoogleReviewsSummary | null }) {
-  if (!summary) return null
-
+export default function GoogleRating({ summary }: { summary: { rating: number; count: number } }) {
   const { rating, count } = summary
   const zaokruzeno = Math.round(rating)
 

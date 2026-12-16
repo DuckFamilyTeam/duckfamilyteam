@@ -14,7 +14,7 @@ import HeroTitle from '@/components/HeroTitle'
 import Metrics, { type Metrika } from '@/components/Metrics'
 import Testimonials from '@/components/Testimonials'
 import StickyCta from '@/components/StickyCta'
-import { getGoogleReviewsSummary, getGoogleReviews } from '@/lib/googleReviews'
+import { googleOcena } from '@/lib/recenzije'
 import { blogPosts } from '@/lib/blogPosts'
 import { homeFaqs } from '@/lib/faqs'
 import { formatBroj, sajtCenaMax, sajtCenaMin, sajtRok } from '@/lib/cenaPodaci'
@@ -59,14 +59,8 @@ const koraci = [
   },
 ]
 
-export default async function Home() {
-  // Vraća null ako Places API nije podešen — u tom slučaju se ocena ne prikazuje
-  // umesto da se izmisli. AggregateRating u JSON-LD-u je uklonjen: Google ne
-  // dozvoljava da firma sama sebi dodeljuje zbirnu ocenu na sopstvenom sajtu.
-  const [reviews, recenzije] = await Promise.all([getGoogleReviewsSummary(), getGoogleReviews(3)])
-
-  // Metrike se ispisuju samo ako su proverive. Ocena dolazi iz istog Places
-  // poziva kao i badge u hero sekciji, pa se ne može razići sa njim.
+export default function Home() {
+  // Metrike se ispisuju samo ako su proverive. Google ocena je u heroju i u recenzijama.
   const metrike: Metrika[] = [
     {
       broj: 306,
@@ -74,16 +68,6 @@ export default async function Home() {
       opis: 'Povraćaj na uloženo za pet meseci, Mobilni Vulkanizer Milan (naš obračun na osnovu brojki klijenta)',
       href: '/rezultati/mobilni-vulkanizer-milan',
     },
-    ...(reviews
-      ? [
-          {
-            broj: reviews.rating,
-            decimale: 1,
-            opis: `Prosečna ocena na Google profilu, ${reviews.count} recenzija`,
-          },
-          { broj: reviews.count, opis: 'Recenzija na Google Business profilu' },
-        ]
-      : []),
   ]
 
   return (
@@ -192,15 +176,13 @@ export default async function Home() {
                   </Link>
                 </div>
 
-                {reviews && (
-                  <div
-                    className="mb-8"
-                    data-hero-in
-                    style={{ '--d': '360ms' } as React.CSSProperties}
-                  >
-                    <GoogleRating summary={reviews} />
-                  </div>
-                )}
+                <div
+                  className="mb-8"
+                  data-hero-in
+                  style={{ '--d': '360ms' } as React.CSSProperties}
+                >
+                  <GoogleRating summary={{ rating: googleOcena.ocena, count: googleOcena.broj }} />
+                </div>
 
                 <Link
                   href="/rezultati/mobilni-vulkanizer-milan"
@@ -336,7 +318,7 @@ export default async function Home() {
         </section>
 
         {/* ── RECENZIJE ── */}
-        <Testimonials recenzije={recenzije} />
+        <Testimonials />
 
         {/* ── CENE ── */}
         <section id="cene" className="py-20 px-6 md:px-12 bg-ink-surface text-ink-text">
