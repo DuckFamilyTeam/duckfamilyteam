@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PotezRazdelnik from '@/components/PotezRazdelnik'
 import PodvucenaRec from '@/components/PodvucenaRec'
+import { sajtRok } from '@/lib/cenaPodaci'
 import { ORGANIZACIJA_ID, RADNO_VREME } from '@/lib/firma'
 import { OG_SLIKE } from '@/lib/og'
 
@@ -165,7 +166,7 @@ export default function ONamaPage() {
                 {
                   n: '03',
                   t: 'Radimo',
-                  d: 'Nikola postavlja kampanju ili profil. Sajt je gotov za 14 dana.',
+                  d: `Nikola postavlja kampanju ili profil. Sajt je gotov za ${sajtRok}.`,
                 },
                 {
                   n: '04',

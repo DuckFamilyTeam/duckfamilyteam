@@ -69,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/o-nama`,
-      lastModified: new Date('2026-12-02'),
+      lastModified: new Date('2026-12-16'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
