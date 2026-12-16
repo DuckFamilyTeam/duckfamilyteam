@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import LinkPocetna from '@/components/LinkPocetna'
+import LinkNaVrh from '@/components/LinkNaVrh'
 import { usePathname } from 'next/navigation'
 import ContactForm from './ContactForm'
 import MapEmbed from './MapEmbed'
@@ -200,24 +200,24 @@ export default function Footer({
           {/* Svih šest stavki donjeg reda je na 390px merilo 16px visine.
               `inline-flex items-center min-h-[44px]` im daje metu za dodir po
               WCAG 2.2, bez promene tipografije i rasporeda. */}
-          <LinkPocetna className="inline-flex items-center min-h-[44px] hover:text-ink-text transition">
+          <LinkNaVrh href="/" className="inline-flex items-center min-h-[44px] hover:text-ink-text transition">
             Početna
-          </LinkPocetna>
-          <Link href="/blog" className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mx-[6.4px] hover:text-ink-text transition">
+          </LinkNaVrh>
+          <LinkNaVrh href="/blog" className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mx-[6.4px] hover:text-ink-text transition">
             Blog
-          </Link>
-          <Link
+          </LinkNaVrh>
+          <LinkNaVrh
             href="/politika-privatnosti"
             className="inline-flex items-center min-h-[44px] hover:text-ink-text transition"
           >
             Privatnost
-          </Link>
-          <Link
+          </LinkNaVrh>
+          <LinkNaVrh
             href="/politika-kolacica"
             className="inline-flex items-center min-h-[44px] hover:text-ink-text transition"
           >
             Kolačići
-          </Link>
+          </LinkNaVrh>
           <button
             type="button"
             onClick={openCookieSettings}

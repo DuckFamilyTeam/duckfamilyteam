@@ -1,10 +1,9 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import LinkPocetna from '@/components/LinkPocetna'
+import LinkNaVrh from '@/components/LinkNaVrh'
 import { trackPhoneClick } from '@/lib/analytics'
 import { TELEFON, TELEFON_PRIKAZ } from '@/lib/firma'
 
@@ -116,7 +115,8 @@ export default function Navbar() {
         <div className="flex justify-between items-center">
           {/* min-h 44px: logo-link je merio 40px visine na 390px. Traka ne
               raste, jer je hamburger pored njega već 44px. */}
-          <LinkPocetna
+          <LinkNaVrh
+            href="/"
             className="flex items-center gap-3 flex-shrink-0 group min-h-[44px]"
             onClick={closeMobile}
           >
@@ -133,7 +133,7 @@ export default function Navbar() {
             <span className="font-display font-medium text-lg md:text-xl text-ink-text tracking-tight whitespace-nowrap">
               Duck<span className="text-wine-text">Family</span>Team
             </span>
-          </LinkPocetna>
+          </LinkNaVrh>
 
           {/* Desktop nav */}
           <div className="hidden lg:flex items-center gap-8">
@@ -179,7 +179,7 @@ export default function Navbar() {
               <div id="usluge-meni" className="absolute left-0 top-full pt-3">
                 <div className="dd-panel bg-ink-surface border border-ink-border rounded-xl p-2 min-w-[240px] shadow-lg">
                   {serviceLinks.map((service) => (
-                    <Link
+                    <LinkNaVrh
                       key={service.href}
                       href={service.href}
                       onClick={() => setServicesOpen(false)}
@@ -187,13 +187,13 @@ export default function Navbar() {
                       className="block px-3 py-2.5 rounded-lg text-sm text-ink-muted hover:text-ink-text hover:bg-ink-surface-hover whitespace-nowrap"
                     >
                       {service.label}
-                    </Link>
+                    </LinkNaVrh>
                   ))}
                 </div>
               </div>
             </div>
             {navLinks.map((link) => (
-              <Link
+              <LinkNaVrh
                 key={link.label}
                 href={link.href}
                 className={`nav-underline text-sm font-sans font-medium whitespace-nowrap transition-colors duration-200 ${
@@ -203,7 +203,7 @@ export default function Navbar() {
                 }`}
               >
                 {link.label}
-              </Link>
+              </LinkNaVrh>
             ))}
             <a
               href={`tel:${TELEFON}`}
@@ -259,24 +259,24 @@ export default function Navbar() {
               Usluge
             </div>
             {serviceLinks.map((service) => (
-              <Link
+              <LinkNaVrh
                 key={service.href}
                 href={service.href}
                 onClick={closeMobile}
                 className="text-lg font-sans font-medium text-ink-muted border-b border-ink-border py-3 hover:text-ink-text transition-colors"
               >
                 {service.label}
-              </Link>
+              </LinkNaVrh>
             ))}
             {navLinks.map((link) => (
-              <Link
+              <LinkNaVrh
                 key={link.label}
                 href={link.href}
                 onClick={closeMobile}
                 className="text-lg font-sans font-medium text-ink-muted border-b border-ink-border py-3 hover:text-ink-text transition-colors"
               >
                 {link.label}
-              </Link>
+              </LinkNaVrh>
             ))}
             <a
               href={`tel:${TELEFON}`}

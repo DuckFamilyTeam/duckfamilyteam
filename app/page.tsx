@@ -138,8 +138,11 @@ export default function Home() {
                   Marketing agencija iz Beograda za lokalne firme: vodimo Google Ads kampanje i Google Business profil, a sajt pravimo za {sajtRok}.
                 </p>
 
+                {/* Dva dugmeta u redu traže oko 627px. Kad kolona nema toliko (telefon, i
+                    1024 do 1350px pored slike), idu jedno ispod drugog u punoj širini,
+                    umesto da se tekst glavnog dugmeta lomi u tri reda (2026-12-16). */}
                 <div
-                  className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6"
+                  className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 mb-6 sm:max-w-[39.5rem]"
                   data-hero-in
                   style={{ '--d': '240ms' } as React.CSSProperties}
                 >
@@ -147,15 +150,15 @@ export default function Home() {
                       forma u futeru ove stranice, posetilac ostaje na stranici. */}
                   {/* Magnetni pomeraj je na omotaču, ne na samom linku: okvir fokusa i
                       `:active` odziv ostaju na linku (provera interakcija 12c, 35). */}
-                  <span data-magnetic className="block sm:inline-block">
+                  <span data-magnetic className="block sm:grow">
                     <Link
                       href="#kontakt"
-                      className="btn-fx block bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center shadow-lg shadow-wine/20"
+                      className="btn-fx block bg-wine hover:bg-wine-bright text-ink-text px-4 sm:px-10 py-5 rounded-xl font-semibold text-base text-center whitespace-nowrap shadow-lg shadow-wine/20"
                     >
                       <span>Zakažite besplatnu konsultaciju</span>
                     </Link>
                   </span>
-                  <PhoneCta location="pocetna_hero" className="press px-8 py-5 rounded-xl text-base" />
+                  <PhoneCta location="pocetna_hero" className="press px-4 sm:px-8 sm:grow py-5 rounded-xl text-base" />
                 </div>
 
                 <div
