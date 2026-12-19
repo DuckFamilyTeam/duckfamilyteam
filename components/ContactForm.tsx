@@ -14,10 +14,10 @@ type Status = 'idle' | 'sending' | 'success' | 'error'
 // text-base (16px) na telefonu: iOS Safari uvećava (zumira) stranu kad je font
 // polja manji od 16px pri fokusu. Na desktopu ostaje text-sm, gde to ne smeta.
 const fieldClass =
-  'w-full p-4 md:p-5 bg-ink-bg border border-ink-border-strong rounded-xl outline-none focus:ring-2 focus:ring-wine-text focus:border-wine-text aria-[invalid=true]:border-wine-text aria-[invalid=true]:border-2 text-ink-text placeholder:text-ink-muted text-base md:text-sm transition-colors'
+  'w-full p-4 md:px-5 bg-ink-bg border-2 border-ink-border-strong rounded-2xl outline-none focus:ring-2 focus:ring-wine-text focus:border-wine-text aria-[invalid=true]:border-wine-text aria-[invalid=true]:border-2 text-ink-text placeholder:text-ink-muted text-[17px] transition-colors'
 
 // #117: oznaka bliža svom polju nego prethodnom (unutra najviše pola razmaka oko polja, mereno po slovima).
-const labelClass = 'block font-mono text-[11px] uppercase tracking-widest text-ink-muted mb-1'
+const labelClass = 'block font-bold text-base text-ink-text mb-1'
 
 /**
  * Čita `?paket=` iz adrese (dugmad u cenovniku, `linkZaFormu`). Odvojena je i u
@@ -125,9 +125,9 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div className="py-16 text-center space-y-4" role="status" aria-live="polite">
-        <p className="font-display font-medium text-3xl text-wine-text">Poruka poslata!</p>
-        <p className="text-ink-muted text-sm">Hvala na poverenju. Javljamo se u roku od 24 sata.</p>
-        <p className="text-ink-muted text-sm">
+        <p className="font-display font-naslov text-4xl">Poruka poslata!</p>
+        <p className="text-ink-muted">Hvala na poverenju. Javljamo se u roku od 24 sata.</p>
+        <p className="text-ink-muted">
           Ako vam se žuri, pozovite{' '}
           <a href={`tel:${TELEFON}`} className="whitespace-nowrap text-wine-text hover:text-ink-text transition">
             {TELEFON_PRIKAZ}
@@ -144,16 +144,16 @@ export default function ContactForm() {
         <IzborIzAdrese onIzbor={primiIzbor} />
       </Suspense>
       {izbor && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-wine bg-wine/15 py-2 pl-4 pr-2">
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#ffd98a] py-3 pl-5 pr-2">
           <p role="status">
-            <span className="block font-mono text-[11px] uppercase tracking-widest text-wine-text">Izabrali ste</span>
+            <span className="block font-bold text-base">Izabrali ste</span>
             <span className="font-medium">{nazivIzbora(izbor)}</span>
           </p>
           <button
             type="button"
             onClick={() => setIzbor(null)}
             aria-label={`Ukloni izbor: ${nazivIzbora(izbor)}`}
-            className="press grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-muted transition-colors hover:text-ink-text"
+            className="press grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-text"
           >
             <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" focusable="false">
               <path d="M2 2l8 8M10 2l-8 8" />
@@ -178,7 +178,7 @@ export default function ContactForm() {
             className={fieldClass}
           />
           {errors.name && (
-            <p id={id('ime-greska')} className="text-wine-text text-xs mt-1.5">
+            <p id={id('ime-greska')} className="text-wine-text text-base font-semibold mt-1.5">
               {errors.name}
             </p>
           )}
@@ -200,7 +200,7 @@ export default function ContactForm() {
             className={fieldClass}
           />
           {errors.phone && (
-            <p id={id('telefon-greska')} className="text-wine-text text-xs mt-1.5">
+            <p id={id('telefon-greska')} className="text-wine-text text-base font-semibold mt-1.5">
               {errors.phone}
             </p>
           )}
@@ -222,7 +222,7 @@ export default function ContactForm() {
           className={fieldClass}
         />
         {errors.website && (
-          <p id={id('sajt-greska')} className="text-wine-text text-xs mt-1.5">
+          <p id={id('sajt-greska')} className="text-wine-text text-base font-semibold mt-1.5">
             {errors.website}
           </p>
         )}
@@ -241,7 +241,7 @@ export default function ContactForm() {
           className={`${fieldClass} resize-none`}
         />
         {errors.message && (
-          <p id={id('poruka-greska')} className="text-wine-text text-xs mt-1.5">
+          <p id={id('poruka-greska')} className="text-wine-text text-base font-semibold mt-1.5">
             {errors.message}
           </p>
         )}
@@ -258,11 +258,11 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="w-full bg-wine hover:bg-wine-bright text-ink-text px-5 py-5 rounded-xl font-medium text-base md:text-lg transition-colors disabled:opacity-60"
+        className="z-dugme w-full disabled:opacity-60"
       >
         {status === 'sending' ? 'Slanje…' : 'Zakažite besplatnu konsultaciju'}
       </button>
-      <p className="text-ink-muted text-xs text-center leading-relaxed">
+      <p className="text-ink-muted text-[15px] text-center leading-relaxed">
         Slanjem prihvatate{' '}
         {/*
           `underline` je obavezan, ne stilski izbor. Vinski link na sivom tekstu ima kontrast
@@ -282,7 +282,7 @@ export default function ContactForm() {
         . Podatke koristimo isključivo da vam odgovorimo na upit.
       </p>
       {/* #104: prazan pasus ne sme da dodaje razmak na dnu kartice; element ostaje zbog čitača ekrana. */}
-      <p role="alert" aria-live="assertive" className="empty:!mt-0 text-wine-text text-sm font-medium text-center">
+      <p role="alert" aria-live="assertive" className="empty:!mt-0 text-wine-text font-semibold text-center">
         {formError}
       </p>
     </form>

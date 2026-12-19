@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
+import Zaglavlje from '@/components/zum/Zaglavlje'
+import Podnozje from '@/components/zum/Podnozje'
 import { TELEFON, TELEFON_PRIKAZ, MEJL } from '@/lib/firma'
 import { OG_SLIKE } from '@/lib/og'
 
@@ -39,38 +39,38 @@ export default function PolitikaPrivatnostiPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <Navbar />
+      <Zaglavlje />
       <main
         id="glavni-sadrzaj"
-        className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-6 md:px-12"
+        className="pod pravna"
       >
-        <div className="max-w-3xl mx-auto pravni-tekst">
+        <div className="pravni-tekst">
           <nav
-            className="mb-8 font-mono text-xs text-ink-muted flex items-center gap-2 uppercase tracking-widest"
+            className="mrvice"
             aria-label="Breadcrumb"
           >
-            <Link href="/" className="hover:text-ink-text transition">
+            <Link href="/">
               Početna
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-ink-text">Politika privatnosti</span>
           </nav>
 
-          <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">
+          <p className="natpis">
             Pravne informacije
-          </div>
-          <h1 className="font-display font-medium text-4xl md:text-5xl leading-[1.1] tracking-tight mb-6">
+          </p>
+          <h1>
             Politika privatnosti
           </h1>
-          <p className="text-ink-muted leading-relaxed mb-12">
+          <p className="pr-uvod">
             Poslednje ažuriranje: {AZURIRANO} Ova politika objašnjava koje podatke o vama
             prikupljamo preko sajta duckfamilyteam.online, zašto ih obrađujemo, kome ih
             prosleđujemo i koja prava imate.
           </p>
 
-          <div className="space-y-12 text-ink-muted leading-relaxed">
+          <div className="pr-telo">
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">1. Ko obrađuje vaše podatke</h2>
+              <h2 className="pr-h2">1. Ko obrađuje vaše podatke</h2>
               <p>
                 Rukovalac podacima je <strong className="text-ink-text">Nikola Stanković</strong>, fizičko lice
                 koje posluje pod imenom Duck Family Team, Porodice Josipović 2, 11253 Sremčica, Beograd,
@@ -94,9 +94,9 @@ export default function PolitikaPrivatnostiPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">2. Koje podatke prikupljamo</h2>
+              <h2 className="pr-h2">2. Koje podatke prikupljamo</h2>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse">
+                <table className="w-full text-base border-collapse">
                   <thead>
                     <tr className="border-b border-ink-border-strong text-ink-text text-left">
                       <th className="py-3 pr-4 font-medium">Podatak</th>
@@ -140,7 +140,7 @@ export default function PolitikaPrivatnostiPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">3. Zašto ih obrađujemo</h2>
+              <h2 className="pr-h2">3. Zašto ih obrađujemo</h2>
               <ul className="space-y-2 list-disc pl-5">
                 <li>Da odgovorimo na vaš upit i pripremimo ponudu.</li>
                 <li>Da vam pošaljemo obaveštenje o novom tekstu, ako ste se prijavili.</li>
@@ -153,7 +153,7 @@ export default function PolitikaPrivatnostiPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">4. Kome se podaci prosleđuju</h2>
+              <h2 className="pr-h2">4. Kome se podaci prosleđuju</h2>
               <p>
                 Koristimo nekoliko spoljnih servisa koji u naše ime obrađuju podatke. Svi su
                 izabrani tako da imaju sopstvene mehanizme zaštite za prenos podataka izvan Srbije i
@@ -191,7 +191,7 @@ export default function PolitikaPrivatnostiPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">5. Koliko dugo čuvamo podatke</h2>
+              <h2 className="pr-h2">5. Koliko dugo čuvamo podatke</h2>
               <ul className="space-y-2 list-disc pl-5">
                 <li>
                   Poruke iz kontakt forme: do dve godine od poslednje komunikacije, pa ih brišemo.
@@ -202,7 +202,7 @@ export default function PolitikaPrivatnostiPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">6. Vaša prava</h2>
+              <h2 className="pr-h2">6. Vaša prava</h2>
               <p>
                 Po Zakonu o zaštiti podataka o ličnosti („Službeni glasnik RS“, br. 87/2018) imate
                 pravo da:
@@ -230,7 +230,7 @@ export default function PolitikaPrivatnostiPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">7. Kolačići</h2>
+              <h2 className="pr-h2">7. Kolačići</h2>
               <p>
                 Detaljan spisak kolačića i način na koji možete da promenite svoj izbor nalazi se u{' '}
                 <Link
@@ -244,7 +244,7 @@ export default function PolitikaPrivatnostiPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">8. Bezbednost i izmene</h2>
+              <h2 className="pr-h2">8. Bezbednost i izmene</h2>
               <p>
                 Sajt radi isključivo preko HTTPS veze, a pristup pristiglim porukama ima samo
                 Nikola Stanković, kao vlasnik. Ako ovu politiku izmenimo, novi datum ažuriranja stoji na vrhu
@@ -254,7 +254,7 @@ export default function PolitikaPrivatnostiPage() {
           </div>
 
           <div className="mt-16 p-6 bg-ink-surface border border-ink-border rounded-2xl">
-            <p className="text-ink-muted text-sm leading-relaxed">
+            <p className="text-ink-muted text-base leading-relaxed">
               Imate pitanje o svojim podacima?{' '}
               <Link href="/kontakt" className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
                 Javite nam se
@@ -264,7 +264,7 @@ export default function PolitikaPrivatnostiPage() {
           </div>
         </div>
       </main>
-      <Footer containerClassName="max-w-3xl" />
+      <Podnozje />
     </>
   )
 }

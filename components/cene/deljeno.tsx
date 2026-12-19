@@ -32,24 +32,24 @@ export function Prekidac({
   return (
     <label
       htmlFor={id}
-      className="flex items-center justify-between gap-4 p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg cursor-pointer"
+      className="flex items-center justify-between gap-4 py-5 border-b-[3px] border-ink-text cursor-pointer"
     >
       <span>
         <span className="block text-ink-text">{naziv}</span>
-        {opis && <span className="block text-sm text-ink-muted mt-1">{opis}</span>}
+        {opis && <span className="block text-ink-muted mt-1">{opis}</span>}
         {cenaIspod && (
-          <span className="block sm:hidden font-mono text-wine-text whitespace-nowrap text-sm mt-1">
+          <span className="block sm:hidden font-bold whitespace-nowrap mt-1">
             +{cena.toLocaleString('sr-RS')} € {ucestalost === 'mesecno' && '/mes'}
           </span>
         )}
       </span>
       <span className="flex items-center gap-4 shrink-0">
-        <span className={`font-mono text-wine-text whitespace-nowrap text-sm ${cenaIspod ? 'hidden sm:inline' : ''}`}>
+        <span className={`font-bold whitespace-nowrap ${cenaIspod ? 'hidden sm:inline' : ''}`}>
           +{cena.toLocaleString('sr-RS')} € {ucestalost === 'mesecno' && '/mes'}
         </span>
         {/* Fokus je na skrivenom (`sr-only`) inputu od 1x1 px, pa se okvir crta oko
             staze preko `has-[:focus-visible]` (provera interakcija 12c, provera 4). */}
-        <span className="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-ink-border-strong bg-ink-bg transition-colors has-[:checked]:bg-wine has-[:checked]:border-wine has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine-text">
+        <span className="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full border border-ink-border-strong bg-ink-bg transition-colors has-[:checked]:bg-wine has-[:checked]:border-wine has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine-text">
           <input
             id={id}
             type="checkbox"
@@ -57,7 +57,7 @@ export function Prekidac({
             checked={ukljucen}
             onChange={(e) => onChange(e.target.checked)}
           />
-          <span className="inline-block h-5 w-5 translate-x-1 rounded-full bg-ink-muted transition-transform peer-checked:translate-x-6 peer-checked:bg-ink-text" />
+          <span className="inline-block h-6 w-6 translate-x-1 rounded-full bg-ink-muted transition-transform peer-checked:translate-x-7 peer-checked:bg-ink-text" />
         </span>
       </span>
     </label>
@@ -88,11 +88,11 @@ export function Brojac({
   max?: number
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg">
+    <div className="flex items-center justify-between gap-4 py-5 border-b-[3px] border-ink-text">
       <span>
         <span className="block text-ink-text">{naziv}</span>
-        {opis && <span className="block text-sm text-ink-muted mt-1">{opis}</span>}
-        <span className="block font-mono text-wine-text text-sm mt-1">
+        {opis && <span className="block text-ink-muted mt-1">{opis}</span>}
+        <span className="block font-bold mt-1">
           +{cena.toLocaleString('sr-RS')} € {jedinica ? `po ${jedinica}` : ''}
         </span>
       </span>
@@ -106,7 +106,7 @@ export function Brojac({
         >
           −
         </button>
-        <span id={id} className="font-mono w-6 text-center tabular-nums" aria-live="polite">
+        <span id={id} className="font-bold w-6 text-center tabular-nums" aria-live="polite">
           {vrednost}
         </span>
         <button
@@ -151,10 +151,10 @@ export function TabDugme({
       // Samo aktivan tab je u redosledu Tab-a; ostali se biraju strelicama.
       tabIndex={aktivan ? 0 : -1}
       onClick={onClick}
-      className={`font-mono text-[11px] sm:text-xs uppercase tracking-normal sm:tracking-widest px-2 sm:px-4 py-3 min-h-11 rounded-full sm:rounded-full border transition-colors text-center leading-tight sm:whitespace-nowrap ${
+      className={`font-bold text-base px-4 sm:px-7 py-3 min-h-[52px] rounded-full border-[3px] transition-colors text-center leading-tight sm:whitespace-nowrap ${
         aktivan
-          ? 'bg-wine border-wine text-ink-text'
-          : 'border-ink-border-strong text-ink-muted hover:text-ink-text hover:border-wine-text'
+          ? 'bg-ink-text border-ink-text text-white'
+          : 'border-ink-text text-ink-text hover:bg-ink-surface'
       }`}
     >
       {children}
@@ -211,12 +211,12 @@ export function RadioPilule<T extends string>({
           aria-checked={vrednost === opcija.id}
           tabIndex={vrednost === opcija.id ? 0 : -1}
           onClick={() => onChange(opcija.id)}
-          className={`min-h-11 py-2.5 rounded-full border text-sm transition-colors ${
+          className={`min-h-11 py-2.5 rounded-full border-2 text-base font-semibold transition-colors ${
             segmenti ? 'px-2 sm:px-4 leading-tight text-center sm:whitespace-nowrap' : 'px-4'
           } ${
             vrednost === opcija.id
-              ? 'bg-wine border-wine text-ink-text'
-              : 'border-ink-border-strong text-ink-muted hover:text-ink-text hover:border-wine-text'
+              ? 'bg-ink-text border-ink-text text-white'
+              : 'border-ink-border-strong text-ink-text hover:border-ink-text'
           }`}
         >
           {opcija.naziv}

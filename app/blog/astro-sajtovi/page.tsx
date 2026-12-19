@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import NewsletterForm from '@/components/NewsletterForm'
-import Potpis from '@/components/Potpis'
+import Zaglavlje from '@/components/zum/Zaglavlje'
+import Podnozje from '@/components/zum/Podnozje'
+import Voznja, { type Smer } from '@/components/svetla/Voznja'
+import Bilten from '@/components/svetla/Bilten'
+import { bojaClanka } from '@/lib/blogPosts'
 
 // P4-6 (2026-12-01): tekst po odobrenom nacrtu iz tekstovi.md (N-045). Bez Lighthouse
 // kartica sa brojkama (sukob sa „brojku ne dajemo unapred"), INP umesto FID, sitemap i SEO
@@ -14,8 +15,8 @@ const OPIS =
 
 // Isto kao članci iz P4-1 do P4-3: red do ~66 znakova (em, ne ch), naslovi sa
 // text-balance, kratka reč ne ostaje sama u poslednjem redu.
-const H2 = 'font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance'
-const P = 'leading-relaxed max-w-[32em] text-pretty'
+const H2 = 'font-display font-naslov cl-h2 text-balance'
+const P = 'leading-relaxed max-w-[36em] text-pretty'
 
 export const metadata: Metadata = {
   title: { absolute: 'Astro sajtovi: kada su najbolji izbor, a kada nisu' },
@@ -80,6 +81,9 @@ const breadcrumbSchema = {
   ],
 }
 
+/** Vrh, ceo tekst u jednoj tabli, pa prijava na mejl. */
+const PUT: Smer[] = ['desno', 'desno']
+
 export default function AstroSajtoviPage() {
   return (
     <>
@@ -91,28 +95,27 @@ export default function AstroSajtoviPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <Navbar />
-      <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-4 md:px-6">
-        <article className="max-w-4xl mx-auto">
+      <Zaglavlje />
+      <main id="glavni-sadrzaj" className="pod clanak">
+        <Voznja put={PUT}>
+        <article>
+          <div className={`traka heroj cl-vrh b-${bojaClanka('astro-sajtovi')}`}>
           {/* Breadcrumb */}
-          <nav className="mb-8 font-mono text-xs uppercase tracking-widest text-ink-muted flex items-center gap-2" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-ink-text transition">Početna</Link>
-            <span>/</span>
-            <Link href="/blog" className="hover:text-ink-text transition">Blog</Link>
-            <span>/</span>
-            <span className="text-ink-text">Astro sajtovi</span>
+          <nav className="mrvice cl-mrvice" aria-label="Breadcrumb">
+            <Link href="/">Početna</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/blog">Blog</Link>
+            <span aria-hidden="true">/</span>
+            <span>Astro sajtovi</span>
           </nav>
 
           {/* Header */}
-          <div className="text-center mb-16 md:mb-20">
-            <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
-              Izrada sajtova
-            </span>
-            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
+          <div className="cl-naslov">
+            <p className="natpis">Izrada sajtova</p>
+            <h1>
               Astro sajt ili Next.js: kada šta izabrati?
             </h1>
-            <Potpis className="mx-auto -mt-1 mb-6 md:mb-7" />
-            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed text-pretty">
+            <p className="cl-uvod">
               Arhitektura ostrva i stranice bez JavaScript-a. Evo za koje sajtove je Astro prava odluka, a za koje je Next.js bolji.
             </p>
             {/* Razdelnik "·" grupisan UZ sledecu stavku (ne sopstveni flex
@@ -122,7 +125,7 @@ export default function AstroSajtoviPage() {
             {/* Autor u svom redu ispod 640 px, pa datum i vreme čitanja zajedno u jednom.
                 Ranije je razdelnik „·" završavao ili počinjao red na telefonu
                 (vizuelna provera, krugovi 10 i 12, ispravka 3d). */}
-            <div className="mt-6 font-mono text-[11px] text-ink-muted uppercase tracking-widest text-center leading-relaxed">
+            <div className="cl-podaci">
               <span className="block sm:inline">Duck Family Team</span>
               <span className="hidden sm:inline"> · </span>
               <span className="block sm:inline whitespace-nowrap">
@@ -140,13 +143,15 @@ export default function AstroSajtoviPage() {
             unoptimized
             alt="Astro Sajtovi, Duck Family Team web development"
             width={1200}
-            height={600}
-            className="w-full h-[250px] md:h-[500px] object-cover rounded-2xl mb-12 md:mb-16 border border-ink-border"
+            height={630}
+            className="cl-slika"
             priority
           />
+          </div>
 
           {/* Content */}
-          <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
+          <div className="tabla b-bela">
+          <div className="cl-telo">
 
             <p className={P}>
               Pravimo sajtove u dve tehnologije, Astro i Next.js. Skoro svaki razgovor sa klijentom dođe do istog pitanja: koja je bolja. Nijedna. One rešavaju različite probleme, a pogrešan izbor se plaća ili brzinom sajta ili mesecima dodatnog posla. Ovaj tekst objašnjava gde je granica i kako da prepoznate{' '}
@@ -164,9 +169,9 @@ export default function AstroSajtoviPage() {
               <p className={P}>
                 Next.js polazi od druge pretpostavke, i ima dobar razlog: da stranica jeste aplikacija. Zato u pregledač šalje React, pa dobijate stanje, rutiranje, forme koje reaguju bez osvežavanja i sve ostalo što aplikacija traži. Taj runtime nije trošak nego alat. Samo se plaća i kada vam ne treba.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0 max-w-[32em] text-pretty">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
+              <div className="okvir okvir-jak">
+                <p className="text-ink-text m-0 max-w-[36em] text-pretty">
+                  <strong className="ok-naslov mb-2">
                     Razlika u pristupu
                   </strong>
                   Astro počinje od nule JavaScript-a i vi ga dodajete kad zatreba. Next.js počinje od React aplikacije i vi je skraćujete. Oba stižu do brzog sajta. Pitanje je samo koliko posla ima između, a to zavisi od toga šta stranica radi.
@@ -182,7 +187,7 @@ export default function AstroSajtoviPage() {
               <p className={P}>
                 Astro to radi kroz <strong className="text-ink-text font-medium">Island Architecture</strong>, arhitekturu ostrva. Princip je jednostavan:
               </p>
-              <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
+              <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[36em] text-pretty">
                 <li className="flex items-start gap-3">
                   <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center" aria-hidden="true">→</span>
                   <span>Stranica se sastoji od „ostrva“, interaktivnih komponenti</span>
@@ -200,9 +205,9 @@ export default function AstroSajtoviPage() {
                 Rezultat je stranica koja u pregledač pošalje tačno onoliko JavaScript-a koliko na njoj ima ostrva. Na prezentacionom sajtu to je često nula. Koliko se to na kraju vidi u sekundama zavisi od sadržaja, slika, fontova i hostinga, pa <strong className="text-ink-text font-medium">brojku ne dajemo unapred</strong>, nego je izmerimo na vašem sajtu.
               </p>
 
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0 max-w-[32em] text-pretty">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
+              <div className="okvir okvir-jak">
+                <p className="text-ink-text m-0 max-w-[36em] text-pretty">
+                  <strong className="ok-naslov mb-2">
                     Primer iz prakse
                   </strong>
                   Zamislite sajt restorana. Skoro sve je statično: meni, adresa, radno vreme. Samo rezervacija treba JavaScript. Astro pošalje JS za tu jednu formu, a sve ostalo stigne kao gotov HTML. Da je ista stranica React aplikacija, pregledač bi morao da preuzme i pokrene framework samo da bi ispisao meni koji se ne menja.
@@ -240,27 +245,27 @@ export default function AstroSajtoviPage() {
                   <span className="text-wine-text font-bold text-2xl leading-none">1.</span>
                   <div>
                     <strong className="text-ink-text font-medium">LCP (Largest Contentful Paint)</strong>
-                    <p className="text-ink-muted text-base mt-1 max-w-[32em] text-pretty">Koliko brzo se pojavi najveći element na stranici. Google kao dobro računa sve do 2,5 sekunde. Kad u pregledaču nema JavaScript-a koji prvo mora da se preuzme i pokrene, ta granica se lakše drži.</p>
+                    <p className="text-ink-muted text-base mt-1 max-w-[36em] text-pretty">Koliko brzo se pojavi najveći element na stranici. Google kao dobro računa sve do 2,5 sekunde. Kad u pregledaču nema JavaScript-a koji prvo mora da se preuzme i pokrene, ta granica se lakše drži.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-wine-text font-bold text-2xl leading-none">2.</span>
                   <div>
                     <strong className="text-ink-text font-medium">INP (Interaction to Next Paint)</strong>
-                    <p className="text-ink-muted text-base mt-1 max-w-[32em] text-pretty">Koliko sajt brzo odgovori na klik ili dodir. INP je 12. marta 2024. zamenio raniju metriku FID. Što manje JavaScript-a drži glavnu nit, to je odziv bolji. Na stranici bez ostrva nema šta da je zadrži.</p>
+                    <p className="text-ink-muted text-base mt-1 max-w-[36em] text-pretty">Koliko sajt brzo odgovori na klik ili dodir. INP je 12. marta 2024. zamenio raniju metriku FID. Što manje JavaScript-a drži glavnu nit, to je odziv bolji. Na stranici bez ostrva nema šta da je zadrži.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-wine-text font-bold text-2xl leading-none">3.</span>
                   <div>
                     <strong className="text-ink-text font-medium">CLS (Cumulative Layout Shift)</strong>
-                    <p className="text-ink-muted text-base mt-1 max-w-[32em] text-pretty">Da li sadržaj skače dok se stranica učitava. Gotov HTML sa zadatim dimenzijama slika nema odakle da skoči. Isto važi i za Next.js kad se dimenzije postave, samo se tamo na to mora paziti.</p>
+                    <p className="text-ink-muted text-base mt-1 max-w-[36em] text-pretty">Da li sadržaj skače dok se stranica učitava. Gotov HTML sa zadatim dimenzijama slika nema odakle da skoči. Isto važi i za Next.js kad se dimenzije postave, samo se tamo na to mora paziti.</p>
                   </div>
                 </li>
               </ul>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0 max-w-[32em] text-pretty">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
+              <div className="okvir okvir-jak">
+                <p className="text-ink-text m-0 max-w-[36em] text-pretty">
+                  <strong className="ok-naslov mb-2">
                     Direktna veza
                   </strong>
                   Google je potvrdio da Core Web Vitals ulaze u rangiranje. Oni nisu najvažniji faktor, ali su jedan od onih na koje stvarno možete da utičete. Astro na sadržajnim stranicama ulazi u to sa prednošću, jer najčešći izvor problema, JavaScript koji blokira glavnu nit, tamo prosto ne postoji.
@@ -276,7 +281,7 @@ export default function AstroSajtoviPage() {
               <p className={P}>
                 Veći deo SEO osnove Astro daje podrazumevano, bez podešavanja. Next.js ima ekvivalent za svaku stavku sa ove liste, samo se neke uključuju ručno i neke zahtevaju odluku:
               </p>
-              <ul className="space-y-4 pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
+              <ul className="space-y-4 pl-6 list-none leading-relaxed max-w-[36em] text-pretty">
                 {[
                   {
                     title: 'Statički generisan HTML',
@@ -319,7 +324,7 @@ export default function AstroSajtoviPage() {
                 Oba su ozbiljna, oba koristimo, i nijedno nije rezervno rešenje. Razlikuju se po tome za koji tip projekta su pravljena. Zvezdice ispod su naša ocena iz prakse, ne merenje:
               </p>
 
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Poređenje Astro i Next.js">
                 <table className="w-full text-sm rounded-2xl overflow-hidden border border-ink-border">
                   <thead>
                     <tr className="bg-ink-bg text-ink-text">
@@ -351,7 +356,7 @@ export default function AstroSajtoviPage() {
 
               <div className="grid md:grid-cols-2 gap-6 mt-6">
                 <div className="bg-ink-bg rounded-2xl p-6 border border-wine">
-                  <h3 className="font-display font-medium text-wine-text mb-3 uppercase text-sm tracking-widest">Koristite Astro za</h3>
+                  <h3 className="font-display font-naslov text-wine-text mb-3 text-xl">Koristite Astro za</h3>
                   <ul className="space-y-2 text-sm text-ink-muted">
                     {['Prezentacioni sajtovi biznisa', 'Blogovi i informativni portali', 'Landing stranice', 'Lokalni biznisi (maksimalan SEO)', 'Portfolio sajtovi', 'Dokumentacija'].map(item => (
                       <li key={item} className="flex items-center gap-2">
@@ -361,7 +366,7 @@ export default function AstroSajtoviPage() {
                   </ul>
                 </div>
                 <div className="bg-ink-bg rounded-2xl p-6 border border-ink-border">
-                  <h3 className="font-display font-medium text-ink-text mb-3 uppercase text-sm tracking-widest">Koristite Next.js za</h3>
+                  <h3 className="font-display font-naslov text-ink-text mb-3 text-xl">Koristite Next.js za</h3>
                   <ul className="space-y-2 text-sm text-ink-muted">
                     {['E-commerce prodavnice', 'Aplikacije sa loginom', 'Dashboard-i i admin paneli', 'Sajtovi sa bazom podataka', 'Real-time funkcionalnosti', 'SaaS platforme'].map(item => (
                       <li key={item} className="flex items-center gap-2">
@@ -381,7 +386,7 @@ export default function AstroSajtoviPage() {
               <p className={P}>
                 I Astro i Next.js sajtove hostujemo na <strong className="text-ink-text font-medium">Vercel platformi</strong>, globalnoj CDN mreži koja sadržaj servira sa servera najbližeg korisniku. Ovaj sajt koji sada čitate radi na Next.js-u, na istoj platformi.
               </p>
-              <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
+              <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[36em] text-pretty">
                 <li className="flex items-start gap-3">
                   <span className="text-wine-text font-bold text-xl leading-none shrink-0 mt-1 w-5 text-center" aria-hidden="true">→</span>
                   <span><strong className="text-ink-text">Globalna mreža servera</strong>, stranica se šalje sa servera blizu posetioca</span>
@@ -403,7 +408,7 @@ export default function AstroSajtoviPage() {
 
             {/* Naši primeri */}
             <div className="space-y-4 md:space-y-6">
-              <h2 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight">
+              <h2 className="font-display font-naslov cl-h2">
                 Naši Astro sajtovi, realni rezultati
               </h2>
               <p className="leading-relaxed">
@@ -412,14 +417,14 @@ export default function AstroSajtoviPage() {
 
               <div className="grid md:grid-cols-1 gap-6 max-w-xl">
                 <div className="bg-ink-bg rounded-2xl p-6 border border-ink-border">
-                  <h3 className="font-display font-medium text-ink-text mb-2">Tepih Servis Jevtić</h3>
+                  <h3 className="font-display font-naslov text-ink-text mb-2">Tepih Servis Jevtić</h3>
                   <p className="text-wine-text font-medium text-sm mb-3">Dok smo vodili njihovu kampanju, bili su na 2. mestu na Google-u za „tepih servis“ u Beogradu</p>
                   <p className="text-ink-muted text-sm mb-4">Čist Astro sajt sa visokim Lighthouse score-om. Dok smo sarađivali, klijenti su servis pronalazili i slali upite putem organskog SEO-a.</p>
                   <a
                     href="https://tepihservisjevtic.rs"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-wine-text font-medium text-xs uppercase tracking-widest flex items-center gap-2 min-h-[44px] hover:gap-4 transition-[gap] duration-200"
+                    className="text-wine-text font-bold flex items-center gap-2 min-h-[44px] hover:gap-4 transition-[gap] duration-200"
                   >
                     Poseti sajt
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -441,7 +446,7 @@ export default function AstroSajtoviPage() {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-ink-bg rounded-2xl p-6 border border-wine">
-                  <h3 className="font-display font-medium text-wine-text mb-3 uppercase text-sm tracking-widest">Astro, ako vam treba</h3>
+                  <h3 className="font-display font-naslov text-wine-text mb-3 text-xl">Astro, ako vam treba</h3>
                   <ul className="space-y-3 text-base text-ink-muted">
                     <li className="flex items-start gap-3"><span className="text-wine-text font-bold leading-none">✓</span><span>Prezentacioni sajt, blog ili landing stranica</span></li>
                     <li className="flex items-start gap-3"><span className="text-wine-text font-bold leading-none">✓</span><span>Učitavanje na telefonu koje nema šta da ga zadrži</span></li>
@@ -450,7 +455,7 @@ export default function AstroSajtoviPage() {
                   </ul>
                 </div>
                 <div className="bg-ink-bg rounded-2xl p-6 border border-ink-border">
-                  <h3 className="font-display font-medium text-ink-text mb-3 uppercase text-sm tracking-widest">Next.js, ako vam treba</h3>
+                  <h3 className="font-display font-naslov text-ink-text mb-3 text-xl">Next.js, ako vam treba</h3>
                   <ul className="space-y-3 text-base text-ink-muted">
                     <li className="flex items-start gap-3"><span className="text-ink-muted font-bold leading-none">✓</span><span>Prodavnica, korpa, plaćanje, stanje artikala</span></li>
                     <li className="flex items-start gap-3"><span className="text-ink-muted font-bold leading-none">✓</span><span>Nalozi i login, lični deo sajta za svakog korisnika</span></li>
@@ -463,9 +468,9 @@ export default function AstroSajtoviPage() {
               <p className={P}>
                 Granica nije uvek čista i to je u redu. Prezentacioni sajt kojem za godinu treba zakazivanje termina i korisnički nalozi je od početka Next.js posao, ne Astro. Isto tako, prodavnica od dvanaest proizvoda bez naloga i bez stanja lager liste je Astro posao. Zato pitamo šta sajt treba da radi <strong className="text-ink-text font-medium">za dve godine</strong>, ne samo na dan predaje.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0 max-w-[32em] text-pretty">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
+              <div className="okvir okvir-jak">
+                <p className="text-ink-text m-0 max-w-[36em] text-pretty">
+                  <strong className="ok-naslov mb-2">
                     Kako mi biramo
                   </strong>
                   Ne počinjemo od tehnologije. Prvo popišemo šta sajt treba da radi, pa izbor ispadne sam. Kod lokalnih biznisa to najčešće ispadne Astro, jer im sajt prikazuje usluge i prima upite. Sajt koji sada čitate je Next.js, jer ima kalkulator cena, forme i sadržaj koji se povlači u toku rada. Nijedan od ta dva izbora nije kompromis.
@@ -477,7 +482,7 @@ export default function AstroSajtoviPage() {
 
             {/* CTA */}
             <div className="text-center py-4 md:py-6">
-              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
+              <h3 className="font-display font-naslov text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
                 Niste sigurni koja vam tehnologija treba?
               </h3>
               <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl max-w-[28em] mx-auto text-pretty">
@@ -486,13 +491,13 @@ export default function AstroSajtoviPage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   href="/kontakt"
-                  className="bg-wine hover:bg-wine-bright text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base text-center"
+                  className="z-dugme text-center"
                 >
                   Zakažite besplatnu konsultaciju
                 </Link>
                 <Link
                   href="/rezultati"
-                  className="border border-ink-border hover:border-wine text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base text-center"
+                  className="z-linija"
                 >
                   Pogledaj rezultate klijenata
                 </Link>
@@ -502,8 +507,8 @@ export default function AstroSajtoviPage() {
 
           {/* Related links */}
           {/* Tekst u osi sa člankom (P4-1, #29). */}
-          <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
-            <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
+          <div className="cl-telo cl-povezani">
+            <h3 className="font-display font-naslov text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2 lista-meta">
               <li><Link href="/usluge/izrada-sajtova" className="text-wine-text hover:text-ink-text font-medium">Izrada sajtova u Beogradu, naša usluga →</Link></li>
               <li><Link href="/blog/seo-2026" className="text-wine-text hover:text-ink-text font-medium">SEO u 2026: šta Google kaže da radi, a šta ne →</Link></li>
@@ -511,41 +516,17 @@ export default function AstroSajtoviPage() {
             </ul>
           </div>
 
-          {/* Newsletter — traka od jednog reda, ne još jedna CTA kutija sa
-              velikim naslovom. Ranije je ovde stajao pun boks odmah iznad
-              "Nazad na sve blogove" i Footer-ovog "Vreme je da pobedite.",
-              pa je članak imao tri poziva na akciju zaredom (vizuelna
-              provera, krug 7, ispravka 3). Prijava ide preko sopstvene
-              /api/newsletter rute. */}
-          <div className="mt-12 py-8 border-t border-b border-ink-border flex flex-col md:flex-row items-center md:items-start justify-between gap-6 text-center md:text-left">
-            <div className="md:max-w-xs">
-              <p className="font-mono text-xs uppercase tracking-widest text-wine-text mb-1">
-                Newsletter
-              </p>
-              <p className="text-ink-muted text-sm">
-                Jedna analiza tržišta mesečno, bez spama.
-              </p>
-            </div>
-            <div className="w-full md:w-auto md:flex-1 md:max-w-md">
-              <NewsletterForm />
-            </div>
+          <div className="cl-nazad">
+            <Link className="z-link" href="/blog">Nazad na sve blogove</Link>
           </div>
 
-          {/* Back to blog */}
-          <div className="mt-12 text-center">
-            <Link
-              href="/blog"
-              className="text-wine-text font-medium hover:text-ink-text transition text-sm md:text-base flex items-center justify-center gap-2 min-h-[44px]"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-              </svg>
-              Nazad na sve blogove
-            </Link>
           </div>
+
+          <Bilten />
         </article>
+        </Voznja>
       </main>
-      <Footer containerClassName="max-w-4xl" />
+      <Podnozje />
     </>
   )
 }

@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
+import Zaglavlje from '@/components/zum/Zaglavlje'
+import Podnozje from '@/components/zum/Podnozje'
+import Crtez from '@/components/svetla/Crtez'
+import { Dugmad, Heroj, Redovi, Traka } from '@/components/svetla/delovi'
 import Link from 'next/link'
 import Image from 'next/image'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import FaqAccordion from '@/components/FaqAccordion'
 import { ORGANIZACIJA_ID, RADNO_VREME } from '@/lib/firma'
-import PodvucenaRec from '@/components/PodvucenaRec'
 import BrowserFrame from '@/components/BrowserFrame'
+import Voznja, { type Smer } from '@/components/svetla/Voznja'
 import PaketiSajta from '@/components/cene/PaketiSajta'
 import {
   formatBroj,
@@ -19,8 +21,6 @@ import {
   sajtCenaMin,
   sajtRok,
 } from '@/lib/cenaPodaci'
-import PotezRazdelnik from '@/components/PotezRazdelnik'
-import ListaBezOkvira from '@/components/ListaBezOkvira'
 import { OG_SLIKE } from '@/lib/og'
 
 /**
@@ -141,172 +141,101 @@ const ukljuceno = [
   { title: 'Merenje u GA4', desc: 'Posete i pozivi se mere od prvog dana, uz pristanak posetioca na kolačiće.' },
 ]
 
+/** Kud kamera ide posle svake sekcije. */
+const PUT: Smer[] = ['desno', 'dole', 'desno', 'desno', 'gore']
+
 export default function IzradaSajtovaPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <Navbar />
-      <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-6 md:px-12">
-        <div className="max-w-5xl mx-auto">
+      <Zaglavlje />
+      <main id="glavni-sadrzaj" className="pod">
+        <Voznja put={PUT}>
+        <Heroj
+          boja="tirkiz"
+          mrvice={[{ naziv: 'Izrada sajtova' }]}
+          natpis="Next.js i Astro sajtovi"
+          naslov={<>Izrada sajtova u Beogradu, gotovih za {sajtRok}</>}
+          desno={<Crtez prizor="noviSajt" opis="Sajt Mobilnog vulkanizera Milana na računaru i na telefonu" />}
+        >
+          <p>
+            Izrada sajtova za firme iz Beograda: Next.js ili Astro sajt sa osnovnim SEO-om, od {sajtCenaMin} do {formatBroj(sajtCenaMax)}{' '}evra.
+          </p>
+          <Dugmad>
+            <Link href="#kontakt" className="z-dugme">Zakažite besplatnu konsultaciju</Link>
+            <Link href="#cena" className="z-linija">Pogledaj cenu</Link>
+          </Dugmad>
+        </Heroj>
 
-          {/* ── BREADCRUMB ── */}
-          <nav className="mb-8 font-mono text-xs text-ink-muted flex items-center gap-2 uppercase tracking-widest" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-ink-text transition">Početna</Link>
-            <span>/</span>
-            <span className="text-ink-text">Izrada sajtova</span>
-          </nav>
-
-          {/* ── HERO ── */}
-          <section className="mb-20 grid lg:grid-cols-12 gap-10 lg:items-center">
-            <div className="lg:col-span-7">
-              <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">
-                Next.js i Astro sajtovi
-              </div>
-              <h1 className="font-display font-medium text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6 text-balance">
-                Izrada sajtova u Beogradu, gotovih za <PodvucenaRec>{sajtRok}</PodvucenaRec>
-              </h1>
-              <p className="text-lg text-ink-muted leading-relaxed max-w-[28em] text-pretty mb-8">
-                Izrada sajtova za firme iz Beograda: Next.js ili Astro sajt sa osnovnim SEO-om, od {sajtCenaMin} do {formatBroj(sajtCenaMax)}{' '}evra.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="#kontakt" className="bg-wine hover:bg-wine-bright text-ink-text px-10 py-5 rounded-xl font-semibold text-base text-center transition-colors shadow-lg shadow-wine/20">
-                  Zakažite besplatnu konsultaciju
-                </Link>
-                <Link href="#cena" className="px-10 py-5 rounded-xl font-semibold text-base text-center border-2 border-ink-border hover:border-wine transition-colors">
-                  Pogledaj cenu
-                </Link>
-              </div>
-            </div>
-            {/* Širina ograničena ispod 1024 px: na 768 je ceo okvir bio visok
-                oko 578 px i gurao sadržaj ispod preloma (vizuelna provera,
-                krug 12, ispravka 3b). Sada je oko 337 px, bez sečenja crteža. */}
-            <div className="lg:col-span-5 max-w-md mx-auto w-full lg:max-w-none">
-              {/* .svg, u istom jeziku kao GBP i blog ilustracije (tanka
-                  parchment linija, wine akcenat, bez teksta i brojki u slici),
-                  zamenjuje stari sjajni raster sa munjom i perspektivnom mrežom
-                  (vizuelna provera krug 9/10, stavka Vizuali: "dva jezika
-                  heroja"). Wireframe stranice u prozoru pregledača, sa
-                  kursorom koji klikće na dugme. */}
-              <Image
-                src="/img/usluge-izrada-sajtova.svg"
-                unoptimized
-                alt="Wireframe stranice sajta u prozoru pregledača, sa kursorom koji klikće na dugme za akciju"
-                width={1000}
-                height={753}
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="w-full h-auto rounded-2xl border border-ink-border"
-                priority
-              />
-            </div>
-          </section>
-
-          {/* ── PRIMER SAJTA ──
-              Dodatni dokaz da "brz sajt koji rangira" nije samo tvrdnja: isti
-              snimak kao na studiji slučaja Milan (vizuelna provera, krug 7,
-              ispravka 5g). */}
-          <section className="mb-20">
-            <div className="font-mono text-xs uppercase tracking-widest text-wine-text mb-3">
-              Primer sajta koji smo izradili
-            </div>
-            <h2 className="font-display font-medium text-2xl md:text-3xl tracking-tight mb-6 max-w-2xl text-balance">
-              Milanov mobilni servis za gume, izrađen i optimizovan kod nas
-            </h2>
-            <BrowserFrame
-              url="mobilnivulkanizermilan.com"
-              caption="mobilnivulkanizermilan.com · snimak septembar 2026."
-              className="max-w-3xl"
-            >
-              <Image
-                src="/img/milan-vulkanizer-sajt-screenshot.webp"
-                alt="Naslovna strana sajta mobilnivulkanizermilan.com koji smo izradili za Milana"
-                width={1264}
-                height={800}
-                sizes="(min-width: 1024px) 55vw, 90vw"
-                className="w-full h-auto"
-              />
-            </BrowserFrame>
-            <Link
-              href="/rezultati/mobilni-vulkanizer-milan"
-              className="inline-flex items-center gap-2 min-h-[44px] text-wine-text hover:text-ink-text font-medium mt-4 text-sm"
-            >
-              Pogledajte ceo slučaj, 306{' '}odsto povraćaja za{' '}pet{' '}meseci{' '}→
-            </Link>
-            {/* N-022: linkovi na srodne usluge, tekst linka = reč te stranice iz mape. */}
-            <p className="text-ink-muted leading-relaxed mt-6 max-w-[34em] text-pretty">
-              Za Milana smo i{' '}
-              <Link href="/usluge/google-ads" className="text-wine-text underline hover:no-underline">Google Ads agencija</Link>{' '}
-              i{' '}
-              <Link href="/usluge/google-business-profil" className="text-wine-text underline hover:no-underline">agencija za Google Business profil</Link>
-              : uz sajt mu vodimo oglase i profil na mapi.
-            </p>
-          </section>
-
-          {/* ── ZAŠTO ── */}
-          <section className="mb-20">
-            <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-6 text-balance">
-              Zašto Next.js ili Astro umesto WordPress-a
-            </h2>
-            <p className="text-ink-muted leading-relaxed mb-4 max-w-[34em] text-pretty">
-              WordPress sajt zavisi od dodataka koje treba stalno ažurirati, a svaki dodatak je još koda koji se učitava. Next.js i Astro stranicu generišu unapred, pa posetilac odmah dobija gotovu stranicu.
-            </p>
-            <p className="text-ink-muted leading-relaxed mb-10 max-w-[34em] text-pretty">
-              Google piše da koristi Core Web Vitals u rangiranju, ali da nijedan signal nije presudan. Brzina je zato pre svega važna posetiocu koji vas traži sa telefona. Cilj nam je da sajt prođe Google-ove granice, na primer da se glavni sadržaj pojavi za najviše 2,5{' '}sekunde.
-            </p>
-          </section>
-
-          {/* ── TIPOVI SAJTOVA ── */}
-          <section id="cena" className="mb-20">
-            <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-3 text-balance">
-              Koliko košta izrada sajta
-            </h2>
-            <p className="text-ink-muted leading-relaxed mb-10 max-w-[34em] text-pretty">
-              Kad izaberete paket, otvara se forma za zakazivanje sa vašim izborom. Kako da uporedite dve ponude piše u tekstu{' '}
-              <Link href="/blog/koliko-kosta-izrada-sajta" className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
-                koliko košta izrada sajta
-              </Link>
-              .
-            </p>
-            <PaketiSajta />
-            <p className="mt-6 text-ink-muted leading-relaxed max-w-[40em] text-pretty">
-              Održavanje je odvojeno od izrade:{' '}
-              {planoviOdrzavanja.map((o) => `${formatEvra(o.cena)} mesečno (${o.sati.replace(' mesečno', '')})`).join(' ili ')}.{' '}
-              <Link href="/cene#odrzavanje" className="text-wine-text underline underline-offset-2 hover:text-ink-text transition">
-                Šta ulazi u održavanje
-              </Link>
-            </p>
-          </section>
-
-          {/* ── ŠTA JE UKLJUČENO ── */}
-          <section className="mb-20">
-            <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10 text-balance">
-              Šta je uključeno u svaki sajt
-            </h2>
-            <ListaBezOkvira stavke={ukljuceno} />
-          </section>
-
-          {/* ── FAQ ── */}
-          <section className="mb-20">
-            <PotezRazdelnik className="mb-4" />
-            <h2 className="font-display font-medium text-3xl md:text-4xl tracking-tight mb-10 text-balance">
-              Pitanja o izradi sajtova u Beogradu
-            </h2>
-            <FaqAccordion
-              pitanja={faqPitanja.mainEntity.map((item) => ({
-                question: item.name,
-                answer: item.acceptedAnswer.text,
-              }))}
+        {/* Dokaz da tvrdnja o brzom sajtu nije samo tvrdnja (vizuelna provera, krug 7). */}
+        <Traka boja="pesak" naslov="Milanov mobilni servis za gume, izrađen i optimizovan kod nas" dve>
+          <p className="natpis">Primer sajta koji smo izradili</p>
+          <BrowserFrame
+            url="mobilnivulkanizermilan.com"
+            caption="mobilnivulkanizermilan.com, snimak septembar 2026."
+          >
+            <Image
+              src="/img/milan-vulkanizer-sajt-screenshot.webp"
+              alt="Naslovna strana sajta mobilnivulkanizermilan.com koji smo izradili za Milana"
+              width={1264}
+              height={800}
+              sizes="(min-width: 821px) 55vw, 92vw"
             />
-          </section>
+          </BrowserFrame>
+          <Link href="/rezultati/mobilni-vulkanizer-milan" className="z-link">
+            Pogledajte ceo slučaj, 306{' '}odsto povraćaja za{' '}pet{' '}meseci
+          </Link>
+          {/* N-022: linkovi na srodne usluge, tekst linka = reč te stranice iz mape. */}
+          <p>
+            Za Milana smo i{' '}
+            <Link href="/usluge/google-ads">Google Ads agencija</Link>{' '}
+            i{' '}
+            <Link href="/usluge/google-business-profil">agencija za Google Business profil</Link>
+            : uz sajt mu vodimo oglase i profil na mapi.
+          </p>
+        </Traka>
 
-        </div>
+        <Traka boja="plava" naslov="Zašto Next.js ili Astro umesto WordPress-a" dve>
+          <p>
+            WordPress sajt zavisi od dodataka koje treba stalno ažurirati, a svaki dodatak je još koda koji se učitava. Next.js i Astro stranicu generišu unapred, pa posetilac odmah dobija gotovu stranicu.
+          </p>
+          <p>
+            Google piše da koristi Core Web Vitals u rangiranju, ali da nijedan signal nije presudan. Brzina je zato pre svega važna posetiocu koji vas traži sa telefona. Cilj nam je da sajt prođe Google-ove granice, na primer da se glavni sadržaj pojavi za najviše 2,5{' '}sekunde.
+          </p>
+        </Traka>
+
+        <Traka boja="zuta" naslov="Koliko košta izrada sajta" id="cena">
+          <p>
+            Kad izaberete paket, otvara se forma za zakazivanje sa vašim izborom. Kako da uporedite dve ponude piše u tekstu{' '}
+            <Link href="/blog/koliko-kosta-izrada-sajta">koliko košta izrada sajta</Link>
+            .
+          </p>
+          <PaketiSajta />
+          <p>
+            Održavanje je odvojeno od izrade:{' '}
+            {planoviOdrzavanja.map((o) => `${formatEvra(o.cena)} mesečno (${o.sati.replace(' mesečno', '')})`).join(' ili ')}.{' '}
+            <Link href="/cene#odrzavanje">Šta ulazi u održavanje</Link>
+          </p>
+        </Traka>
+
+        <Traka boja="menta" naslov="Šta je uključeno u svaki sajt">
+          <Redovi stavke={ukljuceno} />
+        </Traka>
+
+        <Traka boja="bela" naslov="Pitanja o izradi sajtova u Beogradu" dve>
+          <FaqAccordion
+            pitanja={faqPitanja.mainEntity.map((item) => ({
+              question: item.name,
+              answer: item.acceptedAnswer.text,
+            }))}
+          />
+        </Traka>
+        </Voznja>
       </main>
-      <Footer
-        ctaHeading="Pokrenite novi sajt"
-        ctaDescription="Recite nam čime se bavite i do kada vam sajt treba, pa dobijate obim posla i cenu."
+      <Podnozje
+        naslov="Pokrenite novi sajt"
+        opis="Recite nam čime se bavite i do kada vam sajt treba, pa dobijate obim posla i cenu."
       />
     </>
   )

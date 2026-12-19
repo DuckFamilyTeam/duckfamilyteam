@@ -38,7 +38,7 @@ export default function KalkulatorAds() {
 
   return (
     <div>
-      <div className="border border-ink-border rounded-2xl overflow-hidden mb-6">
+      <div className="border-t-[3px] border-ink-text mb-8">
         {ostaleStavke.map((stavka) => (
           <Prekidac
             key={stavka.id}
@@ -53,15 +53,15 @@ export default function KalkulatorAds() {
 
         <label
           htmlFor="ads-postavka-prekidac"
-          className="flex items-center justify-between gap-4 p-5 md:p-6 odd:bg-ink-surface even:bg-ink-bg cursor-pointer"
+          className="flex items-center justify-between gap-4 py-5 border-b-[3px] border-ink-text cursor-pointer"
         >
           <span>
             <span className="block text-ink-text">{postavkaStavka.naziv}</span>
-            <span className="block font-mono text-wine-text text-sm mt-1">
+            <span className="block font-bold mt-1">
               +{postavkaStavka.cena.toLocaleString('sr-RS')} € po kampanji
             </span>
           </span>
-          <span className="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-ink-border-strong bg-ink-bg transition-colors has-[:checked]:bg-wine has-[:checked]:border-wine has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine-text">
+          <span className="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full border border-ink-border-strong bg-ink-bg transition-colors has-[:checked]:bg-wine has-[:checked]:border-wine has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine-text">
             <input
               id="ads-postavka-prekidac"
               type="checkbox"
@@ -71,7 +71,7 @@ export default function KalkulatorAds() {
                 setUkljuceno((prethodno) => ({ ...prethodno, ['postavka-aktivna']: e.target.checked }))
               }
             />
-            <span className="inline-block h-5 w-5 translate-x-1 rounded-full bg-ink-muted transition-transform peer-checked:translate-x-6 peer-checked:bg-ink-text" />
+            <span className="inline-block h-6 w-6 translate-x-1 rounded-full bg-ink-muted transition-transform peer-checked:translate-x-7 peer-checked:bg-ink-text" />
           </span>
         </label>
         {ukljuceno['postavka-aktivna'] && (
@@ -87,26 +87,26 @@ export default function KalkulatorAds() {
         )}
       </div>
 
-      <div className="border border-ink-border rounded-2xl p-6 md:p-8 mb-8">
-        <h2 className="font-display font-medium text-xl mb-4">Analiza naloga</h2>
+      <div className="mb-10">
+        <h3 className="text-2xl mb-4">Analiza naloga</h3>
         <RadioPilule naziv="Analiza naloga" opcije={analizaOpcije} vrednost={analizaId} onChange={setAnalizaId} />
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4" aria-live="polite">
-        <div className="rounded-2xl border border-ink-border bg-ink-bg p-6 md:p-8">
-          <div className="font-mono text-xs uppercase tracking-widest text-wine-text mb-3">Jednokratno</div>
-          <div className="font-display font-medium text-3xl md:text-4xl tracking-tight">
+        <div className="kl-zbir">
+          <div className="font-bold mb-1">Jednokratno</div>
+          <div className="kl-iznos">
             {formatEvra(jednokratno)}
           </div>
         </div>
-        <div className="rounded-2xl border border-wine bg-ink-surface p-6 md:p-8 shadow-lg shadow-wine/10">
-          <div className="font-mono text-xs uppercase tracking-widest text-wine-text mb-3">Mesečno</div>
-          <div className="font-display font-medium text-3xl md:text-4xl tracking-tight">
+        <div className="kl-zbir kl-glavni">
+          <div className="font-bold mb-1">Mesečno</div>
+          <div className="kl-iznos">
             {formatEvra(mesecno)}
           </div>
         </div>
       </div>
-      <p className="text-sm text-ink-muted mt-6 max-w-[34em] text-pretty">
+      <p className="mt-6 text-pretty">
         Ovo je naša naknada za vođenje i postavku. Budžet koji ide direktno <span className="whitespace-nowrap">Google-u</span> za prikazivanje
         oglasa je poseban i dogovara se prema vašim ciljevima.
       </p>

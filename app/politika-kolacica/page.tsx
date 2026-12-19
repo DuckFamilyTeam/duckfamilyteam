@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
+import Zaglavlje from '@/components/zum/Zaglavlje'
+import Podnozje from '@/components/zum/Podnozje'
 import CookieSettingsButton from '@/components/CookieSettingsButton'
 import { GA_MEASUREMENT_ID } from '@/lib/analytics'
 import { OG_SLIKE } from '@/lib/og'
@@ -63,38 +63,38 @@ export default function PolitikaKolacicaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <Navbar />
+      <Zaglavlje />
       <main
         id="glavni-sadrzaj"
-        className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-6 md:px-12"
+        className="pod pravna"
       >
-        <div className="max-w-3xl mx-auto pravni-tekst">
+        <div className="pravni-tekst">
           <nav
-            className="mb-8 font-mono text-xs text-ink-muted flex items-center gap-2 uppercase tracking-widest"
+            className="mrvice"
             aria-label="Breadcrumb"
           >
-            <Link href="/" className="hover:text-ink-text transition">
+            <Link href="/">
               Početna
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-ink-text">Politika kolačića</span>
           </nav>
 
-          <div className="font-mono text-xs uppercase tracking-[0.12em] text-wine-text mb-4">
+          <p className="natpis">
             Pravne informacije
-          </div>
-          <h1 className="font-display font-medium text-4xl md:text-5xl leading-[1.1] tracking-tight mb-6">
+          </p>
+          <h1>
             Politika kolačića
           </h1>
-          <p className="text-ink-muted leading-relaxed mb-12">
+          <p className="pr-uvod">
             Poslednje ažuriranje: {AZURIRANO} Sajt koristi minimum kolačića: jedan da zapamti vaš
             izbor i, samo ako pristanete, Google Analytics za statistiku posete. Reklamnih kolačića
             nema.
           </p>
 
-          <div className="space-y-12 text-ink-muted leading-relaxed">
+          <div className="pr-telo">
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">Šta su kolačići</h2>
+              <h2 className="pr-h2">Šta su kolačići</h2>
               <p>
                 Kolačići su male datoteke koje sajt ostavlja u vašem browseru da bi zapamtio nešto
                 između poseta. Slično tome radi i localStorage, pa ga tretiramo isto.
@@ -102,11 +102,11 @@ export default function PolitikaKolacicaPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">Spisak</h2>
+              <h2 className="pr-h2">Spisak</h2>
               {/* Ispod 600 px četiri kolone ne staju (12b, #138): isti podaci kao kartice. */}
               <ul className="min-[600px]:hidden border-t border-ink-border-strong">
                 {kolacici.map((k) => (
-                  <li key={k.naziv} className="border-b border-ink-border py-4 text-sm">
+                  <li key={k.naziv} className="border-b border-ink-border py-4 text-base">
                     <h3 className="font-mono text-xs text-ink-text break-words">{k.naziv}</h3>
                     <dl className="mt-3 space-y-2">
                       {[
@@ -124,7 +124,7 @@ export default function PolitikaKolacicaPage() {
                 ))}
               </ul>
               <div className="hidden min-[600px]:block overflow-x-auto">
-                <table className="w-full text-sm border-collapse">
+                <table className="w-full text-base border-collapse">
                   <thead>
                     <tr className="border-b border-ink-border-strong text-ink-text text-left">
                       <th className="py-3 pr-4 font-medium">Naziv</th>
@@ -148,7 +148,7 @@ export default function PolitikaKolacicaPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">
+              <h2 className="pr-h2">
                 Šta se učitava tek na klik
               </h2>
               <p>
@@ -164,7 +164,7 @@ export default function PolitikaKolacicaPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">
+              <h2 className="pr-h2">
                 Statistika bez kolačića
               </h2>
               <p>
@@ -174,7 +174,7 @@ export default function PolitikaKolacicaPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">
+              <h2 className="pr-h2">
                 Kako da promenite izbor
               </h2>
               <p>
@@ -182,7 +182,7 @@ export default function PolitikaKolacicaPage() {
                 tako jednostavno kao i davanje.
               </p>
               <CookieSettingsButton />
-              <p className="text-sm">
+              <p className="text-base">
                 Kolačiće možete i obrisati kroz podešavanja svog browsera. Ako obrišete
                 <span className="font-mono text-xs text-ink-text"> cookie_consent</span>, baner će
                 se pojaviti ponovo pri sledećoj poseti.
@@ -190,7 +190,7 @@ export default function PolitikaKolacicaPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display font-medium text-2xl text-ink-text">Više detalja</h2>
+              <h2 className="pr-h2">Više detalja</h2>
               <p>
                 Kompletan pregled podataka koje obrađujemo i vaših prava nalazi se u{' '}
                 <Link
@@ -205,7 +205,7 @@ export default function PolitikaKolacicaPage() {
           </div>
         </div>
       </main>
-      <Footer containerClassName="max-w-3xl" />
+      <Podnozje />
     </>
   )
 }

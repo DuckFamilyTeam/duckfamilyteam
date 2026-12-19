@@ -36,22 +36,22 @@ export default function MapEmbed() {
         // google.com, a mapa se učitava tek na klik.
         referrerPolicy="strict-origin-when-cross-origin"
         title={`${NAZIV} na Google mapi`}
-        className="grayscale-[40%] block"
+        className="block"
       />
     )
   }
 
   return (
     <div className="min-h-[200px] md:min-h-[240px] py-8 bg-ink-surface flex flex-col items-center justify-center text-center gap-4 px-6">
-      <p className="text-ink-text font-medium">{ADRESA_PRIKAZ}</p>
-      <p className="text-ink-muted text-xs max-w-sm leading-relaxed">
+      <p className="font-bold text-lg">{ADRESA_PRIKAZ}</p>
+      <p className="text-ink-muted text-[15px] max-w-sm leading-relaxed">
         Mapu učitava Google. Klikom prihvatate da se vaša IP adresa prosledi Google-u i da Google
         postavi svoje kolačiće.
       </p>
       <button
         type="button"
         onClick={() => setLoaded(true)}
-        className="bg-wine hover:bg-wine-bright text-ink-text px-6 py-3 rounded-xl text-sm font-medium transition-colors"
+        className="z-dugme"
       >
         Prikaži mapu
       </button>
@@ -60,7 +60,7 @@ export default function MapEmbed() {
         target="_blank"
         rel="noopener noreferrer"
         // min-h 44px (izmereno 16px): meta za dodir, bez promene tipografije.
-        className="inline-flex items-center min-h-[44px] text-wine-text hover:text-ink-text transition text-xs underline underline-offset-2"
+        className="inline-flex items-center min-h-[44px] text-ink-text text-[15px] underline underline-offset-2"
       >
         Ili otvorite mapu u novom tabu
       </a>

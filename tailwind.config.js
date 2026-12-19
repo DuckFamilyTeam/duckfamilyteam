@@ -11,43 +11,37 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Vrednosti boja su u app/globals.css (`--k-*`), da isti delovi (forma, mapa,
+      // baner za kolačiće) stoje na jednom mestu.
       colors: {
-        // wine.DEFAULT i wine.bright su POZADINSKE boje (dugmad, badge-evi).
-        // Kao boja teksta na tamnoj podlozi padaju na WCAG AA (2.96:1 na kartici),
-        // zato za tekst postoji wine.text — 5.5:1 na ink-surface, 5.9:1 na ink-bg.
+        // `wine` je od 2026-12-19 koralna (naziv je ostao iz stare teme, da se ne dira
+        // svaki fajl). wine.DEFAULT i wine.bright su pozadine dugmadi, sa tamnim tekstom;
+        // za tekst i linkove na svetloj podlozi je wine.text (5,9:1 na beloj).
         wine: {
-          DEFAULT: '#8C2438',
-          bright: '#B03A47',
-          text: '#D9707C',
+          DEFAULT: 'rgb(var(--k-wine) / <alpha-value>)',
+          bright: 'rgb(var(--k-wine-bright) / <alpha-value>)',
+          text: 'rgb(var(--k-wine-text) / <alpha-value>)',
         },
         ink: {
-          bg: '#14100E',
-          surface: '#1E1815',
-          'surface-hover': '#251E1A',
-          text: '#F2EAE2',
-          muted: '#A69A8F',
+          bg: 'rgb(var(--k-ink-bg) / <alpha-value>)',
+          surface: 'rgb(var(--k-ink-surface) / <alpha-value>)',
+          'surface-hover': 'rgb(var(--k-ink-surface-hover) / <alpha-value>)',
+          text: 'rgb(var(--k-ink-text) / <alpha-value>)',
+          muted: 'rgb(var(--k-ink-muted) / <alpha-value>)',
           // border je dekorativna ivica kartica; border-strong ispunjava
           // WCAG 1.4.11 (3:1) i ide na polja forme i interaktivne granice.
-          border: '#2E2622',
-          'border-strong': '#776A62',
+          border: 'rgb(var(--k-ink-border) / <alpha-value>)',
+          'border-strong': 'rgb(var(--k-ink-border-strong) / <alpha-value>)',
         },
       },
+      // Jedan font na celom sajtu (Gabarito, components/zum/font.ts). `font-mono` ostaje
+      // samo za kod i nazive događaja u člancima.
       fontFamily: {
-        display: ['var(--font-display)', 'serif'],
-        sans: ['var(--font-sans)', 'sans-serif'],
-        // IBM Plex Mono je uklonjen 2026-09-27 radi LCP-a (treća samohostovana
-        // porodica fontova). `font-mono` sad koristi sistemski monospace stek —
-        // brojevi, cene i sitne oznake ostaju poravnati/monospace, bez dodatnog
-        // network zahteva za font fajl.
-        mono: [
-          'ui-monospace',
-          'SFMono-Regular',
-          'Menlo',
-          'Consolas',
-          '"Liberation Mono"',
-          'monospace',
-        ],
+        display: ['var(--font-zum)', 'var(--font-zum-sr)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-zum)', 'var(--font-zum-sr)', 'system-ui', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', '"Liberation Mono"', 'monospace'],
       },
+      fontWeight: { naslov: '850' },
       borderRadius: {
         '4xl': '2rem',
         '5xl': '2.5rem',

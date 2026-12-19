@@ -20,7 +20,7 @@ export default function AppleIcon() {
           height: '100%',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: '#14100E',
+          backgroundColor: '#FFFFFF',
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}

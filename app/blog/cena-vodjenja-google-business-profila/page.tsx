@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import NewsletterForm from '@/components/NewsletterForm'
-import Potpis from '@/components/Potpis'
+import Zaglavlje from '@/components/zum/Zaglavlje'
+import Podnozje from '@/components/zum/Podnozje'
+import Voznja, { type Smer } from '@/components/svetla/Voznja'
+import Bilten from '@/components/svetla/Bilten'
+import { bojaClanka } from '@/lib/blogPosts'
 import { gbpDodatak, gbpOsnovnaCena, gbpPostavkaCena } from '@/lib/cenaPodaci'
 
 /**
@@ -130,13 +131,13 @@ const stavke: { naslov: string; tekst: string }[] = [
 
 // Isto kao članci iz P4-1: najviše ~66 znakova u redu (em, ne ch), naslovi sa
 // text-balance, liste sa istim proredom kao pasusi.
-const H2 = 'font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance'
-const P = 'leading-relaxed max-w-[32em] text-pretty'
+const H2 = 'font-display font-naslov cl-h2 text-balance'
+const P = 'leading-relaxed max-w-[36em] text-pretty'
 const LINK = 'text-wine-text underline hover:no-underline'
 
 function Lista({ stavke, znak = '→' }: { stavke: ReactNode[]; znak?: string }) {
   return (
-    <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em] text-pretty">
+    <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[36em] text-pretty">
       {stavke.map((item, i) => (
         <li key={i} className="flex items-start gap-3">
           {/* #42: znak u polju iste širine, pa liste sa „→", „✓" i „•" počinju na istom x. */}
@@ -148,39 +149,41 @@ function Lista({ stavke, znak = '→' }: { stavke: ReactNode[]; znak?: string })
   )
 }
 
+/** Vrh, ceo tekst u jednoj tabli, pa prijava na mejl. */
+const PUT: Smer[] = ['desno', 'desno']
+
 export default function CenaVodjenjaGbpPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <Navbar />
-      <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-4 md:px-6">
-        <article className="max-w-4xl mx-auto">
+      <Zaglavlje />
+      <main id="glavni-sadrzaj" className="pod clanak">
+        <Voznja put={PUT}>
+        <article>
+          <div className={`traka heroj cl-vrh b-${bojaClanka('cena-vodjenja-google-business-profila')}`}>
           {/* Breadcrumb */}
-          <nav className="mb-8 font-mono text-xs uppercase tracking-widest text-ink-muted flex items-center gap-2" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-ink-text transition">Početna</Link>
-            <span>/</span>
-            <Link href="/blog" className="hover:text-ink-text transition">Blog</Link>
-            <span>/</span>
-            <span className="text-ink-text">Google Business profile cena</span>
+          <nav className="mrvice cl-mrvice" aria-label="Breadcrumb">
+            <Link href="/">Početna</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/blog">Blog</Link>
+            <span aria-hidden="true">/</span>
+            <span>Google Business profile cena</span>
           </nav>
 
           {/* Header */}
-          <div className="text-center mb-16 md:mb-20">
-            <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
-              GBP · cena
-            </span>
-            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
+          <div className="cl-naslov">
+            <p className="natpis">GBP, cena</p>
+            <h1>
               {NASLOV}
             </h1>
-            <Potpis className="mx-auto -mt-1 mb-6 md:mb-7" />
-            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
+            <p className="cl-uvod">
               Profil je besplatan, rad na njemu nije. Ovde je od čega se sastoji mesečni iznos, kako da poredite ponude i koliko naplaćujemo mi.
             </p>
             {/* Autor u svom redu ispod 640 px, pa datum i vreme čitanja zajedno u jednom.
                 Ranije je razdelnik „·" završavao ili počinjao red na telefonu
                 (vizuelna provera, krugovi 10 i 12, ispravka 3d). */}
-            <div className="mt-6 font-mono text-[11px] text-ink-muted uppercase tracking-widest text-center leading-relaxed">
+            <div className="cl-podaci">
               <span className="block sm:inline">Duck Family Team</span>
               <span className="hidden sm:inline"> · </span>
               <span className="block sm:inline whitespace-nowrap">
@@ -194,16 +197,19 @@ export default function CenaVodjenjaGbpPage() {
           </div>
 
           <Image
-            src="/img/blog/gbp-objave-i-fotografije.webp"
+            unoptimized
+            src="/img/blog/gbp-objave-i-fotografije.svg"
             alt="Ilustracija: telefon koji objavljuje fotografiju na Google Business profil, sa ocenom od pet zvezdica"
             width={1200}
             height={630}
-            className="w-full h-[250px] md:h-[500px] object-cover rounded-2xl mb-12 md:mb-16 border border-ink-border"
+            className="cl-slika"
             priority
           />
+          </div>
 
           {/* Content */}
-          <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
+          <div className="tabla b-bela">
+          <div className="cl-telo">
             <div className="space-y-4 md:space-y-6">
               <p className={P}>
                 Kad neko ukuca „google business profile cena“, obično već zna da Google za sam profil ne naplaćuje ništa. Pita se koliko košta da neko drugi vodi profil umesto njega: piše objave, objavljuje fotografije i odgovara na recenzije.
@@ -220,11 +226,11 @@ export default function CenaVodjenjaGbpPage() {
                 <span aria-hidden="true" className="absolute left-[15px] top-2 bottom-2 w-px bg-ink-border" />
                 {stavke.map((stavka, i) => (
                   <li key={stavka.naslov} className={`relative grid grid-cols-[32px_1fr] gap-4 md:gap-6 ${i < stavke.length - 1 ? 'pb-8' : ''}`}>
-                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-ink-border-strong bg-ink-surface font-mono text-xs text-wine-text">
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-ink-border-strong cl-broj">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div className="pt-0.5">
-                      <h3 className="font-display font-medium text-lg md:text-xl text-ink-text mb-1">{stavka.naslov}</h3>
+                      <h3 className="font-display font-naslov text-lg md:text-xl text-ink-text mb-1">{stavka.naslov}</h3>
                       <p className={`${P} m-0`}>{stavka.tekst}</p>
                     </div>
                   </li>
@@ -247,9 +253,9 @@ export default function CenaVodjenjaGbpPage() {
                   'Da li dobijate mesečni izveštaj, i u kom obliku?',
                 ]}
               />
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0 max-w-[32em]">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">
+              <div className="okvir okvir-jak">
+                <p className="text-ink-text m-0 max-w-[36em]">
+                  <strong className="ok-naslov mb-2">
                     Naši odgovori na tih šest pitanja
                   </strong>
                   Dve objave nedeljno. Jedna fotografija nedeljno, od slika koje nam pošaljete. Odgovor na svaku recenziju, i na lošu. Postavljanje {gbpPostavkaCena} evra jednom, vođenje {gbpOsnovnaCena} evra mesečno. Ugovora nema. Izveštaj stiže jednom mesečno, u PDF-u.
@@ -310,7 +316,7 @@ export default function CenaVodjenjaGbpPage() {
                   <div key={f.q} className="bg-ink-bg rounded-xl p-4 sm:p-5 md:p-6">
                     <h3 className="font-medium text-ink-text mb-2 text-balance">{f.q}</h3>
                     {/* #40: odgovor u veličini tela teksta, ne sitnije. */}
-                    <p className="text-ink-muted leading-relaxed m-0 max-w-[32em] text-pretty">{f.a}</p>
+                    <p className="text-ink-muted leading-relaxed m-0 max-w-[36em] text-pretty">{f.a}</p>
                   </div>
                 ))}
               </div>
@@ -320,7 +326,7 @@ export default function CenaVodjenjaGbpPage() {
 
             {/* CTA */}
             <div className="text-center py-4 md:py-6">
-              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
+              <h3 className="font-display font-naslov text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
                 Da pogledamo vaš profil?
               </h3>
               <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl max-w-[28em] mx-auto text-pretty">
@@ -329,13 +335,13 @@ export default function CenaVodjenjaGbpPage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Link
                   href="/kontakt"
-                  className="bg-wine hover:bg-wine-bright text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base"
+                  className="z-dugme"
                 >
                   Zakažite besplatnu konsultaciju
                 </Link>
                 <Link
                   href="/cene"
-                  className="border border-ink-border-strong hover:border-wine text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base"
+                  className="z-linija"
                 >
                   Pogledaj cenovnik
                 </Link>
@@ -344,8 +350,8 @@ export default function CenaVodjenjaGbpPage() {
           </div>
 
           {/* Related links: tekst u osi sa člankom (P4-1, #29). */}
-          <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
-            <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
+          <div className="cl-telo cl-povezani">
+            <h3 className="font-display font-naslov text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2 lista-meta">
               <li><Link href="/blog/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Google Business profil: vodič za lokalne firme →</Link></li>
               <li><Link href="/blog/google-business-profil-vise-lokacija" className="text-wine-text hover:text-ink-text font-medium">Google Business profile za više lokacija →</Link></li>
@@ -353,38 +359,17 @@ export default function CenaVodjenjaGbpPage() {
             </ul>
           </div>
 
-          {/* Newsletter — traka od jednog reda, ne još jedna CTA kutija sa
-              velikim naslovom (vizuelna provera, krug 7, ispravka 3). Prijava
-              ide preko sopstvene /api/newsletter rute. */}
-          <div className="mt-12 py-8 border-t border-b border-ink-border flex flex-col md:flex-row items-center md:items-start justify-between gap-6 text-center md:text-left">
-            <div className="md:max-w-xs">
-              <p className="font-mono text-xs uppercase tracking-widest text-wine-text mb-1">
-                Newsletter
-              </p>
-              <p className="text-ink-muted text-sm">
-                Jedna analiza tržišta mesečno, bez spama.
-              </p>
-            </div>
-            <div className="w-full md:w-auto md:flex-1 md:max-w-md">
-              <NewsletterForm />
-            </div>
+          <div className="cl-nazad">
+            <Link className="z-link" href="/blog">Nazad na sve blogove</Link>
           </div>
 
-          {/* Back to blog */}
-          <div className="mt-12 text-center">
-            <Link
-              href="/blog"
-              className="text-wine-text font-medium hover:text-ink-text transition text-sm md:text-base flex items-center justify-center gap-2 min-h-[44px]"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-              </svg>
-              Nazad na sve blogove
-            </Link>
           </div>
+
+          <Bilten />
         </article>
+        </Voznja>
       </main>
-      <Footer containerClassName="max-w-4xl" />
+      <Podnozje />
     </>
   )
 }

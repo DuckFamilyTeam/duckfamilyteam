@@ -161,13 +161,13 @@ export default function CookieConsent() {
         role="region"
         aria-labelledby="kolacici-naslov"
         tabIndex={-1}
-        className="max-w-2xl mx-auto bg-ink-surface border border-ink-border-strong rounded-2xl p-4 md:p-5 shadow-2xl flex flex-col md:flex-row md:items-center gap-3 md:gap-5"
+        className="max-w-2xl mx-auto bg-white rounded-3xl p-4 md:p-5 shadow-2xl flex flex-col md:flex-row md:items-center gap-3 md:gap-5"
       >
         <div className="flex-1">
-          <h2 id="kolacici-naslov" className="text-ink-text text-sm font-medium mb-1">
+          <h2 id="kolacici-naslov" className="font-bold mb-0.5">
             Kolačići
           </h2>
-          <p id="kolacici-opis" className="text-ink-muted text-xs md:text-sm leading-relaxed">
+          <p id="kolacici-opis" className="text-ink-muted text-sm leading-snug">
             Koristimo kolačiće samo za analitiku posete (Google Analytics 4), i to tek kad ih
             prihvatite. Reklamnih kolačića nema. Sajt radi isto bez obzira na izbor.{' '}
             <Link
@@ -178,7 +178,7 @@ export default function CookieConsent() {
               // Link namerno ostaje inline, bez 44px mete za dodir. WCAG 2.2 (2.5.8)
               // izuzima mete unutar rečenice ograničene visinom reda. Probali smo
               // `inline-flex min-h-[44px]`: na 390px razvlači red usred rečenice u baneru.
-              className="text-wine-text hover:text-ink-text transition underline underline-offset-2"
+              className="text-ink-text underline underline-offset-2"
             >
               Više o kolačićima
             </Link>
@@ -193,7 +193,7 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => handleChoice(false)}
-            className="flex-1 md:flex-none border border-ink-border-strong hover:border-wine-text text-ink-text px-5 py-3 rounded-xl text-sm font-medium transition-colors"
+            className="flex-1 md:flex-none border-2 border-ink-text hover:bg-ink-surface text-ink-text px-5 min-h-[48px] rounded-full text-base font-bold transition-colors"
           >
             Odbijam
           </button>
@@ -202,7 +202,7 @@ export default function CookieConsent() {
             onClick={() => handleChoice(true)}
             // Isti izgled kao „Odbijam“: izbor ne sme da bude vizuelno usmeren
             // ka prihvatanju (EDPB smernice 3/2022 o obmanjujućem dizajnu).
-            className="flex-1 md:flex-none border border-ink-border-strong hover:border-wine-text text-ink-text px-5 py-3 rounded-xl text-sm font-medium transition-colors"
+            className="flex-1 md:flex-none border-2 border-ink-text hover:bg-ink-surface text-ink-text px-5 min-h-[48px] rounded-full text-base font-bold transition-colors"
           >
             Prihvatam
           </button>

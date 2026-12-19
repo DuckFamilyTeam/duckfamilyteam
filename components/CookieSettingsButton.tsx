@@ -8,7 +8,7 @@ export default function CookieSettingsButton() {
     <button
       type="button"
       onClick={openCookieSettings}
-      className="bg-wine hover:bg-wine-bright text-ink-text px-6 py-3 rounded-xl text-sm font-medium transition-colors"
+      className="z-dugme"
     >
       Promeni izbor o kolačićima
     </button>

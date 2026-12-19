@@ -12,13 +12,13 @@ export default function Greska({ reset }: { error: Error & { digest?: string }; 
   return (
     <main
       id="glavni-sadrzaj"
-      className="bg-ink-bg text-ink-text min-h-screen flex items-center justify-center px-6"
+      className="b-pesak min-h-screen flex items-center justify-center px-6"
     >
       <div className="text-center max-w-md">
-        <h1 className="font-display font-medium text-3xl md:text-4xl mb-4">Nešto nije u redu</h1>
-        <p className="text-ink-muted mb-8">
+        <h1 className="text-5xl mb-4">Nešto nije u redu</h1>
+        <p className="mb-8">
           Stranica trenutno ne može da se prikaže. Pokušajte ponovo ili nas pozovite na{' '}
-          <a href={`tel:${TELEFON}`} className="text-wine-text underline underline-offset-2">
+          <a href={`tel:${TELEFON}`} className="font-bold whitespace-nowrap underline underline-offset-4">
             {TELEFON_PRIKAZ}
           </a>
           .
@@ -27,13 +27,13 @@ export default function Greska({ reset }: { error: Error & { digest?: string }; 
           <button
             type="button"
             onClick={reset}
-            className="bg-wine hover:bg-wine-bright text-ink-text px-8 py-4 rounded-xl font-semibold transition-colors"
+            className="z-dugme"
           >
             Pokušaj ponovo
           </button>
           <Link
             href="/"
-            className="border border-ink-border-strong hover:border-wine-text text-ink-text px-8 py-4 rounded-xl font-semibold transition-colors"
+            className="z-linija"
           >
             Nazad na početnu
           </Link>

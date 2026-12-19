@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import NewsletterForm from '@/components/NewsletterForm'
-import Potpis from '@/components/Potpis'
+import Zaglavlje from '@/components/zum/Zaglavlje'
+import Podnozje from '@/components/zum/Podnozje'
+import Voznja, { type Smer } from '@/components/svetla/Voznja'
+import Bilten from '@/components/svetla/Bilten'
+import { bojaClanka } from '@/lib/blogPosts'
 
 /**
  * Tekst prepisan 2026-11-28 (P4-1, nalaz N-041). Pravilo vlasnika: „100% tačno".
@@ -108,12 +109,12 @@ const izvori: { naziv: string; url: string }[] = [
 
 // Vizuelna provera P4-1 krug 1: #23 (najviše ~66 znakova u redu na 1440; em, ne ch: u ovom fontu je „0" šire od prosečnog slova), #27 (naslovi bez
 // jedne reči u poslednjem redu), #30 (liste sa istim proredom kao pasusi).
-const H2 = 'font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text leading-tight text-balance'
-const P = 'leading-relaxed max-w-[32em]'
+const H2 = 'font-display font-naslov cl-h2 text-balance'
+const P = 'leading-relaxed max-w-[36em]'
 
 function Lista({ stavke }: { stavke: ReactNode[] }) {
   return (
-    <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[32em]">
+    <ul className="space-y-3 pl-6 list-none leading-relaxed max-w-[36em]">
       {stavke.map((item, i) => (
         <li key={i} className="flex items-start gap-3">
           <span className="text-wine-text font-bold text-2xl leading-none" aria-hidden="true">→</span>
@@ -124,39 +125,41 @@ function Lista({ stavke }: { stavke: ReactNode[] }) {
   )
 }
 
+/** Vrh, ceo tekst u jednoj tabli, pa prijava na mejl. */
+const PUT: Smer[] = ['desno', 'desno']
+
 export default function SEO2026Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <Navbar />
-      <main id="glavni-sadrzaj" className="bg-ink-bg text-ink-text pt-28 md:pt-40 pb-20 px-4 md:px-6">
-        <article className="max-w-4xl mx-auto">
+      <Zaglavlje />
+      <main id="glavni-sadrzaj" className="pod clanak">
+        <Voznja put={PUT}>
+        <article>
+          <div className={`traka heroj cl-vrh b-${bojaClanka('seo-2026')}`}>
           {/* Breadcrumb */}
-          <nav className="mb-8 font-mono text-xs uppercase tracking-widest text-ink-muted flex items-center gap-2" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-ink-text transition">Početna</Link>
-            <span>/</span>
-            <Link href="/blog" className="hover:text-ink-text transition">Blog</Link>
-            <span>/</span>
-            <span className="text-ink-text">SEO u 2026</span>
+          <nav className="mrvice cl-mrvice" aria-label="Breadcrumb">
+            <Link href="/">Početna</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/blog">Blog</Link>
+            <span aria-hidden="true">/</span>
+            <span>SEO u 2026</span>
           </nav>
 
           {/* Header */}
-          <div className="text-center mb-16 md:mb-20">
-            <span className="bg-wine text-ink-text text-[10px] md:text-[11px] font-mono uppercase px-4 py-1.5 md:px-5 md:py-2 rounded-full tracking-widest">
-              SEO · izvori proverljivi
-            </span>
-            <h1 className="font-display font-medium text-[2rem] md:text-4xl lg:text-5xl text-ink-text mt-6 mb-6 md:mb-8 leading-tight px-2 text-balance">
+          <div className="cl-naslov">
+            <p className="natpis">SEO, izvori proverljivi</p>
+            <h1>
               {NASLOV.replace(', a ', ', a ')}
             </h1>
-            <Potpis className="mx-auto -mt-1 mb-6 md:mb-7" />
-            <p className="text-lg md:text-2xl text-ink-muted max-w-2xl mx-auto leading-relaxed">
+            <p className="cl-uvod">
               Uz svaku tvrdnju o Google-u stoji izvor na dnu teksta, sa datumom kad smo ga pročitali. Ono što nismo mogli da potvrdimo, nismo napisali.
             </p>
             {/* Autor u svom redu ispod 640 px, pa datum i vreme čitanja zajedno u jednom.
                 Ranije je razdelnik „·" završavao ili počinjao red na telefonu
                 (vizuelna provera, krugovi 10 i 12, ispravka 3d). */}
-            <div className="mt-6 font-mono text-[11px] text-ink-muted uppercase tracking-widest text-center leading-relaxed">
+            <div className="cl-podaci">
               <span className="block sm:inline">Duck Family Team</span>
               <span className="hidden sm:inline"> · </span>
               <span className="block sm:inline whitespace-nowrap">
@@ -175,13 +178,15 @@ export default function SEO2026Page() {
             unoptimized
             alt="SEO u 2026, šta Google zvanično kaže"
             width={1200}
-            height={600}
-            className="w-full h-[250px] md:h-[500px] object-cover rounded-2xl mb-12 md:mb-16 border border-ink-border"
+            height={630}
+            className="cl-slika"
             priority
           />
+          </div>
 
           {/* Content */}
-          <div className="bg-ink-surface border border-ink-border rounded-2xl p-6 md:p-12 lg:p-16 space-y-10 md:space-y-12 text-ink-muted text-base md:text-xl">
+          <div className="tabla b-bela">
+          <div className="cl-telo">
             <p className={P}>
               Većina saveta za SEO u 2026. nudi neki nov trik: fajl llms.txt, „optimizaciju za AI“, tekstove od tri hiljade reči. Mi vodimo Google Ads i Google Business profile i pravimo sajtove za male firme u Beogradu i Srbiji. Pre nego što klijentu nešto savetujemo, proverimo šta Google o tome piše u svojoj dokumentaciji. Ovaj tekst je taj spisak, sveden na ono što menja vaš posao.
             </p>
@@ -206,9 +211,9 @@ export default function SEO2026Page() {
               <p className={P}>
                 Šta Google traži, piše u njegovim osnovnim smernicama (Search Essentials): da stranica može da se pronađe i indeksira, da ne krši pravila protiv spama, i da je tekst pisan za ljude, sa ključnim rečima na prirodnim mestima. To su naslov stranice, podnaslovi, opis slike i tekst linka. I tada Google ne garantuje ni indeksiranje ni poziciju.
               </p>
-              <div className="bg-ink-bg p-5 md:p-8 border-l-4 border-wine rounded-r-xl shadow-sm">
-                <p className="text-ink-text m-0 max-w-[32em]">
-                  <strong className="text-wine-text uppercase text-xs md:text-sm tracking-widest block mb-2">Proverili smo na svom sajtu</strong>
+              <div className="okvir okvir-jak">
+                <p className="text-ink-text m-0 max-w-[36em]">
+                  <strong className="ok-naslov mb-2">Proverili smo na svom sajtu</strong>
                   Dok je naš sajt imao FAQ markup (FAQPage), Search Console je pri proveri adrese 5. oktobra 2026. za te stranice prijavljivao samo putanju (Breadcrumbs). FAQ nije prijavio. To se slaže sa Google-ovom odlukom da FAQ prikaz u rezultatima ukine; dokumentaciju za njega uklonio je 15. juna 2026. Markup smo zato uklonili, a pitanja ostavili na stranicama, jer čitaocima i dalje služe.
                 </p>
               </div>
@@ -302,8 +307,8 @@ export default function SEO2026Page() {
             </div>
 
             <div className="bg-ink-bg border border-ink-border rounded-2xl p-4 sm:p-6 md:p-8">
-              <h2 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4 text-balance">SEO u 2026: kratak spisak</h2>
-              <ol className="space-y-3 text-ink-muted leading-relaxed max-w-[32em]">
+              <h2 className="font-display font-naslov text-xl md:text-2xl text-ink-text mb-4 text-balance">SEO u 2026: kratak spisak</h2>
+              <ol className="space-y-3 text-ink-muted leading-relaxed max-w-[36em]">
                 {[
                   'Pišite za ljude i odgovorite na pitanje. Dužina nije cilj.',
                   'Jedna glavna reč po stranici, na prirodnim mestima, i dve stranice nikad na istoj reči.',
@@ -324,7 +329,7 @@ export default function SEO2026Page() {
 
             {/* CTA */}
             <div className="text-center py-4 md:py-6">
-              <h3 className="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
+              <h3 className="font-display font-naslov text-2xl md:text-3xl lg:text-4xl text-ink-text mb-6 leading-tight text-balance">
                 Ne znate šta od ovoga vaš sajt već radi?
               </h3>
               <p className="mb-8 md:mb-10 text-ink-muted text-lg md:text-xl max-w-[28em] mx-auto text-pretty">
@@ -333,7 +338,7 @@ export default function SEO2026Page() {
               </p>
               <Link
                 href="/kontakt"
-                className="bg-wine hover:bg-wine-bright text-ink-text px-8 py-5 md:px-10 md:py-6 rounded-xl font-medium inline-block transition-colors text-sm md:text-base"
+                className="z-dugme"
               >
                 Zakažite besplatnu konsultaciju
               </Link>
@@ -341,8 +346,8 @@ export default function SEO2026Page() {
 
             {/* Izvori: pravilo vlasnika „100% tačno" (P4-1). */}
             <div className="bg-ink-bg p-4 md:p-8 rounded-xl border border-ink-border">
-              <h3 className="text-ink-muted uppercase text-xs md:text-sm tracking-widest font-bold mb-3">Izvori</h3>
-              <ul className="space-y-2 text-sm m-0 list-none pl-0 max-w-[32em] lista-meta">
+              <h3 className="text-ink-muted text-lg font-bold mb-3">Izvori</h3>
+              <ul className="space-y-2 text-sm m-0 list-none pl-0 max-w-[36em] lista-meta">
                 {izvori.map((izvor) => (
                   <li key={izvor.url}>
                     {/* #26: izvori tiši od CTA dugmeta; strelica vezana za poslednju reč. */}
@@ -358,8 +363,8 @@ export default function SEO2026Page() {
 
           {/* Related links */}
           {/* #29: tekst u osi sa člankom (isti bočni razmak kao kartica članka). */}
-          <div className="mt-12 px-6 py-6 md:px-12 md:py-8 lg:px-16 bg-ink-surface border border-ink-border rounded-2xl">
-            <h3 className="font-display font-medium text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
+          <div className="cl-telo cl-povezani">
+            <h3 className="font-display font-naslov text-xl md:text-2xl text-ink-text mb-4">Povezani tekstovi</h3>
             <ul className="space-y-2 lista-meta">
               <li><Link href="/blog/google-business-profil" className="text-wine-text hover:text-ink-text font-medium">Vodič za Google Business profil →</Link></li>
               <li><Link href="/usluge/izrada-sajtova" className="text-wine-text hover:text-ink-text font-medium">Izrada sajtova u Beogradu, sa ugrađenim SEO-om →</Link></li>
@@ -367,38 +372,17 @@ export default function SEO2026Page() {
             </ul>
           </div>
 
-          {/* Newsletter — traka od jednog reda, ne još jedna CTA kutija sa
-              velikim naslovom (vizuelna provera, krug 7, ispravka 3). Prijava
-              ide preko sopstvene /api/newsletter rute. */}
-          <div className="mt-12 py-8 border-t border-b border-ink-border flex flex-col md:flex-row items-center md:items-start justify-between gap-6 text-center md:text-left">
-            <div className="md:max-w-xs">
-              <p className="font-mono text-xs uppercase tracking-widest text-wine-text mb-1">
-                Newsletter
-              </p>
-              <p className="text-ink-muted text-sm">
-                Jedna analiza tržišta mesečno, bez spama.
-              </p>
-            </div>
-            <div className="w-full md:w-auto md:flex-1 md:max-w-md">
-              <NewsletterForm />
-            </div>
+          <div className="cl-nazad">
+            <Link className="z-link" href="/blog">Nazad na sve blogove</Link>
           </div>
 
-          {/* Back to blog */}
-          <div className="mt-12 text-center">
-            <Link
-              href="/blog"
-              className="text-wine-text font-medium hover:text-ink-text transition text-sm md:text-base flex items-center justify-center gap-2 min-h-[44px]"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-              </svg>
-              Nazad na sve blogove
-            </Link>
           </div>
+
+          <Bilten />
         </article>
+        </Voznja>
       </main>
-      <Footer containerClassName="max-w-4xl" />
+      <Podnozje />
     </>
   )
 }

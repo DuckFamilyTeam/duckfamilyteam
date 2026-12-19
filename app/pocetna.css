@@ -1,0 +1,94 @@
+/* Zum na početnoj (components/zum/Zum.tsx). Zajednički izgled je u izgled.css. */
+/* ── Zum ──────────────────────────────────────────────────────────── */
+/* Bez JavaScript-a su opisi obične sekcije jedna ispod druge, a crteža nema. */
+.zum-svet, .zum-preskoci { display: none; }
+.zum-opis { padding: 48px var(--ivica); background: var(--boja); }
+.zum-prvi { padding-top: 110px; }
+.zum-opis.zum-svetao { color: #fff; }
+.zum-opis h1 { font-size: clamp(34px, min(6.3vw, 11.4svh), 104px); }
+.zum-opis h2 { font-size: clamp(31px, min(5vw, 9.4svh), 80px); }
+.zum-opis p { margin-top: 20px; max-width: 30em; }
+.zum-opis .z-cena { font-weight: 800; font-size: 27px; line-height: 1.2; letter-spacing: -0.01em; }
+.zum-opis ul { margin-top: 18px; }
+.zum-opis li { font-weight: 800; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.35; letter-spacing: -0.01em; }
+.zum-opis > :is(.z-dugme, .z-dugmad) { margin-top: 26px; }
+.zum-opis > .z-link { margin-top: 10px; }
+.z-dugmad { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.js .zum {
+  /* Visina scene koju baner za kolačiće ne pokriva. */
+  --pokriveno: 0px;
+  --V: calc(100svh - var(--pokriveno));
+  /* Jedna jedinica crteža i tačka u kojoj stoji sredina prizora. */
+  --u: min(56vw / 760, (var(--V) - 90px) / 850);
+  --cx: 70vw;
+  --cy: calc(var(--V) / 2 + 34px);
+  position: relative; height: 1160svh;
+}
+.js .zum-scena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #bfe6e3; contain: paint; }
+.js .zum-svet { display: block; position: absolute; inset: 0; }
+.js .zum-podloga { position: absolute; inset: 0; }
+.js .zum-merilo { position: absolute; visibility: hidden; width: calc(var(--u) * 100); height: calc(var(--V) / 100); }
+.js .zum-sloj { position: absolute; left: var(--cx); top: var(--cy); width: 0; height: 0; transform-origin: 0 0; }
+.js .zum-sloj > svg { position: absolute; left: 0; top: 0; width: calc(var(--u) * 100); height: calc(var(--u) * 100); max-width: none; overflow: visible; }
+.js .zum-opis {
+  position: absolute; left: var(--ivica); top: 0; height: var(--V); width: min(38vw, 660px); z-index: 2;
+  padding: 90px 0 30px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  background: none; opacity: 0; pointer-events: none;
+}
+.js .zum-prvi { opacity: 1; }
+.js .zum-opis[data-aktivan='da'] { pointer-events: auto; z-index: 3; }
+.js .zum-preskoci {
+  display: inline-flex; align-items: center; position: absolute; z-index: 4; left: var(--ivica); bottom: calc(var(--pokriveno) + 20px);
+  min-height: 44px; padding: 0 20px; border-radius: 99px; background: #fff; color: var(--ink-text); font-weight: 700; font-size: 16px;
+  transition: opacity 200ms var(--ease-out), visibility 0s;
+}
+.js .zum-preskoci[data-sklonjen='da'] { opacity: 0; visibility: hidden; transition-delay: 0s, 200ms; }
+
+@media (min-width: 821px) { .zum-prvi p { max-width: min(22em, 33vw); } }
+/* Broj u heroju samo kad ima mesta iznad puta; „Pozovite“ je stalno u zaglavlju. */
+@media (max-width: 1199px), (max-height: 940px) { .z-dugmad .z-linija { display: none; } }
+@media (max-width: 820px) {
+  .js .zum {
+    height: 620svh;
+    /* Deo ekrana iznad opisa, u kom stoji crtež. */
+    --S: min(var(--V) * 0.53, var(--V) - 262px);
+    --u: min(100vw / 800, (var(--S) - 84px) / 770);
+    --cx: 50vw;
+    --cy: calc(var(--S) / 2 + 38px);
+  }
+  .js.cc-open .zum { --pokriveno: 13.5rem; }
+  .js .zum-opis {
+    left: 0; right: 0; top: auto; bottom: 0; width: auto; height: auto; min-height: calc(100svh - var(--S));
+    padding: 20px var(--ivica) 70px; justify-content: flex-start; background: var(--boja);
+  }
+  .js.cc-open .zum-opis { padding-bottom: calc(var(--pokriveno) + 16px); }
+  .zum-opis h1 { font-size: clamp(33px, min(11.4vw, 5.6svh), 78px); }
+  .zum-opis h2 { font-size: clamp(31px, min(9.2vw, 5svh), 64px); }
+  .zum-opis p { margin-top: 12px; font-size: 17px; line-height: 1.45; }
+  .zum-opis .z-cena { font-size: 23px; margin-top: 10px; }
+  .zum-opis > :is(.z-dugme, .z-dugmad) { margin-top: 18px; }
+  .zum-opis > .z-link { margin-top: 4px; }
+  .zum-opis ul { margin-top: 12px; }
+  .js .zum-preskoci { bottom: 14px; }
+  .js.cc-open .zum-preskoci { display: none; }
+}
+@media (max-width: 820px) and (max-height: 700px) {
+  .zum-opis p { font-size: 16px; margin-top: 8px; }
+  .zum-opis li { font-size: 18px; }
+}
+
+/* Položen telefon: nizak ekran, tekst levo i crtež desno. */
+@media (min-width: 821px) and (max-height: 520px) {
+  .js .zum-opis { padding: 78px 0 10px; }
+  .zum-opis h1 { font-size: 34px; }
+  .zum-opis h2 { font-size: 28px; }
+  .zum-opis p { margin-top: 8px; font-size: 15px; line-height: 1.35; }
+  .zum-opis .z-cena { font-size: 20px; margin-top: 8px; }
+  .zum-opis ul { margin-top: 8px; }
+  .zum-opis li { font-size: 17px; }
+  .zum-opis > .z-link { margin-top: 0; }
+  .zum-opis > :is(.z-dugme, .z-dugmad) { margin-top: 12px; }
+  .zum .z-dugme { min-height: 46px; }
+  .zum .z-linija, .js .zum-preskoci { display: none; }
+}

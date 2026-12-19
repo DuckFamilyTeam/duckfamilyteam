@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
-import localFont from 'next/font/local'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import CookieConsent from '@/components/CookieConsent'
-import Aurora from '@/components/Aurora'
 import MotionRuntime from '@/components/MotionRuntime'
 import { GA_MEASUREMENT_ID, GA_DOZVOLJENI_HOSTOVI } from '@/lib/analytics'
 import {
@@ -16,114 +14,10 @@ import {
   RADNO_VREME,
   MAPA_URL,
 } from '@/lib/firma'
+import { fontZum } from '@/components/zum/font'
 import './globals.css'
-
-// latin-ext nosi č, ć, š, ž, đ — praktično svaka srpska rečenica ima bar jedno
-// od tih slova, pa je taj podskup na ovom sajtu kritičan, ne opcioni.
-//
-// Težina 400 je 2026-09-27 uklonjena radi LCP-a (manje font fajlova za preuzimanje
-// pre prvog prikaza). Provereno pre uklanjanja: `font-display` bez eksplicitne
-// `font-medium`/`font-semibold` klase (dakle na 400) postoji samo na par sitnih,
-// dekorativnih mesta (brojevi numerisanih listi u blogu, cifra u „step-dot“ na
-// početnoj, ogroman upola providan navodnik u Testimonials) — tamo će sad pasti
-// na najbližu učitanu težinu (500), vizuelno gotovo neprimetno.
-//
-// Težina 600 je 2026-11-02 uklonjena iz istog razloga. Prebrojano pre uklanjanja:
-// `font-display font-semibold` je postojalo na tačno 2 mesta (broj „306%" na
-// početnoj, 30px, i brojevi u Metrics, 48px) naspram 219 mesta na `font-medium`.
-// Oba su prebačena na `font-medium`. Fraunces sada nosi jednu težinu.
-//
-// Fontovi su od 2026-12-05 lokalni i isečeni (krug 29, prag fontova ≤ 100 KB).
-// Ranije je next/font/google za latin-ext slao ceo podskup (~43 KB u dva fajla),
-// a sajt iz njega koristi samo č ć š ž đ (velika i mala). Sada: latinični fajl
-// isti kao Google-ov, plus mali fajl samo sa srpskim slovima, sa istim imenom
-// porodice i odvojenim `unicode-range`, kao što je radio Google. Ukupno ~79 KB.
-// Licence i opis izmena: app/fonts/README.md. IBM Plex ima rezervisano ime
-// „Plex“ (OFL), pa isečena kopija nosi ime „Duck Sans“. Vrednosti moraju biti
-// napisane doslovno (next/font ne prima konstante).
-
-const fraunces = localFont({
-  src: './fonts/fraunces-500-latin.woff2',
-  weight: '500',
-  style: 'normal',
-  variable: '--font-display',
-  display: 'swap',
-  preload: true,
-  adjustFontFallback: 'Times New Roman',
-  declarations: [
-    { prop: 'font-family', value: 'fraunces' },
-    { prop: 'unicode-range', value: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
-  ],
-})
-const frauncesSr = localFont({
-  src: './fonts/fraunces-500-sr-latin.woff2',
-  weight: '500',
-  style: 'normal',
-  variable: '--font-display-sr',
-  display: 'swap',
-  preload: true,
-  adjustFontFallback: false,
-  declarations: [
-    { prop: 'font-family', value: 'fraunces' },
-    { prop: 'unicode-range', value: 'U+0106-0107, U+010C-010D, U+0110-0111, U+0160-0161, U+017D-017E' },
-  ],
-})
-
-// 600 je dodat 2026-09-27: dugmad (`font-semibold`), `font-bold` i <strong> su
-// tražili težinu koja nije bila učitana, pa ih je browser „podebljavao“ sam
-// (lažni bold, razmazana slova na CTA dugmadima). Sada postoji prava 600 težina.
-// Sve tri težine (400/500/600) su i dalje potrebne: 600 nosi SVE primarne CTA
-// dugmad na sajtu (`font-semibold`, ~25 mesta), 500 je najčešća težina teksta na
-// sajtu, a 400 je podrazumevana težina pasusa. Nijedna se nije mogla ukloniti bez
-// vidljive štete, za razliku od Fraunces 400 i cele porodice IBM Plex Mono iznad.
-const duckSans = localFont({
-  src: './fonts/duck-sans-latin.woff2',
-  weight: '400 600',
-  style: 'normal',
-  variable: '--font-sans',
-  display: 'swap',
-  preload: true,
-  adjustFontFallback: 'Arial',
-  declarations: [
-    { prop: 'font-family', value: 'duckSans' },
-    { prop: 'unicode-range', value: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
-  ],
-})
-const duckSansSr = localFont({
-  src: './fonts/duck-sans-sr-latin.woff2',
-  weight: '400 600',
-  style: 'normal',
-  variable: '--font-sans-sr',
-  display: 'swap',
-  preload: true,
-  adjustFontFallback: false,
-  declarations: [
-    { prop: 'font-family', value: 'duckSans' },
-    { prop: 'unicode-range', value: 'U+0106-0107, U+010C-010D, U+0110-0111, U+0160-0161, U+017D-017E' },
-  ],
-})
-// Ćirilica samo za retka mesta (npr. „.срб“ u članku o ceni sajta); ne učitava
-// se unapred, pregledač je preuzima tek kad na strani ima ćiriličnog teksta.
-const duckSansCir = localFont({
-  src: './fonts/duck-sans-sr-cirilica.woff2',
-  weight: '400 600',
-  style: 'normal',
-  variable: '--font-sans-cir',
-  display: 'swap',
-  preload: false,
-  adjustFontFallback: false,
-  declarations: [
-    { prop: 'font-family', value: 'duckSans' },
-    { prop: 'unicode-range', value: 'U+0402, U+0408-040B, U+040F-0418, U+041A-0428, U+0430-0438, U+043A-0448, U+0452, U+0458-045B, U+045F' },
-  ],
-})
-
-// IBM Plex Mono je 2026-09-27 uklonjen u celini radi LCP-a (treća samohostovana
-// porodica fontova, dodatni network zahtevi za sitne oznake/brojeve/cene koje se
-// pojavljuju odmah iznad preloma na svakoj stranici — breadcrumb, eyebrow, cene).
-// `font-mono` u tailwind.config.js sad vodi na sistemski monospace stek umesto na
-// ovu porodicu: brojevi i cene ostaju monospace (poravnati, fiksne širine cifara),
-// samo bez Plex Mono-ovih specifičnih slovnih oblika.
+import './izgled.css'
+import './voznja.css'
 
 const siteUrl = SITE_URL
 
@@ -254,7 +148,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="sr-Latn-RS"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${frauncesSr.variable} ${duckSans.variable} ${duckSansSr.variable} ${duckSansCir.variable}`}
+      className={fontZum}
     >
       <head>
         <script
@@ -280,7 +174,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="font-sans antialiased bg-ink-bg text-ink-text">
+      <body className="tema-svetla antialiased">
         {/* Consent Mode v2, osnovni režim. Ovde se samo pripremi `gtag` red i
             podrazumevano stanje `denied`; sam gtag.js se učitava TEK posle
             pristanka (loadGoogleAnalytics u CookieConsent.tsx), pa Google pre
@@ -314,20 +208,12 @@ try {
           `}
         </Script>
 
-        {/* Traka napretka skrola i pozadinski slojevi stoje ispod sadržaja. */}
-        <div className="scroll-progress" data-scroll-progress aria-hidden="true" />
-        <Aurora />
-
         {/* Baner je prvi u redosledu tastature: ko ga vidi, do njega stiže prvim
             Tab-om, a ne tek posle cele stranice. Kad je skriven, ne postoji za Tab. */}
         <CookieConsent />
 
         {children}
 
-        {/* Custom cursor je uklonjen: sa svetlom koje prati miša i magnetnim
-            dugmadima prsten je postao vizuelni šum, `mix-blend-mode: difference`
-            je skup za GPU, a skrivanje sistemskog kursora smeta posetiocima
-            kojima ovaj sajt prodaje — vlasnicima lokalnih firmi. */}
         <MotionRuntime />
         {/* Vercel Web Analytics — bez kolačića i bez ličnih podataka. */}
         <Analytics />

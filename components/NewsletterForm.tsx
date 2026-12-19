@@ -85,7 +85,7 @@ export default function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="relative w-full max-w-md mx-auto space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="relative w-full space-y-4">
       {/* Jedan red i na 390 px, i dugme uokvireno umesto punog wine bloka:
           ispod je i Footer-ov wine CTA, pa su na kraju članka stajala dva
           puna dugmeta zaredom (vizuelna provera, krug 12, ispravka 3c). */}
@@ -105,13 +105,13 @@ export default function NewsletterForm() {
             aria-describedby={greske.email ? 'newsletter-greska-email' : undefined}
             // text-base (16px) na telefonu: iOS Safari uvećava stranu kad je font polja
             // manji od 16px pri fokusu. Na desktopu ostaje text-sm.
-            className="w-full p-4 bg-ink-bg border border-ink-border-strong rounded-xl outline-none focus:ring-2 focus:ring-wine-text focus:border-wine-text aria-[invalid=true]:border-wine-text aria-[invalid=true]:border-2 text-ink-text placeholder:text-ink-muted text-base md:text-sm transition-colors"
+            className="w-full px-6 min-h-[56px] bg-ink-bg border border-ink-border-strong rounded-full outline-none focus:ring-2 focus:ring-wine-text focus:border-wine-text aria-[invalid=true]:border-wine-text aria-[invalid=true]:border-2 text-ink-text placeholder:text-ink-muted text-[17px] transition-colors"
           />
         </div>
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="border border-ink-border-strong hover:border-wine hover:text-wine-text text-ink-text px-4 sm:px-6 py-4 rounded-xl font-medium text-sm whitespace-nowrap transition-colors disabled:opacity-60"
+          className="z-dugme z-tamno disabled:opacity-60"
         >
           {status === 'sending' ? 'Slanje…' : 'Prijavi se'}
         </button>
@@ -119,7 +119,7 @@ export default function NewsletterForm() {
 
       <label
         htmlFor="newsletter-consent"
-        className="flex items-start gap-3 text-left text-ink-muted text-xs leading-relaxed cursor-pointer"
+        className="flex items-start gap-3 text-left text-base leading-snug cursor-pointer"
       >
         <input
           id="newsletter-consent"
@@ -128,13 +128,13 @@ export default function NewsletterForm() {
           required
           aria-invalid={greske.consent ? true : undefined}
           aria-describedby={greske.consent ? 'newsletter-greska-saglasnost' : undefined}
-          className="mt-0.5 h-4 w-4 flex-shrink-0 accent-wine"
+          className="mt-0.5 h-5 w-5 flex-shrink-0 accent-wine"
         />
         <span>
           Saglasan sam da primam povremene email poruke o novim tekstovima. Odjava je moguća u
           svakom trenutku. Detalji u{' '}
           {/* Podvlačenje iz istog razloga kao u ContactForm: kontrast linka prema okolnom tekstu je 1.16:1. */}
-          <Link href="/politika-privatnosti" className="text-wine-text underline hover:text-ink-text transition">
+          <Link href="/politika-privatnosti" className="underline">
             politici privatnosti
           </Link>
           .
@@ -150,17 +150,17 @@ export default function NewsletterForm() {
       </div>
 
       {greske.email && (
-        <p id="newsletter-greska-email" role="alert" className="text-wine-text text-xs">
+        <p id="newsletter-greska-email" role="alert" className="font-bold">
           {greske.email}
         </p>
       )}
       {greske.consent && (
-        <p id="newsletter-greska-saglasnost" role="alert" className="text-wine-text text-xs">
+        <p id="newsletter-greska-saglasnost" role="alert" className="font-bold">
           {greske.consent}
         </p>
       )}
       {error && (
-        <p id="newsletter-greska" role="alert" className="text-wine-text text-xs">
+        <p id="newsletter-greska" role="alert" className="font-bold">
           {error}
         </p>
       )}

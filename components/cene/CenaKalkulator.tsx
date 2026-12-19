@@ -40,7 +40,7 @@ export default function CenaKalkulator() {
   }
 
   return (
-    <div>
+    <div className="ploca kalkulator">
       <div
         className="grid grid-cols-2 gap-2 mb-10 sm:flex sm:flex-wrap"
         role="tablist"
